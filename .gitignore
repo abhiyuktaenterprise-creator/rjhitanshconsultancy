@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+storage/private-resumes/*
+!storage/private-resumes/.gitkeep
+data/applications.json
+data/enquiries.json
+data/messages.json
+.DS_Store
