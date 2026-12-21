@@ -1134,7 +1134,52 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	background: #f2b835;
 }
 .site-footer--v2 {
-	padding-bottom: 40px;
+	padding-bottom: 84px;
+}
+
+/* Floating Bottom-Center Option 1 / Option 2 Switcher Pill */
+.version-switcher {
+	position: fixed;
+	left: 50%;
+	bottom: 16px;
+	transform: translateX(-50%);
+	z-index: 95;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 9999px;
+	background: rgba(18, 59, 50, 0.94);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid rgba(235, 181, 82, 0.45);
+	box-shadow: 0 14px 36px rgba(17, 36, 32, 0.28);
+}
+.version-switcher__opt {
+	padding: 9px 20px;
+	border-radius: 9999px;
+	font-family: var(--font-heading);
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.84);
+	white-space: nowrap;
+	transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.version-switcher__opt:hover {
+	color: #ffffff;
+}
+.version-switcher__opt.is-active {
+	background: #ebb552;
+	color: #112420;
+}
+.version-switcher--v2 {
+	background: rgba(0, 27, 56, 0.95);
+	border-color: rgba(242, 184, 53, 0.48);
+	box-shadow: 0 14px 36px rgba(0, 20, 44, 0.34);
+}
+.version-switcher--v2 .version-switcher__opt.is-active {
+	background: #f2b835;
+	color: #001b38;
 }
 .mobile-drawer--v2 {
 	background: rgba(0, 27, 56, 0.56);
