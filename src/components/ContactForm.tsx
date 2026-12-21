@@ -80,8 +80,13 @@ export default function ContactForm() {
           <input id="ct-phone" name="phone" type="tel" autoComplete="tel" />
         </div>
         <div className="form-field">
-          <label htmlFor="ct-subject">Subject</label>
-          <input id="ct-subject" name="subject" type="text" placeholder="Management Consultancy" />
+          <label htmlFor="ct-subject">Enquiry Type</label>
+          <select id="ct-subject" name="subject" defaultValue="Management Consultancy">
+            <option value="Management Consultancy">Management Consultancy</option>
+            <option value="Hiring Requirement">Hiring Requirement (Employer)</option>
+            <option value="Candidate Enquiry">Candidate Enquiry</option>
+            <option value="General Enquiry">General Enquiry</option>
+          </select>
         </div>
       </div>
 

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description:
     'RJHITANSH Consultancies Private Limited — practical management consultancy and people-focused recruitment solutions in Jaipur, Rajasthan.',
   alternates: { canonical: '/version-2' },
+  robots: { index: false, follow: false },
 };
 
 const TRUST_PILLARS = [
@@ -205,7 +206,7 @@ export default async function VersionTwoPage() {
                 inflated promises so both organisations and candidates know exactly what to expect.
               </p>
               <Link className="v2-btn v2-btn--outline-navy" href="/about-us">
-                Read Corporate Profile &rarr;
+                Read Corporate Profile <span className="v2-arrow" aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
@@ -225,7 +226,7 @@ export default async function VersionTwoPage() {
               </p>
             </div>
             <Link className="v2-btn v2-btn--outline-navy" href="/services">
-              All Services &rarr;
+              All Services <span className="v2-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
@@ -332,17 +333,19 @@ export default async function VersionTwoPage() {
               <span className="v2-badge">Careers</span>
               <h2 className="v2-h2" style={{ marginBottom: 0 }}>Latest Job Opportunities</h2>
             </div>
-            <Link className="v2-btn v2-btn--outline-navy" href="/careers">View All Jobs &rarr;</Link>
+            <Link className="v2-btn v2-btn--outline-navy" href="/careers">
+              View All Jobs <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
 
           {latestJobs.length > 0 ? (
-            <div className="grid-2" style={{ marginTop: '2rem' }}>
+            <div className="grid-2" style={{ marginTop: '2rem' }} data-v2-reveal>
               {latestJobs.map((job) => (
                 <JobCard key={job.id} job={job} />
               ))}
             </div>
           ) : (
-            <div className="v2-jobs-strip">
+            <div className="v2-jobs-strip" data-v2-reveal>
               <div>
                 <h3>No active vacancies are currently listed.</h3>
                 <p>Share your resume securely and our team will keep your profile in view for future openings.</p>

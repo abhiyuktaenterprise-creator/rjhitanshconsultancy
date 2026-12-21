@@ -35,7 +35,7 @@ export default async function CareersPage({
     if (q && !`${j.title} ${j.summary} ${j.description}`.toLowerCase().includes(q.toLowerCase())) {
       return false;
     }
-    if (loc && j.location.toLowerCase() !== loc.toLowerCase()) return false;
+    if (loc && !j.location.toLowerCase().includes(loc.toLowerCase())) return false;
     if (cat && j.category.toLowerCase() !== cat.toLowerCase()) return false;
     if (type && j.employmentType !== type) return false;
     return true;

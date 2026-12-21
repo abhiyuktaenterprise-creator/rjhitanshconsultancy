@@ -54,7 +54,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="footer-col">
             <h4>Quick Links</h4>
             <ul>
-              <li><Link href="/">Home</Link></li>
+              <li><Link href={isV2 ? '/version-2' : '/'}>Home</Link></li>
               <li><Link href="/about-us">About</Link></li>
               <li><Link href="/services">Our Services</Link></li>
               <li><Link href="/how-we-work">How We Work</Link></li>
