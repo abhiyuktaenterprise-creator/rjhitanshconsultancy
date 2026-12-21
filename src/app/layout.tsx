@@ -26,11 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(base),
     title: {
-      default: 'RJHITANSH Consultancies Private Limited — Building Better Businesses. Connecting the Right People.',
-      template: '%s — RJHITANSH Consultancies Private Limited',
+      default: 'RJHITANSH | Management Consultancy & People Solutions',
+      template: '%s | RJHITANSH',
     },
     description:
-      'Practical management consultancy and people-focused advisory solutions from RJHITANSH Consultancies Private Limited in Jaipur, Rajasthan.',
+      'RJHITANSH Consultancies Private Limited focuses on management consultancy and people-focused advisory solutions from Jaipur, Rajasthan.',
     icons: {
       icon: [
         { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },

@@ -9,10 +9,10 @@ export default function ContactSection({ settings }: { settings: SiteSettings })
         <Reveal className="section-header">
           <div className="section-header__copy">
             <span className="eyebrow">Contact Us</span>
-            <h2>Start a Conversation</h2>
+            <h2>Start with a conversation</h2>
             <p>
-              Connect with RJHITANSH Consultancies Private Limited for management consultancy,
-              hiring enquiries, or general correspondence.
+              Tell us a little about your business question or people-related need. We use every
+              enquiry to understand your priorities and discuss how our scope can help.
             </p>
           </div>
         </Reveal>
@@ -57,6 +57,10 @@ export default function ContactSection({ settings }: { settings: SiteSettings })
           </div>
 
           <div className="contact-form-card">
+            <h3 style={{ marginBottom: 6 }}>Send an enquiry</h3>
+            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.94rem', marginBottom: 22 }}>
+              Share your context below and our team will review and follow up directly.
+            </p>
             <ContactForm />
           </div>
         </Reveal>

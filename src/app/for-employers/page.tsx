@@ -4,7 +4,7 @@ import EmployerEnquiryForm from '@/components/EmployerEnquiryForm';
 
 export const metadata: Metadata = {
   title: 'For Employers',
-  description: 'Submit your hiring requirement to RJHITANSH Consultancies Private Limited.',
+  description: 'Make your next hire with a clearer brief — share your organisation’s hiring requirement.',
   alternates: { canonical: '/for-employers' },
 };
 
@@ -15,10 +15,10 @@ export default function ForEmployersPage() {
         <div className="container">
           <Breadcrumbs current="For Employers" />
           <span className="eyebrow">For Employers</span>
-          <h1>Looking for the Right Talent?</h1>
+          <h1>Make your next hire with a clearer brief.</h1>
           <p>
-            Tell us about your hiring requirements and let us understand how we can support your
-            organisation.
+            Share the role, capabilities, and timing your organisation is considering. Our team
+            reviews every enquiry carefully before confirming scope and next steps.
           </p>
         </div>
       </section>
@@ -28,23 +28,23 @@ export default function ForEmployersPage() {
           <div className="contact-grid">
             <div className="prose">
               <span className="eyebrow">Employer Enquiries</span>
-              <h2>Share Your Requirement</h2>
+              <h2>Tell us what your team needs</h2>
               <p>
-                Provide a brief summary of the role, team context, and expected timelines. Our team
-                reviews every enquiry carefully and confirms scope before proceeding.
+                Share a few details about your organisation and hiring requirement. A
+                representative will review your brief and follow up directly to discuss scope.
               </p>
               <div className="mvv-stack">
                 <div className="mvv-item">
-                  <h3>01 · Requirement Discovery</h3>
-                  <p>Understand role expectations, organisation culture, and business priorities.</p>
+                  <h3>01 · Understand the role</h3>
+                  <p>Clarify responsibilities, required capabilities, and organisational context.</p>
                 </div>
                 <div className="mvv-item">
-                  <h3>02 · Transparent Scope</h3>
-                  <p>Clear communication on feasibility, deliverables, and confidentiality terms.</p>
+                  <h3>02 · Agree clear scope</h3>
+                  <p>Align on realistic timelines, confidentiality, and process ownership.</p>
                 </div>
                 <div className="mvv-item">
-                  <h3>03 · Focused Coordination</h3>
-                  <p>Thoughtful follow-through aligned to your internal hiring process.</p>
+                  <h3>03 · Focused follow-through</h3>
+                  <p>Steady, respectful communication across every stage of the brief.</p>
                 </div>
               </div>
             </div>

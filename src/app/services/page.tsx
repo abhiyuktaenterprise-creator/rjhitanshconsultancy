@@ -2,29 +2,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import EmployerCta from '@/components/EmployerCta';
-import { getSettings } from '@/lib/store';
-
-export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'Explore Management Consultancy and HR & Recruitment Solutions.',
+  description:
+    'Explore Management Consultancy and HR & Recruitment Solutions from RJHITANSH Consultancies Private Limited.',
   alternates: { canonical: '/services' },
 };
 
-export default async function ServicesPage() {
-  const settings = await getSettings();
-
+export default function ServicesPage() {
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs current="Services" />
-          <span className="eyebrow">What We Do</span>
-          <h1>Consultancy &amp; People Solutions</h1>
+          <span className="eyebrow">Our Services</span>
+          <h1>Consultancy for business clarity and people needs</h1>
           <p>
-            Structured around Management Consultancy as our primary object under the company MOA.
-            Additional proposed offerings remain configurable pending business-owner approval.
+            Management Consultancy forms our primary vertical, complemented by structured people
+            and hiring support—with scope clearly agreed for each engagement.
           </p>
         </div>
       </section>
@@ -32,35 +28,61 @@ export default async function ServicesPage() {
       <section className="section section--light">
         <div className="container">
           <div className="grid-2">
-            <article className="card service-card">
-              <div className="service-card__index">01 &mdash; PRIMARY VERTICAL</div>
-              <h2>Management Consultancy</h2>
-              <p>
-                Supporting organisations through practical business guidance, management insights
-                and growth-oriented consulting.
-              </p>
-              <div className="service-card__footer">
-                <Link className="btn btn--primary btn--sm" href="/services/management-consultancy">
-                  View Vertical
-                </Link>
-                <span className="status-note">MOA Primary Object</span>
+            <article className="vertical-card vertical-card--forest">
+              <div className="vertical-card__media">
+                <picture>
+                  <source srcSet="/images/services-consulting.webp" type="image/webp" />
+                  <img
+                    src="/images/services-consulting.jpg"
+                    alt="Modern corporate corridor and executive glass meeting suite"
+                    width={1344}
+                    height={756}
+                  />
+                </picture>
+              </div>
+              <div className="vertical-card__body">
+                <span className="vertical-card__kicker" style={{ marginBottom: 10 }}>
+                  01 &mdash; Primary Vertical
+                </span>
+                <h3>Management Consultancy</h3>
+                <p style={{ color: 'rgba(255,255,255,0.82)' }}>
+                  Business direction and planning, organisation and role clarity, process review,
+                  and practical implementation planning.
+                </p>
+                <div className="vertical-card__action">
+                  <Link className="btn btn--gold" href="/services/management-consultancy">
+                    Explore Management Consultancy
+                  </Link>
+                </div>
               </div>
             </article>
 
-            <article className="card service-card service-card--secondary">
-              <div className="service-card__index">02 &mdash; PEOPLE VERTICAL</div>
-              <h2>HR &amp; Recruitment Solutions</h2>
-              <p>
-                People-focused solutions designed to support talent discovery and organisational
-                hiring needs.
-              </p>
-              <div className="service-card__footer">
-                <Link className="btn btn--outline btn--sm" href="/services/hr-recruitment-solutions">
-                  View Vertical
-                </Link>
-                {!settings.hrVerticalApproved && (
-                  <span className="status-note">Subject to Approval</span>
-                )}
+            <article className="vertical-card vertical-card--light">
+              <div className="vertical-card__media">
+                <picture>
+                  <source srcSet="/images/service-hr-interview.webp" type="image/webp" />
+                  <img
+                    src="/images/service-hr-interview.jpg"
+                    alt="Professional meeting between a hiring leader and a candidate"
+                    width={1200}
+                    height={675}
+                  />
+                </picture>
+              </div>
+              <div className="vertical-card__body">
+                <span className="vertical-card__kicker" style={{ marginBottom: 10 }}>
+                  02 &mdash; People Vertical
+                </span>
+                <h3>HR &amp; Recruitment Solutions</h3>
+                <p>
+                  Recruitment brief and role definition, candidate sourcing and shortlisting,
+                  interview coordination, and HR process advisory.
+                </p>
+                <div className="vertical-card__action">
+                  <Link className="btn btn--primary" href="/services/hr-recruitment-solutions">
+                    Explore HR Solutions
+                  </Link>
+                </div>
               </div>
             </article>
           </div>

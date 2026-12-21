@@ -19,10 +19,10 @@ export default async function ContactUsPage() {
         <div className="container">
           <Breadcrumbs current="Contact Us" />
           <span className="eyebrow">Get in Touch</span>
-          <h1>Contact Us</h1>
+          <h1>Start with a conversation</h1>
           <p>
-            Connect with RJHITANSH Consultancies Private Limited for business consultancy, employer
-            enquiries, or general correspondence.
+            Tell us a little about your business question or people-related need. Our team will
+            review your enquiry and follow up directly.
           </p>
         </div>
       </section>

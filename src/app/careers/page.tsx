@@ -62,10 +62,10 @@ export default async function CareersPage({
         <div className="container">
           <Breadcrumbs current="Careers" />
           <span className="eyebrow">Opportunities</span>
-          <h1>Careers &amp; Open Positions</h1>
+          <h1>Find a role that fits your next step</h1>
           <p>
-            Explore published roles or submit your resume directly so we can keep your profile in
-            view for suitable opportunities.
+            Explore opportunities shared by RJHITANSH and review each role’s requirements before
+            applying, or submit your resume for confidential future consideration.
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function CareersPage({
           <form method="get" action="/careers" className="filter-bar" role="search" aria-label="Filter jobs">
             <div className="form-field">
               <label htmlFor="job-q">Search Role</label>
-              <input id="job-q" name="q" type="search" defaultValue={q} placeholder="Job title or keyword" />
+              <input id="job-q" name="q" type="search" defaultValue={q} placeholder="Search by job title, skill, or location" />
             </div>
             <div className="form-field">
               <label htmlFor="job-loc">Location</label>
@@ -141,10 +141,10 @@ export default async function CareersPage({
             </>
           ) : (
             <div className="empty-state">
-              <h3>No Open Positions Published Right Now</h3>
+              <h3>There are no current openings listed.</h3>
               <p>
-                There are currently no active vacancies matching your selection. You are welcome to
-                submit your resume for future consideration.
+                Please check back soon for future opportunities, or submit your resume for
+                confidential consideration.
               </p>
               <Link className="btn btn--primary" href="/submit-resume">
                 Submit Your Resume

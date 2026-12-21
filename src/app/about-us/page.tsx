@@ -7,9 +7,18 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Corporate overview, mission, vision, core values, and registered details of RJHITANSH Consultancies Private Limited.',
+  description:
+    'Thoughtful advice for business decisions and people needs — corporate profile, mission, vision, and values of RJHITANSH Consultancies Private Limited.',
   alternates: { canonical: '/about-us' },
 };
+
+const CORE_VALUES = [
+  ['Clarity', 'Make the issue, options, and next steps understandable.'],
+  ['Integrity', 'Communicate scope honestly and avoid promises beyond what can be delivered.'],
+  ['Practicality', 'Keep recommendations grounded in the organisation’s context and capacity.'],
+  ['Respect for people', 'Consider the people affected by business and workplace decisions.'],
+  ['Continuous learning', 'Stay open to new information as needs and operating conditions change.'],
+] as const;
 
 export default async function AboutPage() {
   const settings = await getSettings();
@@ -19,11 +28,11 @@ export default async function AboutPage() {
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs current="About Us" />
-          <span className="eyebrow">Corporate Profile</span>
-          <h1>Your Partner in Business Growth</h1>
+          <span className="eyebrow">About the Company</span>
+          <h1>Thoughtful advice for business decisions and people needs</h1>
           <p>
-            Practical corporate consultancy anchored in clear thinking, professionalism, and
-            respect for people.
+            A consultancy-led approach to business clarity, practical decisions, and people-aware
+            thinking.
           </p>
         </div>
       </section>
@@ -35,36 +44,31 @@ export default async function AboutPage() {
               <span className="eyebrow">Company Overview</span>
               <h2>{settings.companyName}</h2>
               <p>
-                Incorporated in Rajasthan, RJHITANSH Consultancies Private Limited is structured
-                around Management Consultancy Activities as its primary object under its Memorandum
-                of Association.
+                RJHITANSH Consultancies Private Limited is positioned to support organisations
+                through management consultancy—starting with a clear understanding of the business
+                context, the decisions at hand, and the outcomes the organisation wants to pursue.
+                Its primary object under the Memorandum of Association is Management Consultancy
+                Activities.
               </p>
               <p>
-                We focus on providing grounded guidance, organisational insight, and
-                people-oriented perspectives tailored to real business needs—without inflated
-                claims or unnecessary complexity.
+                A people-focused perspective complements this foundation. Across every conversation,
+                our communication remains clear about scope, responsibilities, and practical next
+                steps.
               </p>
 
               <div className="mvv-stack">
                 <div className="mvv-item">
                   <h3>Mission</h3>
                   <p>
-                    To support organisations with practical, transparent consultancy that enhances
-                    clarity in decision-making and day-to-day execution.
+                    To help organisations think through business priorities with clarity and
+                    consider practical, responsible next steps.
                   </p>
                 </div>
                 <div className="mvv-item">
                   <h3>Vision</h3>
                   <p>
-                    To build enduring corporate relationships founded on integrity, accountability,
-                    and thoughtful people-focused thinking.
-                  </p>
-                </div>
-                <div className="mvv-item">
-                  <h3>Core Values</h3>
-                  <p>
-                    Integrity · Clarity · Accountability · Respect for People · Commitment to
-                    Quality.
+                    To be a trusted consultancy partner for organisations seeking considered
+                    management guidance and people-focused solutions.
                   </p>
                 </div>
               </div>
@@ -76,7 +80,7 @@ export default async function AboutPage() {
                   <source srcSet="/images/about-collaboration.webp" type="image/webp" />
                   <img
                     src="/images/about-collaboration.jpg"
-                    alt="Senior business advisor reviewing strategy notes with a founder"
+                    alt="Team discussion focused on business planning and people needs"
                     width={1152}
                     height={864}
                   />
@@ -88,15 +92,24 @@ export default async function AboutPage() {
                   <li><strong>CIN</strong>{settings.cin}</li>
                   <li><strong>Registered Office</strong>{settings.address}</li>
                   <li><strong>Primary MOA Object</strong>Management Consultancy Activities</li>
-                  <li>
-                    <strong>Leadership</strong>
-                    {settings.showLeadership
-                      ? 'Verified leadership information approved for display.'
-                      : 'Published only once verified profiles are approved in Admin Settings.'}
-                  </li>
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--light">
+        <div className="container">
+          <span className="eyebrow">Core Values</span>
+          <h2 style={{ marginBottom: 32 }}>Five principles that guide our work</h2>
+          <div className="grid-3">
+            {CORE_VALUES.map(([title, desc]) => (
+              <div className="value-item" key={title}>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

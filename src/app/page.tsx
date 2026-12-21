@@ -10,40 +10,50 @@ export const dynamic = 'force-dynamic';
 const PROCESS_STEPS = [
   {
     num: '01',
-    title: 'Understand Context',
-    desc: 'We start by listening carefully to your business goals, operational reality, or role expectations.',
+    title: 'Understand the need',
+    desc: 'We listen to the business context, the question to address, and the outcome being considered.',
   },
   {
     num: '02',
-    title: 'Structure & Plan',
-    desc: 'Clear scope definition, practical recommendations, and transparent alignment before work begins.',
+    title: 'Agree the scope',
+    desc: 'We define the work, responsibilities, timing, and information needed before proceeding.',
   },
   {
     num: '03',
-    title: 'Align & Coordinate',
-    desc: 'Thoughtful execution, focused stakeholder communication, and disciplined confidentiality.',
+    title: 'Explore options',
+    desc: 'We review relevant information and present practical options or recommendations within the agreed scope.',
   },
   {
     num: '04',
-    title: 'Follow Through',
-    desc: 'Consistent review and dependable support focused on long-term organisational clarity.',
+    title: 'Review next steps',
+    desc: 'We discuss decisions, owners, and follow-up needs; further implementation support is separately agreed.',
   },
 ] as const;
 
 const VALUES = [
   {
-    title: 'Professional Approach',
-    desc: 'Structured communication, documented scope, and respectful corporate conduct in every interaction.',
+    title: 'Begin with context',
+    desc: 'We take time to understand the organisation’s situation, priorities, and constraints before discussing next steps.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
-        <path d="M9 12l2 2 4-4" />
+        <circle cx="12" cy="12" r="9" />
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
       </svg>
     ),
   },
   {
-    title: 'Business-Focused Solutions',
-    desc: 'Practical recommendations grounded in real organisational priorities rather than generic templates.',
+    title: 'Make the scope clear',
+    desc: 'A useful engagement starts with shared understanding of the question, expected work, and responsibilities.',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M9 11l3 3L22 4" />
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Keep recommendations practical',
+    desc: 'Advice connects to capacity, timing, and resources—supporting informed decisions without unsupported guarantees.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M3 17l6-6 4 4 8-8" />
@@ -52,24 +62,14 @@ const VALUES = [
     ),
   },
   {
-    title: 'People-Oriented Thinking',
-    desc: 'Recognising that lasting business performance depends on aligned teams and thoughtful decisions.',
+    title: 'Consider people alongside plans',
+    desc: 'Business decisions affect teams, roles, and daily work. A people-aware lens helps organisations plan responsibly.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Commitment to Quality',
-    desc: 'Disciplined attention to detail, discretion, and dependable follow-through across engagements.',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
       </svg>
     ),
   },
@@ -89,25 +89,25 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 2. Strong Split-Layout Hero */}
+      {/* 1. Split-Layout Hero */}
       <section className="split-hero">
         <div className="container">
           <div className="split-hero__grid">
             <div>
-              <span className="eyebrow">Management &amp; People Consultancy</span>
+              <span className="eyebrow">Management Consultancy &amp; People Solutions</span>
               <h1 className="split-hero__title">
-                Better Business Begins With Better Decisions.
+                Turn business priorities into clearer plans&mdash;and people solutions.
               </h1>
               <p className="split-hero__lead">
-                Management consultancy and people-focused solutions designed to support business
-                growth and organisational success.
+                RJHITANSH Consultancies Private Limited focuses on management consultancy and a
+                considered, people-focused approach to organisational priorities and growth.
               </p>
               <div className="split-hero__actions">
-                <Link className="btn btn--gold" href="/services">
-                  Explore Our Services
+                <Link className="btn btn--gold" href="/contact-us">
+                  Discuss a Business Need
                 </Link>
-                <Link className="btn btn--outline-light" href="/careers">
-                  Explore Opportunities
+                <Link className="btn btn--outline-light" href="/services">
+                  Explore Our Services
                 </Link>
               </div>
               <div className="split-hero__pillars">
@@ -127,7 +127,7 @@ export default async function HomePage() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
-                  Confidential Advisory
+                  Clear, Confidential Scope
                 </span>
               </div>
             </div>
@@ -139,13 +139,13 @@ export default async function HomePage() {
                   <source srcSet="/images/hero-consulting-team.webp" type="image/webp" />
                   <img
                     src="/images/hero-consulting-team.jpg"
-                    alt="Executives collaborating in a sunlit corporate boardroom with deep forest-green stone and brass accents"
+                    alt="Consultant reviewing business priorities with an organisation's leadership team"
                     width={1152}
                     height={864}
                     fetchPriority="high"
                   />
                 </picture>
-                <div className="split-hero__tag">RJHITANSH Advisory &amp; Talent Desk</div>
+                <div className="split-hero__tag">RJHITANSH Advisory &amp; People Desk</div>
               </div>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default async function HomePage() {
         <div className="split-hero__accent-line" aria-hidden="true" />
       </section>
 
-      {/* 3. Prominent Job Search Interface */}
+      {/* 2. Prominent Job Search Interface */}
       <section className="job-search-band" aria-label="Job search">
         <div className="container">
           <div className="job-search-bar">
@@ -163,11 +163,11 @@ export default async function HomePage() {
                   <rect x="2" y="7" width="20" height="14" rx="2" />
                   <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
                 </svg>
-                Search Career Opportunities
+                Find a role that fits your next step
               </span>
               <div className="job-search-bar__quick">
-                <Link href="/submit-resume">Submit Resume &rarr;</Link>
-                <Link href="/for-employers">Hire Talent &rarr;</Link>
+                <Link href="/submit-resume">Submit Your Resume &rarr;</Link>
+                <Link href="/for-employers">Discuss a Hiring Need &rarr;</Link>
               </div>
             </div>
             <form method="get" action="/careers" className="job-search-bar__form" role="search">
@@ -176,12 +176,12 @@ export default async function HomePage() {
                   <circle cx="11" cy="11" r="7" />
                   <path d="M21 21l-4.3-4.3" />
                 </svg>
-                <label className="sr-only" htmlFor="hero-job-q">Job title or keyword</label>
+                <label className="sr-only" htmlFor="hero-job-q">Search by job title or skill</label>
                 <input
                   id="hero-job-q"
                   name="q"
                   type="search"
-                  placeholder="Job title, role, or keyword"
+                  placeholder="Search by job title, skill, or keyword"
                 />
               </div>
               <div className="search-input-wrap">
@@ -205,7 +205,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. About RJHITANSH */}
+      {/* 3. About RJHITANSH */}
       <section className="section" id="about">
         <div className="container">
           <Reveal className="about-editorial">
@@ -215,7 +215,7 @@ export default async function HomePage() {
                   <source srcSet="/images/about-collaboration.webp" type="image/webp" />
                   <img
                     src="/images/about-collaboration.jpg"
-                    alt="Senior business advisor reviewing strategy notes with a founder in a sunlit office"
+                    alt="Team discussion focused on business planning and people needs"
                     width={1152}
                     height={864}
                     loading="lazy"
@@ -230,35 +230,35 @@ export default async function HomePage() {
 
             <div>
               <span className="eyebrow">About RJHITANSH</span>
-              <h2>Your Partner in Thoughtful Business Growth</h2>
+              <h2>Thoughtful advice for business decisions and people needs</h2>
               <p style={{ fontSize: 'var(--text-lead)', color: 'var(--color-text-muted)' }}>
-                RJHITANSH Consultancies Private Limited is a Jaipur-based advisory firm built on a
-                simple principle: strong organisations are shaped by clear management decisions and
-                the right people.
+                RJHITANSH Consultancies Private Limited is focused on helping organisations examine
+                priorities, clarify decisions, and consider practical next steps.
               </p>
               <p style={{ color: 'var(--color-text-muted)' }}>
-                We bring structured thinking, honest communication, and a calm, business-first
-                approach to every conversation—keeping complexity out and practical clarity in.
+                Starting with a clear understanding of the business context and the question at
+                hand, our communication stays transparent about scope, responsibilities, and
+                people-aware thinking.
               </p>
 
               <div className="about-mvv-grid">
                 <div className="about-mvv">
                   <h3>Mission</h3>
-                  <p>Deliver grounded consultancy that brings clarity to business priorities and people decisions.</p>
+                  <p>Help organisations think through business priorities with clarity and consider practical, responsible next steps.</p>
                 </div>
                 <div className="about-mvv">
                   <h3>Vision</h3>
-                  <p>Be a trusted corporate partner recognised for integrity, discipline, and people focus.</p>
+                  <p>Be a trusted consultancy partner for organisations seeking considered management guidance and people solutions.</p>
                 </div>
                 <div className="about-mvv">
-                  <h3>Approach</h3>
-                  <p>Listen deeply, structure transparently, and execute with accountability.</p>
+                  <h3>Core Values</h3>
+                  <p>Clarity, integrity, practicality, respect for people, and continuous learning.</p>
                 </div>
               </div>
 
               <div style={{ marginTop: 30 }}>
                 <Link className="text-link" href="/about-us">
-                  Explore our corporate profile <span className="arrow" aria-hidden="true">&rarr;</span>
+                  Read our corporate profile <span className="arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
@@ -266,16 +266,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Two Business Verticals (Visually Differentiated) */}
+      {/* 4. Two Business Verticals */}
       <section className="section section--light" id="services">
         <div className="container">
           <Reveal className="section-header">
             <div className="section-header__copy">
-              <span className="eyebrow">Business Verticals</span>
-              <h2>Two Complementary Capabilities</h2>
+              <span className="eyebrow">Our Services</span>
+              <h2>Management consultancy for clearer business decisions</h2>
               <p>
-                Structured around management consultancy and people-focused advisory, with service
-                scopes tailored and confirmed for each engagement.
+                A considered starting point for organisations reviewing priorities, operations,
+                and people needs—with exact scope agreed for each engagement.
               </p>
             </div>
             <Link className="text-link" href="/services">
@@ -311,26 +311,30 @@ export default async function HomePage() {
                   </div>
                   <h3>Management Consultancy</h3>
                   <p style={{ color: 'rgba(255,255,255,0.82)' }}>
-                    Business planning, management advisory and organisational improvement designed
-                    to bring practical structure to growing enterprises.
+                    A structured review of business priorities, organisational clarity, operating
+                    processes, and practical planning.
                   </p>
                   <ul className="vertical-card__list">
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Business planning &amp; management advisory
+                      Business direction and planning
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Organisational improvement &amp; clarity
+                      Organisation and role clarity
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Structured decision-making support
+                      Process and operating review
+                    </li>
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      Growth and implementation planning
                     </li>
                   </ul>
                   <div className="vertical-card__action">
                     <Link className="btn btn--gold" href="/services/management-consultancy">
-                      Explore Management Consultancy
+                      Discuss a Management Consultancy Need
                     </Link>
                   </div>
                 </div>
@@ -344,7 +348,7 @@ export default async function HomePage() {
                     <source srcSet="/images/service-hr-interview.webp" type="image/webp" />
                     <img
                       src="/images/service-hr-interview.jpg"
-                      alt="Two professionals engaged in a warm corporate interview conversation"
+                      alt="Professional meeting between a hiring leader and a candidate"
                       width={1200}
                       height={675}
                       loading="lazy"
@@ -364,26 +368,30 @@ export default async function HomePage() {
                   </div>
                   <h3>HR &amp; Recruitment Solutions</h3>
                   <p>
-                    Talent discovery and recruitment support connecting thoughtful organisations
-                    with capable professionals through a respectful process.
+                    People solutions shaped around your role definitions, hiring context, and
+                    internal people processes.
                   </p>
                   <ul className="vertical-card__list">
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Role-aligned talent discovery
+                      Recruitment brief and role definition
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Candidate evaluation &amp; coordination
+                      Candidate sourcing and shortlisting
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Hiring requirement support for employers
+                      Interview coordination
+                    </li>
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      HR process advisory
                     </li>
                   </ul>
                   <div className="vertical-card__action">
                     <Link className="btn btn--primary" href="/services/hr-recruitment-solutions">
-                      Explore HR Solutions
+                      Discuss a Hiring or HR Need
                     </Link>
                   </div>
                 </div>
@@ -393,18 +401,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. How We Work / Our Process */}
+      {/* 5. How We Work */}
       <section className="section" id="process">
         <div className="container">
           <Reveal className="section-header">
             <div className="section-header__copy">
               <span className="eyebrow">How We Work</span>
-              <h2>A Clear, Disciplined Process</h2>
+              <h2>A clear path from question to next step</h2>
               <p>
-                Whether advising leadership or coordinating a hiring brief, every engagement moves
-                through four transparent stages.
+                A simple process helps keep expectations aligned. The exact work and deliverables
+                are agreed for each engagement.
               </p>
             </div>
+            <Link className="text-link" href="/how-we-work">
+              Explore Our Process <span className="arrow" aria-hidden="true">&rarr;</span>
+            </Link>
           </Reveal>
 
           <Reveal className="process-grid">
@@ -419,13 +430,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. Latest Job Opportunities (Compact when empty) */}
+      {/* 6. Latest Job Opportunities */}
       <section className="section section--tight" id="latest-jobs">
         <div className="container">
-          <Reveal className="section-header" >
+          <Reveal className="section-header">
             <div className="section-header__copy">
               <span className="eyebrow">Careers</span>
-              <h2>Latest Job Opportunities</h2>
+              <h2>Find a role that fits your next step</h2>
             </div>
             <Link className="text-link" href="/careers">
               View All Jobs <span className="arrow" aria-hidden="true">&rarr;</span>
@@ -441,18 +452,18 @@ export default async function HomePage() {
           ) : (
             <Reveal className="jobs-compact-cta">
               <div>
-                <h3>No active vacancies are currently listed.</h3>
+                <h3>There are no current openings listed.</h3>
                 <p>
-                  Share your resume securely and our team will keep your profile in view for
-                  relevant future opportunities.
+                  Please check back soon for future opportunities, or submit your resume for
+                  confidential consideration.
                 </p>
               </div>
               <div className="jobs-compact-cta__actions">
                 <Link className="btn btn--primary" href="/submit-resume">
-                  Submit Resume
+                  Submit Your Resume
                 </Link>
                 <Link className="btn btn--outline" href="/careers">
-                  Visit Job Portal
+                  View All Jobs
                 </Link>
               </div>
             </Reveal>
@@ -460,16 +471,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8. Employer Hiring CTA */}
+      {/* 7. Employer CTA */}
       <EmployerCta />
 
-      {/* 9. Company Values */}
-      <section className="section" id="values">
+      {/* 8. Why Choose Us */}
+      <section className="section" id="why-us">
         <div className="container">
           <Reveal className="section-header">
             <div className="section-header__copy">
-              <span className="eyebrow">Core Values</span>
-              <h2>What Defines Our Work</h2>
+              <span className="eyebrow">Why Choose Us</span>
+              <h2>A considered approach, from the first conversation</h2>
+              <p>
+                The way a consultancy works matters as much as the question it is asked to solve.
+              </p>
             </div>
           </Reveal>
           <Reveal className="grid-4">
@@ -484,14 +498,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10. Industries — Rendered strictly ONLY when confirmed categories are enabled */}
+      {/* 9. Industries — only rendered when confirmed */}
       {confirmedIndustries.length > 0 && (
         <section className="section section--light" id="industries">
           <div className="container">
             <Reveal className="section-header">
               <div className="section-header__copy">
                 <span className="eyebrow">Industries</span>
-                <h2>Confirmed Sectors</h2>
+                <h2>Business contexts we support</h2>
               </div>
               <Link className="text-link" href="/industries">
                 View All <span className="arrow" aria-hidden="true">&rarr;</span>
@@ -509,7 +523,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 11. Contact Section */}
+      {/* 10. Contact Section */}
       <ContactSection settings={settings} />
     </>
   );

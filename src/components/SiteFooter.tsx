@@ -21,9 +21,14 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               </picture>
             </Link>
             <p>
-              Practical consultancy and people-focused solutions designed to support business
-              growth and organisational success.
+              RJHITANSH Consultancies Private Limited focuses on management consultancy and
+              people-focused advisory supporting clearer business priorities and decisions.
             </p>
+            <div style={{ marginTop: 18 }}>
+              <Link className="btn btn--gold btn--sm" href="/contact-us">
+                Discuss a Business Need
+              </Link>
+            </div>
             <div className="footer-cin">CIN: {settings.cin}</div>
           </div>
 
@@ -31,10 +36,11 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             <h4>Quick Links</h4>
             <ul>
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/about-us">About Us</Link></li>
-              <li><Link href="/industries">Industries</Link></li>
-              <li><Link href="/for-employers">For Employers</Link></li>
-              <li><Link href="/contact-us">Contact Us</Link></li>
+              <li><Link href="/about-us">About</Link></li>
+              <li><Link href="/services">Our Services</Link></li>
+              <li><Link href="/how-we-work">How We Work</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
+              <li><Link href="/contact-us">Contact</Link></li>
             </ul>
           </div>
 

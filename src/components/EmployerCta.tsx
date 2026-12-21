@@ -8,18 +8,18 @@ export default function EmployerCta() {
         <Reveal className="cta-band">
           <div className="cta-band__copy">
             <span className="eyebrow">For Employers</span>
-            <h2>Looking for the Right Talent?</h2>
+            <h2>Make your next hire with a clearer brief.</h2>
             <p>
-              Share your hiring requirements with our team and let us understand how we can support
-              your organisation&apos;s priorities with discretion and clarity.
+              Share the role, capabilities, and timing your organisation is considering. Our team
+              will review your enquiry and confirm scope and next steps directly.
             </p>
           </div>
           <div className="cta-band__actions">
             <Link className="btn btn--gold" href="/for-employers">
-              Submit Hiring Requirement
+              Discuss a Hiring Need
             </Link>
             <Link className="btn btn--outline-light" href="/contact-us">
-              Contact Our Team
+              Start a Conversation
             </Link>
           </div>
         </Reveal>

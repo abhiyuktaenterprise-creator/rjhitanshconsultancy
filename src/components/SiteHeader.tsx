@@ -126,13 +126,13 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
               </div>
             </div>
 
-            <Link href="/for-employers" aria-current={isActive('/for-employers') ? 'page' : undefined}>Employers</Link>
+            <Link href="/how-we-work" aria-current={isActive('/how-we-work') ? 'page' : undefined}>How We Work</Link>
             <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
             <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
 
           <Link className="btn btn--primary btn--sm header-cta" href="/contact-us">
-            Get in Touch
+            Discuss a Need
           </Link>
 
           <button
@@ -185,6 +185,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
               <Link href="/services/management-consultancy">Management Consultancy</Link>
               <Link href="/services/hr-recruitment-solutions">HR &amp; Recruitment Solutions</Link>
             </div>
+            <Link href="/how-we-work">How We Work</Link>
             <Link href="/for-employers">For Employers</Link>
             <Link href="/careers">Careers</Link>
             <Link href="/submit-resume">Submit Resume</Link>

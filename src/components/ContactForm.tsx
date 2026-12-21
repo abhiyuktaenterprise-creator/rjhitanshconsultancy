@@ -100,7 +100,7 @@ export default function ContactForm() {
 
       <div>
         <button type="submit" className="btn btn--primary" disabled={submitting}>
-          {submitting ? 'Sending...' : 'Send Message'}
+          {submitting ? 'Sending...' : 'Send Enquiry'}
         </button>
       </div>
     </form>

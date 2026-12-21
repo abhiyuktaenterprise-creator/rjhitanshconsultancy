@@ -21,8 +21,11 @@ export default async function IndustriesPage() {
         <div className="container">
           <Breadcrumbs current="Industries" />
           <span className="eyebrow">Sector Focus</span>
-          <h1>Industries</h1>
-          <p>Only confirmed industry categories approved by RJHITANSH management are published here.</p>
+          <h1>Business contexts we may support</h1>
+          <p>
+            Management and people-related questions arise across sectors. Only formally confirmed
+            industry categories are published here.
+          </p>
         </div>
       </section>
 

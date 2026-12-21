@@ -37,69 +37,74 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
   {
-    id: 'svc-biz-advisory',
-    title: 'Business Advisory',
+    id: 'svc-biz-direction',
+    title: 'Business Direction and Planning',
     vertical: 'management',
     summary:
-      'Structured advisory support to strengthen leadership decisions and commercial governance.',
+      'Facilitate a structured review of objectives, priorities, constraints, and practical next steps.',
     status: 'draft',
     order: 1,
   },
   {
-    id: 'svc-mgmt-planning',
-    title: 'Management Planning',
+    id: 'svc-org-clarity',
+    title: 'Organisation and Role Clarity',
     vertical: 'management',
     summary:
-      'Practical planning frameworks aligned to organisational objectives and accountability.',
+      'Review how responsibilities and decision-making are arranged, identifying areas for sharper alignment.',
     status: 'draft',
     order: 2,
   },
   {
-    id: 'svc-ops-improvement',
-    title: 'Operational Improvement',
+    id: 'svc-process-review',
+    title: 'Process and Operating Review',
     vertical: 'management',
     summary:
-      'Process clarity and workflow refinement focused on dependable day-to-day execution.',
+      'Examine selected business processes to surface friction points and practical improvement opportunities.',
     status: 'draft',
     order: 3,
   },
   {
-    id: 'svc-biz-strategy',
-    title: 'Business Strategy',
+    id: 'svc-growth-planning',
+    title: 'Growth and Implementation Planning',
     vertical: 'management',
-    summary: 'Forward-looking strategic analysis to guide sustainable business growth.',
+    summary:
+      'Translate agreed priorities into a sequenced action plan with clear ownership and review points.',
     status: 'draft',
     order: 4,
   },
   {
-    id: 'svc-talent-sourcing',
-    title: 'Talent Sourcing',
+    id: 'svc-role-definition',
+    title: 'Recruitment Brief and Role Definition',
     vertical: 'hr',
-    summary: 'Targeted identification of relevant candidates aligned with role expectations.',
+    summary:
+      'Clarify the role, responsibilities, required capabilities, and selection criteria with the hiring team.',
     status: 'draft',
     order: 5,
   },
   {
-    id: 'svc-recruitment-support',
-    title: 'Recruitment Support',
+    id: 'svc-sourcing-shortlisting',
+    title: 'Candidate Sourcing and Shortlisting',
     vertical: 'hr',
-    summary: 'Structured coordination across hiring stages from brief definition to shortlist.',
+    summary:
+      'Identify and present relevant candidate profiles aligned against an agreed role brief.',
     status: 'draft',
     order: 6,
   },
   {
-    id: 'svc-candidate-screening',
-    title: 'Candidate Screening',
+    id: 'svc-interview-coordination',
+    title: 'Interview Coordination',
     vertical: 'hr',
-    summary: 'Consistent profile evaluation to support informed employer hiring decisions.',
+    summary:
+      'Structured coordination across interview stages and communication between hiring teams and candidates.',
     status: 'draft',
     order: 7,
   },
   {
-    id: 'svc-staffing-support',
-    title: 'Staffing Support',
+    id: 'svc-hr-process-advisory',
+    title: 'HR Process Advisory',
     vertical: 'hr',
-    summary: 'Flexible workforce support subject to approved engagement scope.',
+    summary:
+      'Focused review of selected people processes and internal documentation within agreed advisory scope.',
     status: 'draft',
     order: 8,
   },
