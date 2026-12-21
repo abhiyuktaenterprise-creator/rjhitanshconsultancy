@@ -6,10 +6,10 @@
    ========================================================================== */
 
 :root {
-	--color-forest: #1c322d;
+	--color-forest: #123b32;
 	--color-forest-brand: #123b32;
-	--color-forest-deep: #112420;
-	--color-forest-soft: #25423b;
+	--color-forest-deep: #0c2922;
+	--color-forest-soft: #1b4d42;
 	--color-forest-tint: #eef2ef;
 	--color-gold: #b9a16b;
 	--color-gold-action: #ebb552;
@@ -394,10 +394,13 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 }
 .split-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .split-hero__pillars {
-	display: flex; flex-wrap: wrap; gap: 10px 22px;
+	display: flex; flex-wrap: wrap; gap: 8px 18px;
 	margin-top: 1.65rem; padding-top: 1.25rem;
 	border-top: 1px solid rgba(255, 255, 255, 0.12);
-	font-family: var(--font-mono); font-size: 0.76rem; color: rgba(255, 255, 255, 0.76);
+	font-family: var(--font-mono); font-size: 0.72rem; color: rgba(255, 255, 255, 0.78);
+}
+@media (min-width: 640px) {
+	.split-hero__pillars { font-size: 0.76rem; gap: 10px 22px; }
 }
 .split-hero__pillars span { display: inline-flex; align-items: center; gap: 7px; }
 .split-hero__pillars svg { color: var(--color-gold-action); flex-shrink: 0; }
@@ -566,26 +569,6 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-text-muted);
 }
 
-/* Interactive About Tabs */
-.about-tabs { margin-top: 1.75rem; border-top: 1px solid var(--color-border); padding-top: 1.2rem; }
-.about-tabs__nav {
-	display: inline-flex; gap: 4px; padding: 4px;
-	background: var(--color-bg-light); border: 1px solid var(--color-border);
-	border-radius: var(--radius-pill); margin-bottom: 1.15rem; flex-wrap: wrap;
-}
-.about-tabs__btn {
-	background: transparent; border: 0; padding: 7px 16px; border-radius: var(--radius-pill);
-	font-family: var(--font-heading); font-size: 0.86rem; font-weight: 600;
-	color: var(--color-text-muted); cursor: pointer;
-	transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
-}
-.about-tabs__btn:hover { color: var(--color-forest); }
-.about-tabs__btn.is-active { background: var(--color-forest); color: var(--color-white); }
-.about-tabs__panel h3 { font-size: 1.06rem; color: var(--color-forest); margin-bottom: 6px; }
-.about-tabs__panel p { font-size: 0.95rem; color: var(--color-text-muted); margin: 0; }
-.about-tabs__values { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 0.91rem; color: var(--color-text-muted); }
-.about-tabs__values strong { color: var(--color-forest); }
-
 /* Vertical Bento Cards (16px radius) */
 .vertical-card {
 	display: flex; flex-direction: column;
@@ -657,6 +640,12 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	font-size: 0.78rem;
 	font-weight: 600;
 	margin-bottom: 14px;
+	transition: background-color 0.24s var(--ease-out), color 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+}
+.process-step:hover .process-step__num {
+	background: var(--color-gold-action);
+	color: var(--color-forest-deep);
+	transform: scale(1.06);
 }
 .process-step h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .process-step p { font-size: 0.92rem; color: var(--color-text-muted); }
@@ -675,6 +664,11 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	background: var(--color-white); border: 1px solid var(--color-border);
 	color: var(--color-forest); display: inline-flex; align-items: center; justify-content: center;
 	margin-bottom: 16px;
+	transition: background-color 0.24s var(--ease-out), border-color 0.24s var(--ease-out), color 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+}
+.value-item:hover .value-item__icon {
+	background: var(--color-forest); border-color: var(--color-forest); color: var(--color-gold-action);
+	transform: scale(1.06);
 }
 .value-item h3 { font-size: 1.12rem; margin-bottom: 8px; }
 .value-item p { font-size: 0.92rem; color: var(--color-text-muted); }
@@ -798,12 +792,30 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	width: 30px; height: 30px; border-radius: var(--radius-pill);
 	border: 1px solid var(--color-border-strong);
 	display: inline-flex; align-items: center; justify-content: center;
-	font-size: 1.1rem; color: var(--color-gold-text); flex-shrink: 0;
+	font-size: 1.15rem; line-height: 1; color: var(--color-gold-text); flex-shrink: 0;
+	transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.26s var(--ease-out);
 }
 .faq-item.is-open .faq-icon {
 	background: var(--color-forest); border-color: var(--color-forest); color: var(--color-gold-action);
+	transform: rotate(45deg);
 }
-.faq-panel { padding: 0 36px 20px 0; }
+.faq-panel-wrap {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.32s var(--ease-out), opacity 0.24s var(--ease-out);
+}
+.faq-item.is-open .faq-panel-wrap {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+.faq-panel {
+	min-height: 0;
+	overflow: hidden;
+	padding: 0 36px 0 0;
+	transition: padding-bottom 0.32s var(--ease-out);
+}
+.faq-item.is-open .faq-panel { padding-bottom: 20px; }
 .faq-panel p { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.65; margin: 0; }
 
 /* Contact Section */
@@ -814,6 +826,27 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
 }
 .contact-panel h3 { color: var(--color-white); font-size: 1.5rem; margin-bottom: 0.45rem; }
+.contact-panel__highlights {
+	display: grid;
+	gap: 12px;
+	padding-block: 18px;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.contact-panel__highlights > div {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.92rem;
+	color: rgba(255, 255, 255, 0.86);
+}
+.contact-panel__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--color-gold-action);
+	flex-shrink: 0;
+}
 .contact-panel__items { display: flex; flex-direction: column; gap: 18px; }
 .contact-panel__item strong {
 	display: block; font-family: var(--font-mono); font-size: 0.7rem;
@@ -901,7 +934,7 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 /* Footer */
 .site-footer {
 	background: var(--color-forest-deep); color: rgba(255, 255, 255, 0.78);
-	padding-top: clamp(4.25rem, 6.5vw, 5.5rem); padding-bottom: 32px;
+	padding-top: clamp(4.25rem, 6.5vw, 5.5rem); padding-bottom: 84px;
 	border-top: 2px solid var(--color-gold-action);
 }
 .footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
@@ -930,8 +963,28 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 .footer-bottom__links a:hover { color: var(--color-gold-action); }
 
 /* Motion & Helpers */
-.reveal { opacity: 0.94; transform: translateY(10px); transition: opacity 0.4s var(--ease-out), transform 0.44s var(--ease-out); }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@keyframes v1FadeUp {
+	from { opacity: 0.92; transform: translateY(14px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes v1FrameIn {
+	from { opacity: 0.92; transform: translateY(14px) scale(0.985); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-anim { animation: v1FadeUp 0.62s var(--ease-out) both; }
+.hero-d1 { animation-delay: 40ms; }
+.hero-d2 { animation-delay: 110ms; }
+.hero-d3 { animation-delay: 180ms; }
+.hero-d4 { animation-delay: 250ms; }
+.hero-d5 { animation-delay: 320ms; }
+.hero-bento-anim { animation: v1FrameIn 0.76s var(--ease-out) 130ms both; }
+.text-link:hover .arrow { transform: translateX(4px); }
+.reveal {
+	opacity: 0.94; transform: translateY(12px);
+	transition: opacity 0.48s var(--ease-out), transform 0.52s var(--ease-out);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
 
 .draft-banner {
 	background: var(--color-gold-soft); border: 1px solid rgba(185, 161, 107, 0.45);
@@ -1006,6 +1059,7 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 	*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+	.hero-anim, .hero-bento-anim { animation: none !important; }
 	.reveal { opacity: 1; transform: none; }
 }
 

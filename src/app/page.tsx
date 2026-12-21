@@ -95,15 +95,15 @@ export default async function HomePage() {
         <div className="container">
           <div className="split-hero__grid">
             <div>
-              <span className="eyebrow">Management Consultancy &amp; People Solutions</span>
-              <h1 className="split-hero__title">
+              <span className="eyebrow hero-anim hero-d1">Management Consultancy &amp; People Solutions</span>
+              <h1 className="split-hero__title hero-anim hero-d2">
                 Turn business priorities into clearer plans&mdash;and people solutions.
               </h1>
-              <p className="split-hero__lead">
+              <p className="split-hero__lead hero-anim hero-d3">
                 RJHITANSH Consultancies Private Limited focuses on management consultancy and a
                 considered, people-focused approach to organisational priorities and growth.
               </p>
-              <div className="split-hero__actions">
+              <div className="split-hero__actions hero-anim hero-d4">
                 <Link className="btn btn--gold" href="/contact-us">
                   Discuss a Business Need
                 </Link>
@@ -111,7 +111,7 @@ export default async function HomePage() {
                   Explore Our Services
                 </Link>
               </div>
-              <div className="split-hero__pillars">
+              <div className="split-hero__pillars hero-anim hero-d5">
                 <span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M20 6L9 17l-5-5" />
@@ -133,7 +133,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="hero-bento">
+            <div className="hero-bento hero-bento-anim">
               <div className="hero-bento__photo">
                 <picture>
                   <source srcSet="/images/hero-consulting-team.webp" type="image/webp" />
@@ -399,7 +399,7 @@ export default async function HomePage() {
               </article>
             </Reveal>
 
-            <Reveal>
+            <Reveal delay={110}>
               <article className="vertical-card vertical-card--light">
                 <div className="vertical-card__media">
                   <picture>

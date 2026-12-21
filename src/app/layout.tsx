@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.companyName,
       title: 'RJHITANSH Consultancies Private Limited',
       description: settings.tagline,
-      images: [{ url: '/images/hero-office.jpg', width: 1344, height: 756 }],
+      images: [{ url: '/images/hero-consulting-team.jpg', width: 1152, height: 864 }],
     },
     twitter: {
       card: 'summary_large_image',

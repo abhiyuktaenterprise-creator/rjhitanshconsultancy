@@ -26,6 +26,21 @@ export default function ContactSection({ settings }: { settings: SiteSettings })
               </p>
             </div>
 
+            <div className="contact-panel__highlights">
+              <div>
+                <span className="contact-panel__dot" aria-hidden="true" />
+                <span>Management consultancy &amp; planning briefs</span>
+              </div>
+              <div>
+                <span className="contact-panel__dot" aria-hidden="true" />
+                <span>Employer hiring requirements &amp; coordination</span>
+              </div>
+              <div>
+                <span className="contact-panel__dot" aria-hidden="true" />
+                <span>Private candidate enquiries &amp; CV submissions</span>
+              </div>
+            </div>
+
             <div className="contact-panel__items">
               <div className="contact-panel__item">
                 <strong>Registered Office</strong>

@@ -38,15 +38,17 @@ export default function FaqAccordion() {
               onClick={() => setOpenIdx(isOpen ? null : idx)}
             >
               <span>{item.q}</span>
-              <span className="faq-icon" aria-hidden="true">
-                {isOpen ? '−' : '+'}
-              </span>
+              <span className="faq-icon" aria-hidden="true">+</span>
             </button>
-            {isOpen && (
-              <div className="faq-panel" id={`faq-panel-${idx}`}>
+            <div
+              className="faq-panel-wrap"
+              id={`faq-panel-${idx}`}
+              aria-hidden={!isOpen}
+            >
+              <div className="faq-panel">
                 <p>{item.a}</p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
