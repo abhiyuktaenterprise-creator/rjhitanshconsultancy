@@ -128,6 +128,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
 
             <Link href="/how-we-work" aria-current={isActive('/how-we-work') ? 'page' : undefined}>How We Work</Link>
             <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
+            <Link href="/version-2" aria-current={isActive('/version-2') ? 'page' : undefined}>Version 2</Link>
             <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
 
@@ -188,6 +189,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/how-we-work">How We Work</Link>
             <Link href="/for-employers">For Employers</Link>
             <Link href="/careers">Careers</Link>
+            <Link href="/version-2">Version 2</Link>
             <Link href="/submit-resume">Submit Resume</Link>
             <Link href="/contact-us">Contact Us</Link>
           </nav>

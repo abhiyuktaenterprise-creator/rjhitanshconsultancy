@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
+import { DM_Serif_Display, Inter, JetBrains_Mono, Manrope } from 'next/font/google';
 import BackToTop from '@/components/BackToTop';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
@@ -25,6 +25,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+const dmSerif = DM_Serif_Display({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-dm-serif',
   display: 'swap',
 });
 
@@ -66,9 +73,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const orgJsonLd = buildOrganizationJsonLd(settings);
 
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} ${dmSerif.variable}`}>
       <head>
-        <style>{`:root{--font-heading:var(--font-manrope),-apple-system,BlinkMacSystemFont,sans-serif;--font-body:var(--font-inter),-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:var(--font-jetbrains-mono),ui-monospace,SFMono-Regular,monospace;}`}</style>
+        <style>{`:root{--font-heading:var(--font-manrope),-apple-system,BlinkMacSystemFont,sans-serif;--font-body:var(--font-inter),-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:var(--font-jetbrains-mono),ui-monospace,SFMono-Regular,monospace;--font-serif:var(--font-dm-serif),Georgia,serif;}`}</style>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

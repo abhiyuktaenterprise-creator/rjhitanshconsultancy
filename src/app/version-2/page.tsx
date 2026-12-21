@@ -1,0 +1,316 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ContactForm from '@/components/ContactForm';
+import JobCard from '@/components/JobCard';
+import { getPublishedJobs, getSettings } from '@/lib/store';
+import './v2.css';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Version 2 — Management Consultancy',
+  description:
+    'Explore management consultancy services from RJHITANSH Consultancies Private Limited. Connect with our team to discuss your organisation’s business needs.',
+  alternates: { canonical: '/version-2' },
+};
+
+const VALUE_STRIP = [
+  'Practical business thinking',
+  'Clear recommendations',
+  'Collaborative approach',
+  'Focus on agreed priorities',
+] as const;
+
+const APPROACH = [
+  ['01', 'Understand', 'Learn the business context, constraints, and the core challenge to address.'],
+  ['02', 'Assess', 'Review the current situation, priorities, and key operational questions.'],
+  ['03', 'Recommend', 'Present practical options and a structured action plan for consideration.'],
+  ['04', 'Support', 'Help your organisation move thoughtfully through agreed next steps.'],
+] as const;
+
+export default async function VersionTwoPage() {
+  const [settings, jobs] = await Promise.all([getSettings(), getPublishedJobs()]);
+  const latestJobs = jobs.slice(0, 4);
+
+  return (
+    <div className="v2-page">
+      {/* Subtle Preview Switch Bar */}
+      <div className="v2-indicator">
+        <div className="v2-container v2-indicator__inner">
+          <span>
+            Viewing <strong>Version 2</strong> — Editorial layout based on the Level Up Coaching
+            design guide.
+          </span>
+          <Link href="/">Switch to Version 1 (Home) &rarr;</Link>
+        </div>
+      </div>
+
+      {/* 1. Editorial Full-Bleed Hero */}
+      <section className="v2-hero">
+        <picture>
+          <source srcSet="/images/hero-office.webp" type="image/webp" />
+          <img
+            className="v2-hero__img"
+            src="/images/hero-office.jpg"
+            alt="Modern corporate boardroom with forest-green stone and brass detailing"
+            width={1344}
+            height={756}
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="v2-hero__scrim" aria-hidden="true" />
+        <div className="v2-container">
+          <div className="v2-hero__content">
+            <span className="v2-eyebrow">Management Consultancy</span>
+            <h1 className="v2-hero__title">Build a stronger business with clearer direction.</h1>
+            <p className="v2-hero__lead">
+              Practical business consulting to help organisations improve decisions, strengthen
+              operations and move forward with confidence.
+            </p>
+            <div className="v2-hero__actions">
+              <a className="v2-btn v2-btn--light" href="#v2-contact">
+                Discuss Your Business
+              </a>
+              <a className="v2-btn v2-btn--outline-light" href="#v2-services">
+                Explore Our Services
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Value Strip */}
+      <section className="v2-value-strip" aria-label="Core approach highlights">
+        <div className="v2-container">
+          <div className="v2-value-strip__grid">
+            {VALUE_STRIP.map((item) => (
+              <div className="v2-value-strip__item" key={item}>
+                <span className="v2-value-strip__dot" aria-hidden="true" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. About */}
+      <section className="v2-section" id="v2-about">
+        <div className="v2-container">
+          <div className="v2-about">
+            <div className="v2-about__img">
+              <picture>
+                <source srcSet="/images/about-collaboration.webp" type="image/webp" />
+                <img
+                  src="/images/about-collaboration.jpg"
+                  alt="Senior advisor discussing strategy notes with a business leader"
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                />
+              </picture>
+            </div>
+            <div>
+              <span className="v2-eyebrow">About RJHITANSH</span>
+              <h2 className="v2-h2">A thoughtful partner for better business decisions.</h2>
+              <p>
+                {settings.companyName} focuses on management consultancy—working alongside
+                leadership teams to clarify priorities, examine operational realities, and identify
+                practical next steps.
+              </p>
+              <p>
+                Every engagement is framed around clear scope, calm communication, and mutual
+                accountability—without generic templates or exaggerated claims.
+              </p>
+              <div style={{ marginTop: 26 }}>
+                <Link className="v2-btn v2-btn--outline" href="/about-us">
+                  More About Us &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Services */}
+      <section className="v2-section v2-section--ivory" id="v2-services">
+        <div className="v2-container">
+          <span className="v2-eyebrow">Services</span>
+          <h2 className="v2-h2">Focused advisory pillars</h2>
+          <p className="v2-sub">
+            Structured around management consultancy as our primary object, with people-focused
+            advisory scoped individually upon confirmation.
+          </p>
+
+          <div className="v2-services-grid">
+            <article className="v2-service-card">
+              <div className="v2-service-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l7-4 7 4v14" />
+                  <path d="M9 11h6M9 15h6" />
+                </svg>
+              </div>
+              <h3>Management Consultancy</h3>
+              <p>
+                Practical advisory support helping organisations clarify strategy, strengthen
+                operations, and make better-informed management decisions.
+              </p>
+              <ul className="v2-service-list">
+                <li>Business strategy and planning</li>
+                <li>Process and operational improvement</li>
+                <li>Organisation and management advisory</li>
+                <li>Business performance review</li>
+              </ul>
+              <Link className="v2-service-link" href="/services/management-consultancy">
+                Explore Service &rarr;
+              </Link>
+            </article>
+
+            <article className="v2-service-card v2-service-card--gold">
+              <div className="v2-service-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3.5" />
+                  <path d="M3 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h3a4.5 4.5 0 0 1 4.5 4.5V20" />
+                  <path d="M16.5 11.5l2 2 3.5-3.5" />
+                </svg>
+              </div>
+              <h3>HR &amp; Recruitment</h3>
+              <p>
+                Measured people-focused guidance tailored around role clarity, hiring briefs, and
+                workforce alignment where formally confirmed.
+              </p>
+              <ul className="v2-service-list">
+                <li>Recruitment support</li>
+                <li>Talent acquisition</li>
+                <li>Workforce planning</li>
+                <li>HR advisory</li>
+              </ul>
+              <Link className="v2-service-link" href="/services/hr-recruitment-solutions">
+                Explore Service &rarr;
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Approach (4 Steps) */}
+      <section className="v2-section" id="v2-approach">
+        <div className="v2-container">
+          <span className="v2-eyebrow">Our Approach</span>
+          <h2 className="v2-h2">Four deliberate steps</h2>
+          <p className="v2-sub">
+            A calm, transparent rhythm from initial briefing to practical action.
+          </p>
+
+          <div className="v2-approach-grid">
+            {APPROACH.map(([num, title, desc]) => (
+              <div className="v2-step" key={num}>
+                <div className="v2-step__num">{num}</div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Latest Opportunities */}
+      <section className="v2-section v2-section--ivory" id="v2-opportunities">
+        <div className="v2-container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
+            <div>
+              <span className="v2-eyebrow">Careers</span>
+              <h2 className="v2-h2" style={{ marginBottom: 0 }}>Latest opportunities</h2>
+            </div>
+            <Link className="v2-service-link" href="/careers" style={{ marginTop: 0 }}>
+              View All Jobs &rarr;
+            </Link>
+          </div>
+
+          {latestJobs.length > 0 ? (
+            <div className="grid-2" style={{ marginTop: '2.25rem' }}>
+              {latestJobs.map((job) => (
+                <JobCard key={job.id} job={job} />
+              ))}
+            </div>
+          ) : (
+            <div className="v2-jobs-empty">
+              <p>
+                There are no current openings. You can still share your profile for future
+                opportunities.
+              </p>
+              <Link className="v2-btn v2-btn--primary" href="/submit-resume">
+                Submit Your Resume
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 7. Employer CTA */}
+      <section className="v2-section v2-section--forest">
+        <div className="v2-container">
+          <div className="v2-cta">
+            <div>
+              <span className="v2-eyebrow">Organisations</span>
+              <h2>Looking for the right support for your organisation?</h2>
+              <p className="v2-sub">
+                Tell us about your requirement and our team will respond to discuss an appropriate
+                scope.
+              </p>
+            </div>
+            <Link className="v2-btn v2-btn--light" href="/for-employers">
+              Send an Enquiry
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Contact */}
+      <section className="v2-section" id="v2-contact">
+        <div className="v2-container">
+          <span className="v2-eyebrow">Contact</span>
+          <h2 className="v2-h2">Talk to Our Team</h2>
+          <p className="v2-sub">
+            Share your business enquiry, consultancy question, or organisational requirement below.
+          </p>
+
+          <div className="v2-contact-grid">
+            <div className="v2-contact-meta">
+              <div>
+                <strong>Entity</strong>
+                <p>{settings.companyName}</p>
+              </div>
+              <div>
+                <strong>Registered Office</strong>
+                <p>{settings.address}</p>
+              </div>
+              <div>
+                <strong>CIN</strong>
+                <p style={{ fontVariantNumeric: 'tabular-nums' }}>{settings.cin}</p>
+              </div>
+              {settings.contactEmail && (
+                <div>
+                  <strong>Email</strong>
+                  <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
+                </div>
+              )}
+              {settings.contactPhone && (
+                <div>
+                  <strong>Phone</strong>
+                  <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}>
+                    {settings.contactPhone}
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div className="v2-contact-card">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
