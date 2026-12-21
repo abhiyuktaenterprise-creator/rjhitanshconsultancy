@@ -13,24 +13,39 @@ export default function V2Motion() {
       return;
     }
 
+    const toObserve: HTMLElement[] = [];
+    for (const el of els) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        el.classList.add('is-visible');
+      } else {
+        el.classList.add('is-pending');
+        toObserve.push(el);
+      }
+    }
+
+    if (toObserve.length === 0) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' },
     );
 
-    els.forEach((el) => observer.observe(el));
+    toObserve.forEach((el) => observer.observe(el));
 
-    // Safety fallback so nothing ever stays faded out
     const timer = window.setTimeout(() => {
-      els.forEach((el) => el.classList.add('is-visible'));
-    }, 1800);
+      toObserve.forEach((el) => {
+        el.classList.remove('is-pending');
+        el.classList.add('is-visible');
+      });
+    }, 1600);
 
     return () => {
       observer.disconnect();

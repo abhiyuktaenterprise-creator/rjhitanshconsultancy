@@ -361,11 +361,13 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 .split-hero::before {
 	content: '';
 	position: absolute;
-	inset: 0;
+	inset: -12%;
 	background:
-		radial-gradient(circle at 82% 24%, rgba(235, 181, 82, 0.16) 0%, transparent 46%),
-		radial-gradient(circle at 14% 88%, rgba(241, 205, 190, 0.12) 0%, transparent 42%);
+		radial-gradient(circle at 80% 26%, rgba(235, 181, 82, 0.22) 0%, transparent 42%),
+		radial-gradient(circle at 18% 82%, rgba(241, 205, 190, 0.14) 0%, transparent 40%);
 	pointer-events: none;
+	animation: heroGlowDrift 11s ease-in-out infinite alternate;
+	will-change: transform;
 }
 .split-hero__accent-line {
 	position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
@@ -439,6 +441,12 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 }
 .hero-bento__badge::before {
 	content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold-action);
+	animation: pulseDot 2.2s ease-in-out infinite;
+	will-change: transform, opacity;
+}
+.split-hero .eyebrow::before {
+	animation: pulseDot 2.4s ease-in-out infinite;
+	will-change: transform, opacity;
 }
 .hero-bento__tile {
 	border-radius: var(--radius-card);
@@ -573,12 +581,12 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 .vertical-card {
 	display: flex; flex-direction: column;
 	border-radius: var(--radius-card); overflow: hidden; height: 100%;
-	transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out);
+	transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.vertical-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.vertical-card:hover { transform: translateY(-6px); box-shadow: 0 24px 52px rgba(12, 41, 34, 0.14); }
 .vertical-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-forest-deep); }
-.vertical-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
-.vertical-card:hover .vertical-card__media img { transform: scale(1.03); }
+.vertical-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+.vertical-card:hover .vertical-card__media img { transform: scale(1.06); }
 .vertical-card__body { padding: clamp(1.6rem, 2.8vw, 2.25rem); display: flex; flex-direction: column; flex: 1; }
 .vertical-card__top { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
 .vertical-card__icon {
@@ -962,29 +970,115 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 .footer-bottom__links a { color: rgba(255, 255, 255, 0.72); }
 .footer-bottom__links a:hover { color: var(--color-gold-action); }
 
+/* Scroll Progress Bar */
+.scroll-progress {
+	position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 250;
+	pointer-events: none; background: transparent;
+}
+.scroll-progress span {
+	display: block; height: 100%; width: 100%;
+	transform-origin: left center;
+	transform: scaleX(0);
+	background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-action) 100%);
+	box-shadow: 0 0 10px rgba(235, 181, 82, 0.55);
+}
+.scroll-progress--v2 span {
+	background: linear-gradient(90deg, #002c5a 0%, #f2b835 100%);
+	box-shadow: 0 0 10px rgba(242, 184, 53, 0.65);
+}
+
 /* Motion & Helpers */
+@keyframes heroGlowDrift {
+	0% { transform: translate3d(0, 0, 0) scale(1); }
+	100% { transform: translate3d(-3%, 4%, 0) scale(1.08); }
+}
+@keyframes pulseDot {
+	0%, 100% { transform: scale(1); opacity: 1; }
+	50% { transform: scale(1.42); opacity: 0.5; }
+}
 @keyframes v1FadeUp {
-	from { opacity: 0.92; transform: translateY(14px); }
+	from { opacity: 0.35; transform: translateY(30px); }
 	to { opacity: 1; transform: translateY(0); }
 }
 @keyframes v1FrameIn {
-	from { opacity: 0.92; transform: translateY(14px) scale(0.985); }
+	from { opacity: 0.35; transform: translateY(28px) scale(0.95); }
 	to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.hero-anim { animation: v1FadeUp 0.62s var(--ease-out) both; }
-.hero-d1 { animation-delay: 40ms; }
-.hero-d2 { animation-delay: 110ms; }
-.hero-d3 { animation-delay: 180ms; }
-.hero-d4 { animation-delay: 250ms; }
-.hero-d5 { animation-delay: 320ms; }
-.hero-bento-anim { animation: v1FrameIn 0.76s var(--ease-out) 130ms both; }
-.text-link:hover .arrow { transform: translateX(4px); }
-.reveal {
-	opacity: 0.94; transform: translateY(12px);
-	transition: opacity 0.48s var(--ease-out), transform 0.52s var(--ease-out);
-	transition-delay: var(--reveal-delay, 0ms);
+.hero-anim { animation: v1FadeUp 0.76s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-d1 { animation-delay: 0ms; }
+.hero-d2 { animation-delay: 80ms; }
+.hero-d3 { animation-delay: 150ms; }
+.hero-d4 { animation-delay: 220ms; }
+.hero-d5 { animation-delay: 290ms; }
+.hero-bento-anim { animation: v1FrameIn 0.88s cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+
+/* Button sheen sweep */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+	content: ''; position: absolute; inset: 0;
+	background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+	transform: translateX(-115%);
+	transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	pointer-events: none;
 }
-.reveal.is-visible { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+.btn:hover::after { transform: translateX(115%); }
+.text-link:hover .arrow { transform: translateX(5px); }
+
+/* Progressive-Enhanced Scroll Reveals + Staggered Child Cascade */
+.reveal {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+	transition-delay: var(--reveal-delay, 0ms);
+	will-change: opacity, transform;
+}
+.reveal.is-pending {
+	opacity: 0;
+	transform: translateY(34px) scale(0.98);
+}
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	transition-delay: 0ms;
+}
+
+.reveal.process-grid.is-pending > *,
+.reveal.grid-4.is-pending > *,
+.reveal.grid-3.is-pending > *,
+.reveal.mv-bento.is-pending .mv-card,
+.reveal.mv-bento.is-pending .mv-value-tile {
+	opacity: 0;
+	transform: translateY(26px);
+}
+.reveal.process-grid > *,
+.reveal.grid-4 > *,
+.reveal.grid-3 > *,
+.reveal.mv-bento .mv-card,
+.reveal.mv-bento .mv-value-tile {
+	transition:
+		opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.24s var(--ease-out),
+		box-shadow 0.24s var(--ease-out);
+}
+.reveal.process-grid.is-visible > *:nth-child(2),
+.reveal.grid-4.is-visible > *:nth-child(2),
+.reveal.grid-3.is-visible > *:nth-child(2),
+.reveal.mv-bento.is-visible .mv-card:nth-child(2),
+.reveal.mv-bento.is-visible .mv-value-tile:nth-child(2) { transition-delay: 90ms; }
+.reveal.process-grid.is-visible > *:nth-child(3),
+.reveal.grid-4.is-visible > *:nth-child(3),
+.reveal.grid-3.is-visible > *:nth-child(3),
+.reveal.mv-bento.is-visible .mv-value-tile:nth-child(3) { transition-delay: 180ms; }
+.reveal.process-grid.is-visible > *:nth-child(4),
+.reveal.grid-4.is-visible > *:nth-child(4),
+.reveal.grid-3.is-visible > *:nth-child(4),
+.reveal.mv-bento.is-visible .mv-value-tile:nth-child(4) { transition-delay: 270ms; }
+
+.process-step:hover,
+.value-item:hover { transform: translateY(-5px); }
 
 .draft-banner {
 	background: var(--color-gold-soft); border: 1px solid rgba(185, 161, 107, 0.45);
@@ -1059,8 +1153,14 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 	*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-	.hero-anim, .hero-bento-anim { animation: none !important; }
-	.reveal { opacity: 1; transform: none; }
+	.hero-anim, .hero-bento-anim, .split-hero::before, .hero-bento__badge::before, .split-hero .eyebrow::before { animation: none !important; }
+	.btn::after { display: none; }
+	.reveal,
+	.reveal.process-grid > *,
+	.reveal.grid-4 > *,
+	.reveal.grid-3 > *,
+	.reveal.mv-bento .mv-card,
+	.reveal.mv-bento .mv-value-tile { opacity: 1; transform: none; }
 }
 
 /* Standalone Mission, Vision & Core Values Bento */

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
 import BackToTop from '@/components/BackToTop';
+import ScrollProgress from '@/components/ScrollProgress';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import VersionSwitcher from '@/components/VersionSwitcher';
@@ -79,6 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <ScrollProgress />
         <SiteHeader companyName={settings.companyName} cin={settings.cin} />
         <main id="main-content" role="main">
           {children}

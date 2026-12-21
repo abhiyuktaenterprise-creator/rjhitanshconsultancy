@@ -157,13 +157,22 @@
 /* Modern Energetic Jobingo-Inspired Navy Hero */
 .v2-hero {
   position: relative;
-  background:
-    radial-gradient(circle at 86% 20%, rgba(242, 184, 53, 0.18) 0%, transparent 40%),
-    linear-gradient(125deg, #001b38 0%, #002c5a 60%, #033b75 100%);
+  background: linear-gradient(125deg, #001b38 0%, #002c5a 60%, #033b75 100%);
   color: var(--v2-white);
   padding-top: clamp(2.75rem, 5vw, 3.85rem);
   padding-bottom: clamp(4.25rem, 5.8vw, 5.25rem);
   overflow: hidden;
+}
+.v2-hero::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(242, 184, 53, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 14% 84%, rgba(24, 100, 178, 0.24) 0%, transparent 42%);
+  pointer-events: none;
+  animation: v2GlowDrift 10s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .v2-hero::after {
   content: '';
@@ -629,10 +638,15 @@
 /* ==========================================================================
    Subtle Corporate Micro-Animations (GPU-composited, reduced-motion safe)
    ========================================================================== */
+@keyframes v2GlowDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(1.09); }
+}
+
 @keyframes v2FadeUp {
   from {
-    opacity: 0.92;
-    transform: translateY(14px);
+    opacity: 0.35;
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -642,8 +656,8 @@
 
 @keyframes v2FrameIn {
   from {
-    opacity: 0.92;
-    transform: translateY(14px) scale(0.98);
+    opacity: 0.35;
+    transform: translateY(28px) scale(0.95);
   }
   to {
     opacity: 1;
@@ -653,34 +667,34 @@
 
 @keyframes v2FloatBadge {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-7px); }
 }
 
 @keyframes v2PulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.32); opacity: 0.65; }
+  50% { transform: scale(1.48); opacity: 0.45; }
 }
 
 .v2-hero .v2-badge::before {
-  animation: v2PulseDot 2.8s ease-in-out infinite;
+  animation: v2PulseDot 2.1s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .v2-anim-in {
-  animation: v2FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: v2FadeUp 0.76s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.v2-d1 { animation-delay: 40ms; }
-.v2-d2 { animation-delay: 110ms; }
-.v2-d3 { animation-delay: 185ms; }
-.v2-d4 { animation-delay: 260ms; }
-.v2-d5 { animation-delay: 335ms; }
+.v2-d1 { animation-delay: 0ms; }
+.v2-d2 { animation-delay: 80ms; }
+.v2-d3 { animation-delay: 150ms; }
+.v2-d4 { animation-delay: 220ms; }
+.v2-d5 { animation-delay: 290ms; }
 
 .v2-anim-frame {
-  animation: v2FrameIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: v2FrameIn 0.88s cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
 }
 
 .v2-hero__float {
-  animation: v2FloatBadge 5.5s ease-in-out 900ms infinite;
+  animation: v2FloatBadge 4.2s ease-in-out 700ms infinite;
 }
 
 .v2-hero__float span {
@@ -691,22 +705,34 @@
   color: var(--v2-muted);
 }
 
-/* Scroll-triggered reveal */
+/* Progressive-enhanced scroll-triggered reveal */
 .v2-page [data-v2-reveal] {
-  opacity: 0.94;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: none;
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
   transition-delay: var(--v2-delay, 0ms);
+  will-change: opacity, transform;
+}
+.v2-page [data-v2-reveal].is-pending {
+  opacity: 0;
+  transform: translateY(36px) scale(0.975);
 }
 .v2-page [data-v2-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   transition-delay: 0ms;
 }
+.v2-sol-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--v2-navy);
+  box-shadow: 0 24px 52px rgba(0, 44, 90, 0.14);
+}
+.v2-sol-card__media img { transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+.v2-sol-card:hover .v2-sol-card__media img { transform: scale(1.06); }
 
 /* Button sheen & arrow nudge */
 .v2-btn {
@@ -789,6 +815,7 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-anim-in,
   .v2-anim-frame,
+  .v2-hero::before,
   .v2-hero__float,
   .v2-hero .v2-badge::before {
     animation: none !important;
