@@ -1001,3 +1001,113 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 	.reveal { opacity: 1; transform: none; }
 }
+
+/* Standalone Mission, Vision & Core Values Bento */
+.mv-bento {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.mv-bento__top {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+}
+@media (min-width: 768px) {
+	.mv-bento__top { grid-template-columns: repeat(2, 1fr); }
+}
+.mv-card {
+	border-radius: var(--radius-card);
+	padding: clamp(1.75rem, 3vw, 2.5rem);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+}
+.mv-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.mv-card--dark {
+	background: var(--color-forest);
+	color: rgba(255, 255, 255, 0.86);
+	border: 1px solid var(--color-forest);
+}
+.mv-card--dark h3 { color: var(--color-white); font-size: clamp(1.32rem, 1.8vw, 1.62rem); margin: 0; }
+.mv-card--dark p { color: rgba(255, 255, 255, 0.84); margin: 0; }
+.mv-card--white {
+	background: var(--color-white);
+	color: var(--color-text-muted);
+	border: 1px solid var(--color-border);
+}
+.mv-card--white h3 { color: var(--color-forest); font-size: clamp(1.32rem, 1.8vw, 1.62rem); margin: 0; }
+.mv-card--white p { color: var(--color-text-muted); margin: 0; }
+
+.mv-card__pill {
+	display: inline-flex;
+	align-self: flex-start;
+	padding: 5px 13px;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	background: var(--color-gold-soft);
+	color: var(--color-gold-text);
+	border: 1px solid rgba(185, 161, 107, 0.35);
+}
+.mv-card--dark .mv-card__pill {
+	background: rgba(235, 181, 82, 0.14);
+	color: var(--color-gold-metallic);
+	border-color: rgba(235, 181, 82, 0.34);
+}
+
+.mv-values-wrap {
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card);
+	padding: clamp(1.75rem, 3vw, 2.5rem);
+}
+.mv-values-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 18px;
+	margin-bottom: 22px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--color-border);
+}
+.mv-values-head h3 { margin: 0; font-size: 1.35rem; color: var(--color-forest); }
+
+.mv-value-tile {
+	background: var(--color-bg-light);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-control);
+	padding: 20px;
+	transition: border-color 0.2s var(--ease-out);
+}
+.mv-value-tile:hover { border-color: var(--color-gold); }
+.mv-value-tile__num {
+	display: inline-block;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--color-gold-text);
+	margin-bottom: 10px;
+}
+.mv-value-tile h4 {
+	margin: 0 0 6px;
+	font-family: var(--font-heading);
+	font-size: 1.06rem;
+	font-weight: 700;
+	color: var(--color-forest);
+}
+.mv-value-tile p {
+	margin: 0;
+	font-size: 0.91rem;
+	color: var(--color-text-muted);
+	line-height: 1.55;
+}
+/* Ensure How We Work tiles stay crisp white on cream alternating band */
+#process .process-step,
+#faq .faq-item {
+	background: var(--color-white);
+}

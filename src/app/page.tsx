@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import AboutTabs from '@/components/AboutTabs';
 import ContactSection from '@/components/ContactSection';
 import EmployerCta from '@/components/EmployerCta';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -252,11 +251,9 @@ export default async function HomePage() {
                 people-aware thinking.
               </p>
 
-              <AboutTabs />
-
-              <div style={{ marginTop: 26 }}>
-                <Link className="text-link" href="/about-us">
-                  Read our corporate profile <span className="arrow" aria-hidden="true">&rarr;</span>
+              <div style={{ marginTop: 28 }}>
+                <Link className="btn btn--outline" href="/about-us">
+                  Read our corporate profile <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
@@ -264,8 +261,71 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Standalone Section: Mission, Vision & Core Values */}
+      <section className="section section--light" id="mission-values">
+        <div className="container">
+          <Reveal className="section-header">
+            <div className="section-header__copy">
+              <span className="eyebrow">Purpose &amp; Principles</span>
+              <h2>Mission, Vision &amp; Core Values</h2>
+              <p>Built on discipline and candour—guiding how we think, scope engagements, and work with people.</p>
+            </div>
+          </Reveal>
+
+          <Reveal className="mv-bento">
+            <div className="mv-bento__top">
+              <article className="mv-card mv-card--dark">
+                <span className="mv-card__pill">Mission</span>
+                <h3>Clear thinking for practical decisions</h3>
+                <p>
+                  To help organisations think through business priorities with clarity and consider
+                  practical, responsible next steps grounded in their real operating context.
+                </p>
+              </article>
+              <article className="mv-card mv-card--white">
+                <span className="mv-card__pill">Vision</span>
+                <h3>A dependable corporate partner</h3>
+                <p>
+                  To be a trusted consultancy partner for organisations seeking considered
+                  management guidance and respectful, people-focused solutions.
+                </p>
+              </article>
+            </div>
+
+            <div className="mv-values-wrap">
+              <div className="mv-values-head">
+                <span className="mv-card__pill">Core Values</span>
+                <h3>Built on discipline and candour</h3>
+              </div>
+              <div className="grid-4">
+                <div className="mv-value-tile">
+                  <span className="mv-value-tile__num">01</span>
+                  <h4>Clarity</h4>
+                  <p>Make the issue, options, and next steps understandable.</p>
+                </div>
+                <div className="mv-value-tile">
+                  <span className="mv-value-tile__num">02</span>
+                  <h4>Integrity</h4>
+                  <p>Communicate scope honestly without overpromising.</p>
+                </div>
+                <div className="mv-value-tile">
+                  <span className="mv-value-tile__num">03</span>
+                  <h4>Practicality</h4>
+                  <p>Keep recommendations aligned to context and capacity.</p>
+                </div>
+                <div className="mv-value-tile">
+                  <span className="mv-value-tile__num">04</span>
+                  <h4>Respect for people</h4>
+                  <p>Weigh human impact across business and workplace decisions.</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 4. Two Business Verticals */}
-      <section className="section section--light" id="services">
+      <section className="section" id="services">
         <div className="container">
           <Reveal className="section-header">
             <div className="section-header__copy">
@@ -400,7 +460,7 @@ export default async function HomePage() {
       </section>
 
       {/* 5. How We Work */}
-      <section className="section" id="process">
+      <section className="section section--light" id="process">
         <div className="container">
           <Reveal className="section-header">
             <div className="section-header__copy">
@@ -522,7 +582,7 @@ export default async function HomePage() {
       )}
 
       {/* Common Questions FAQ */}
-      <section className="section" id="faq">
+      <section className="section section--light" id="faq">
         <div className="container">
           <div className="about-split">
             <Reveal>

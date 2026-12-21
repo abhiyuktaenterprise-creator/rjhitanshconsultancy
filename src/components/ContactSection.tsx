@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 
 export default function ContactSection({ settings }: { settings: SiteSettings }) {
   return (
-    <section className="section section--light" id="contact">
+    <section className="section" id="contact">
       <div className="container">
         <Reveal className="section-header">
           <div className="section-header__copy">
