@@ -1,9 +1,13 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
-const VAULT_DIR = path.join(process.cwd(), 'storage', 'private-resumes');
+const VAULT_DIR =
+  process.env.VERCEL === '1'
+    ? path.join(os.tmpdir(), 'rjh-private-resumes')
+    : path.join(process.cwd(), 'storage', 'private-resumes');
 
 const ALLOWED_EXTS = new Set(['pdf', 'doc', 'docx']);
 

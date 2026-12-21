@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import type {
   ApplicationRecord,
@@ -10,7 +11,10 @@ import type {
   SiteSettings,
 } from './types';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.join(os.tmpdir(), 'rjh-data')
+    : path.join(process.cwd(), 'data');
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   companyName: 'RJHITANSH CONSULTANCIES PRIVATE LIMITED',
@@ -106,7 +110,6 @@ async function ensureDir(): Promise<void> {
 }
 
 async function readJson<T>(fileName: string, fallback: T): Promise<T> {
-  await ensureDir();
   const fullPath = path.join(DATA_DIR, fileName);
   try {
     const raw = await fs.readFile(fullPath, 'utf-8');

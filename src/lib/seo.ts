@@ -1,8 +1,15 @@
 import type { JobPosting, SiteSettings } from './types';
 
 export function siteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  return raw.replace(/\/+$/, '');
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '') ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+    'http://localhost:3000';
+  const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return normalized.replace(/\/+$/, '');
 }
 
 export function buildOrganizationJsonLd(settings: SiteSettings) {
