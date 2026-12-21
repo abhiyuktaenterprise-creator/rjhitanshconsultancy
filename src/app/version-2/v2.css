@@ -590,3 +590,171 @@
   .v2-trust-grid { grid-template-columns: repeat(4, 1fr); }
   .v2-steps-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ==========================================================================
+   Subtle Corporate Micro-Animations (GPU-composited, reduced-motion safe)
+   ========================================================================== */
+@keyframes v2FadeUp {
+  from {
+    opacity: 0.92;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v2FrameIn {
+  from {
+    opacity: 0.92;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes v2FloatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes v2PulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 184, 53, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(242, 184, 53, 0); }
+}
+
+.v2-hero .v2-badge::before {
+  animation: v2PulseDot 2.6s ease-in-out infinite;
+}
+
+.v2-anim-in {
+  animation: v2FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.v2-d1 { animation-delay: 40ms; }
+.v2-d2 { animation-delay: 110ms; }
+.v2-d3 { animation-delay: 185ms; }
+.v2-d4 { animation-delay: 260ms; }
+.v2-d5 { animation-delay: 335ms; }
+
+.v2-anim-frame {
+  animation: v2FrameIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.v2-hero__float {
+  animation: v2FloatBadge 4.8s ease-in-out 900ms infinite;
+}
+
+/* Scroll-triggered reveal */
+.v2-page [data-v2-reveal] {
+  opacity: 0.94;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  transition-delay: var(--v2-delay, 0ms);
+}
+.v2-page [data-v2-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+/* Button sheen & arrow nudge */
+.v2-btn {
+  position: relative;
+  overflow: hidden;
+}
+.v2-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.v2-btn:hover::after {
+  transform: translateX(110%);
+}
+.v2-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v2-btn:hover .v2-arrow,
+.v2-hero__quick a:hover .v2-arrow {
+  transform: translateX(4px);
+}
+
+/* Interactive focus glow on hero search bar */
+.v2-search-box {
+  transition: box-shadow 0.28s ease, transform 0.28s ease;
+}
+.v2-search-box:focus-within {
+  transform: translateY(-2px);
+  box-shadow:
+    0 26px 58px rgba(0, 18, 38, 0.4),
+    0 0 0 3px rgba(242, 184, 53, 0.42);
+}
+
+/* Interactive hover polish on trust, dual, and process cards */
+.v2-trust-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.v2-trust-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 44, 90, 0.28);
+  box-shadow: 0 16px 34px rgba(0, 44, 90, 0.08);
+}
+.v2-trust-card__icon {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v2-trust-card:hover .v2-trust-card__icon {
+  background: var(--v2-navy);
+  color: var(--v2-amber);
+  transform: scale(1.06);
+}
+
+.v2-step-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.v2-step-card:hover {
+  background: var(--v2-white);
+  transform: translateY(-4px);
+  border-color: rgba(242, 184, 53, 0.72);
+  box-shadow: 0 16px 34px rgba(0, 44, 90, 0.09);
+}
+.v2-step-card__num {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.v2-step-card:hover .v2-step-card__num {
+  background: var(--v2-amber);
+  color: var(--v2-navy-deep);
+  transform: scale(1.08);
+  box-shadow: 0 8px 18px rgba(242, 184, 53, 0.34);
+}
+
+.v2-dual-card:hover {
+  box-shadow: 0 24px 48px rgba(0, 32, 68, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-anim-in,
+  .v2-anim-frame,
+  .v2-hero__float,
+  .v2-hero .v2-badge::before {
+    animation: none !important;
+  }
+  .v2-page [data-v2-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .v2-btn::after {
+    display: none;
+  }
+}

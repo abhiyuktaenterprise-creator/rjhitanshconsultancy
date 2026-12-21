@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import JobCard from '@/components/JobCard';
+import V2Motion from '@/components/V2Motion';
 import { getPublishedJobs, getSettings } from '@/lib/store';
 import './v2.css';
 
@@ -72,21 +73,22 @@ export default async function VersionTwoPage() {
 
   return (
     <div className="v2-page">
+      <V2Motion />
       {/* 1. Energetic Jobingo-Inspired Navy & Amber Hero with Built-In Search */}
       <section className="v2-hero">
         <div className="v2-container">
           <div className="v2-hero__grid">
             <div>
-              <span className="v2-badge">Management &amp; People Consultancy · Jaipur</span>
-              <h1 className="v2-hero__title">
+              <span className="v2-badge v2-anim-in v2-d1">Management &amp; People Consultancy · Jaipur</span>
+              <h1 className="v2-hero__title v2-anim-in v2-d2">
                 Connecting Businesses With <em>Clarity</em> &amp; the Right People.
               </h1>
-              <p className="v2-hero__lead">
+              <p className="v2-hero__lead v2-anim-in v2-d3">
                 Practical management consultancy and focused hiring support helping organisations
                 plan better—and helping professionals find their next step.
               </p>
 
-              <form method="get" action="/careers" className="v2-search-box" role="search">
+              <form method="get" action="/careers" className="v2-search-box v2-anim-in v2-d4" role="search">
                 <div className="v2-search-field">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" />
@@ -106,21 +108,21 @@ export default async function VersionTwoPage() {
                 <button type="submit" className="v2-btn v2-btn--amber">Search Jobs</button>
               </form>
 
-              <div className="v2-hero__quick">
+              <div className="v2-hero__quick v2-anim-in v2-d5">
                 <span>Quick actions:</span>
-                <Link href="/for-employers">Hire Talent &rarr;</Link>
-                <Link href="/submit-resume">Submit Your Resume &rarr;</Link>
-                <Link href="/services">Explore Services &rarr;</Link>
+                <Link href="/for-employers">Hire Talent <span className="v2-arrow" aria-hidden="true">&rarr;</span></Link>
+                <Link href="/submit-resume">Submit Your Resume <span className="v2-arrow" aria-hidden="true">&rarr;</span></Link>
+                <Link href="/services">Explore Services <span className="v2-arrow" aria-hidden="true">&rarr;</span></Link>
               </div>
             </div>
 
-            <div className="v2-hero__visual">
+            <div className="v2-hero__visual v2-anim-frame">
               <div className="v2-hero__frame">
                 <picture>
-                  <source srcSet="/images/hero-consulting-team.webp" type="image/webp" />
+                  <source srcSet="/images/v2-hero-advisory.webp" type="image/webp" />
                   <img
-                    src="/images/hero-consulting-team.jpg"
-                    alt="Business consultants and leadership team collaborating in a modern boardroom"
+                    src="/images/v2-hero-advisory.jpg"
+                    alt="Managing consultant presenting a strategic roadmap to executives in a bright corporate boardroom"
                     width={1152}
                     height={864}
                     fetchPriority="high"
@@ -140,7 +142,7 @@ export default async function VersionTwoPage() {
       <section className="v2-dual-band" aria-label="Choose your journey">
         <div className="v2-container">
           <div className="v2-dual-grid">
-            <div className="v2-dual-card v2-dual-card--employer">
+            <div className="v2-dual-card v2-dual-card--employer" data-v2-reveal>
               <span className="v2-dual-card__tag">For Employers &amp; Businesses</span>
               <h3>Looking for Business Guidance or Talent?</h3>
               <p>
@@ -149,12 +151,12 @@ export default async function VersionTwoPage() {
               </p>
               <div style={{ marginTop: 'auto' }}>
                 <Link className="v2-btn v2-btn--navy" href="/for-employers">
-                  Submit Hiring Requirement &rarr;
+                  Submit Hiring Requirement <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
 
-            <div className="v2-dual-card v2-dual-card--candidate">
+            <div className="v2-dual-card v2-dual-card--candidate" data-v2-reveal style={{ '--v2-delay': '90ms' } as React.CSSProperties}>
               <span className="v2-dual-card__tag">For Job Seekers &amp; Professionals</span>
               <h3>Ready to Explore Your Next Opportunity?</h3>
               <p>
@@ -178,19 +180,19 @@ export default async function VersionTwoPage() {
       <section className="v2-section" id="v2-about">
         <div className="v2-container">
           <div className="v2-about-grid">
-            <div className="v2-about-img">
+            <div className="v2-about-img" data-v2-reveal>
               <picture>
-                <source srcSet="/images/about-collaboration.webp" type="image/webp" />
+                <source srcSet="/images/v2-about-strategy.webp" type="image/webp" />
                 <img
-                  src="/images/about-collaboration.jpg"
-                  alt="Senior advisor reviewing business priorities with a founder"
+                  src="/images/v2-about-strategy.jpg"
+                  alt="Two senior corporate advisors discussing strategy while walking through a sunlit office atrium"
                   width={1152}
                   height={864}
                   loading="lazy"
                 />
               </picture>
             </div>
-            <div>
+            <div data-v2-reveal style={{ '--v2-delay': '100ms' } as React.CSSProperties}>
               <span className="v2-badge">About RJHITANSH</span>
               <h2 className="v2-h2">Your Practical Partner for Business &amp; People</h2>
               <p className="v2-sub" style={{ marginBottom: '1rem' }}>
@@ -228,11 +230,11 @@ export default async function VersionTwoPage() {
           </div>
 
           <div className="v2-sol-grid">
-            <article className="v2-sol-card">
+            <article className="v2-sol-card" data-v2-reveal>
               <div className="v2-sol-card__media">
                 <picture>
-                  <source srcSet="/images/services-consulting.webp" type="image/webp" />
-                  <img src="/images/services-consulting.jpg" alt="Modern corporate office corridor" width={1344} height={756} loading="lazy" />
+                  <source srcSet="/images/v2-service-management.webp" type="image/webp" />
+                  <img src="/images/v2-service-management.jpg" alt="Executive strategy boardroom overlooking a modern cityscape" width={1280} height={720} loading="lazy" />
                 </picture>
               </div>
               <div className="v2-sol-card__body">
@@ -246,16 +248,16 @@ export default async function VersionTwoPage() {
                   <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Growth and implementation planning</li>
                 </ul>
                 <Link className="v2-btn v2-btn--navy" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services/management-consultancy">
-                  Explore Management Consultancy &rarr;
+                  Explore Management Consultancy <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </article>
 
-            <article className="v2-sol-card">
+            <article className="v2-sol-card" data-v2-reveal style={{ '--v2-delay': '110ms' } as React.CSSProperties}>
               <div className="v2-sol-card__media">
                 <picture>
-                  <source srcSet="/images/service-hr-interview.webp" type="image/webp" />
-                  <img src="/images/service-hr-interview.jpg" alt="Warm corporate recruitment interview conversation" width={1200} height={675} loading="lazy" />
+                  <source srcSet="/images/v2-service-recruitment.webp" type="image/webp" />
+                  <img src="/images/v2-service-recruitment.jpg" alt="Welcoming HR recruitment interview in a bright glass meeting pod" width={1280} height={720} loading="lazy" />
                 </picture>
               </div>
               <div className="v2-sol-card__body">
@@ -269,7 +271,7 @@ export default async function VersionTwoPage() {
                   <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>HR process advisory</li>
                 </ul>
                 <Link className="v2-btn v2-btn--amber" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services/hr-recruitment-solutions">
-                  Explore HR Solutions &rarr;
+                  Explore HR Solutions <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </article>
@@ -283,8 +285,13 @@ export default async function VersionTwoPage() {
           <span className="v2-badge">Why Choose Us</span>
           <h2 className="v2-h2">Built Around Trust, Clarity &amp; People</h2>
           <div className="v2-trust-grid">
-            {TRUST_PILLARS.map((item) => (
-              <div className="v2-trust-card" key={item.title}>
+            {TRUST_PILLARS.map((item, idx) => (
+              <div
+                className="v2-trust-card"
+                key={item.title}
+                data-v2-reveal
+                style={{ '--v2-delay': `${idx * 70}ms` } as React.CSSProperties}
+              >
                 <span className="v2-trust-card__icon">{item.icon}</span>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
@@ -301,8 +308,13 @@ export default async function VersionTwoPage() {
           <h2 className="v2-h2">Simple Four-Step Process</h2>
           <p className="v2-sub">Transparent collaboration from your very first enquiry.</p>
           <div className="v2-steps-grid">
-            {PROCESS.map(([num, title, desc]) => (
-              <div className="v2-step-card" key={num}>
+            {PROCESS.map(([num, title, desc], idx) => (
+              <div
+                className="v2-step-card"
+                key={num}
+                data-v2-reveal
+                style={{ '--v2-delay': `${idx * 75}ms` } as React.CSSProperties}
+              >
                 <span className="v2-step-card__num">{num}</span>
                 <h3>{title}</h3>
                 <p>{desc}</p>
@@ -349,7 +361,7 @@ export default async function VersionTwoPage() {
           <p className="v2-sub">Reach out for business consultancy, employer hiring enquiries, or candidate questions.</p>
 
           <div className="v2-contact-grid">
-            <div className="v2-contact-navy">
+            <div className="v2-contact-navy" data-v2-reveal>
               <div>
                 <h3>Corporate Office</h3>
                 <p style={{ color: 'rgba(255,255,255,0.78)' }}>Send an enquiry and our team will respond directly.</p>
@@ -380,7 +392,7 @@ export default async function VersionTwoPage() {
                 )}
               </div>
             </div>
-            <div className="v2-contact-form-wrap">
+            <div className="v2-contact-form-wrap" data-v2-reveal style={{ '--v2-delay': '100ms' } as React.CSSProperties}>
               <ContactForm />
             </div>
           </div>
