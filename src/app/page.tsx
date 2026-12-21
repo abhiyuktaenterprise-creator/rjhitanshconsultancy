@@ -134,9 +134,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="split-hero__visual">
-              <div className="split-hero__corner" aria-hidden="true" />
-              <div className="split-hero__frame">
+            <div className="hero-bento">
+              <div className="hero-bento__photo">
                 <picture>
                   <source srcSet="/images/hero-consulting-team.webp" type="image/webp" />
                   <img
@@ -147,8 +146,18 @@ export default async function HomePage() {
                     fetchPriority="high"
                   />
                 </picture>
-                <div className="split-hero__tag">RJHITANSH Advisory &amp; People Desk</div>
+                <div className="hero-bento__badge">Advisory &amp; People Desk</div>
               </div>
+              <Link href="/services/management-consultancy" className="hero-bento__tile hero-bento__tile--cream">
+                <span className="hero-bento__tile-label">01 · Primary Vertical</span>
+                <strong>Management Consultancy</strong>
+                <span className="hero-bento__tile-link">Explore scope &rarr;</span>
+              </Link>
+              <Link href="/for-employers" className="hero-bento__tile hero-bento__tile--dark">
+                <span className="hero-bento__tile-label">02 · People &amp; Hiring</span>
+                <strong>HR &amp; Recruitment</strong>
+                <span className="hero-bento__tile-link">Share a brief &rarr;</span>
+              </Link>
             </div>
           </div>
         </div>
