@@ -67,7 +67,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
 
   return (
     <>
-      <div className="utility-bar" style={isV2 ? { background: '#012418', borderBottomColor: 'rgba(215, 173, 94, 0.25)' } : undefined}>
+      <div className="utility-bar" style={isV2 ? { background: '#001b38', borderBottomColor: 'rgba(242, 184, 53, 0.25)' } : undefined}>
         <div className="container utility-bar__inner">
           <div className="utility-bar__meta">
             <span>Jaipur, Rajasthan</span>
@@ -88,15 +88,14 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
           <Link className="brand-logo" href={isV2 ? '/version-2' : '/'} aria-label={companyName}>
             <picture>
               <source
-                srcSet={isV2 ? '/images/logo-full.webp' : '/images/logo-header.webp'}
+                srcSet={isV2 ? '/images/logo-v2-header.webp' : '/images/logo-header.webp'}
                 type="image/webp"
               />
               <img
-                src={isV2 ? '/images/logo-full.png' : '/images/logo-header.png'}
+                src={isV2 ? '/images/logo-v2-header.png' : '/images/logo-header.png'}
                 alt="RJHITANSH Consultancies Private Limited"
-                width={isV2 ? 124 : 260}
-                height={isV2 ? 62 : 48}
-                className={isV2 ? 'brand-logo__full' : undefined}
+                width={isV2 ? 250 : 260}
+                height={isV2 ? 48 : 48}
               />
             </picture>
           </Link>
@@ -142,7 +141,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
           <Link
             className="btn btn--primary btn--sm header-cta"
             href="/contact-us"
-            style={isV2 ? { background: '#013A26', borderColor: '#013A26', borderRadius: 3 } : undefined}
+            style={isV2 ? { background: '#002c5a', borderColor: '#002c5a', borderRadius: 8 } : undefined}
           >
             {isV2 ? 'Talk to Our Team' : 'Discuss a Need'}
           </Link>

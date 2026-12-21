@@ -11,9 +11,9 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
 
   return (
     <footer
-      className="site-footer"
+      className={`site-footer${isV2 ? ' site-footer--v2' : ''}`}
       role="contentinfo"
-      style={isV2 ? { background: '#012418', borderTopColor: '#d7ad5e' } : undefined}
+      style={isV2 ? { background: '#001b38', borderTopColor: '#f2b835' } : undefined}
     >
       <div className="container">
         <div className="footer-grid">
@@ -21,15 +21,14 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href={isV2 ? '/version-2' : '/'} aria-label={settings.companyName}>
               <picture>
                 <source
-                  srcSet={isV2 ? '/images/logo-light.webp' : '/images/logo-header-light.webp'}
+                  srcSet={isV2 ? '/images/logo-v2-header-light.webp' : '/images/logo-header-light.webp'}
                   type="image/webp"
                 />
                 <img
-                  src={isV2 ? '/images/logo-light.png' : '/images/logo-header-light.png'}
+                  src={isV2 ? '/images/logo-v2-header-light.png' : '/images/logo-header-light.png'}
                   alt="RJHITANSH Consultancies Private Limited"
-                  width={isV2 ? 180 : 240}
-                  height={isV2 ? 90 : 44}
-                  style={isV2 ? { height: 76, width: 'auto' } : undefined}
+                  width={240}
+                  height={44}
                   loading="lazy"
                 />
               </picture>
@@ -42,12 +41,12 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               <Link
                 className="btn btn--gold btn--sm"
                 href="/contact-us"
-                style={isV2 ? { background: '#d7ad5e', borderColor: '#d7ad5e', color: '#012418', borderRadius: 3 } : undefined}
+                style={isV2 ? { background: '#f2b835', borderColor: '#f2b835', color: '#001b38', borderRadius: 8 } : undefined}
               >
                 Discuss a Business Need
               </Link>
             </div>
-            <div className="footer-cin" style={isV2 ? { borderColor: 'rgba(215, 173, 94, 0.4)', color: '#d7ad5e' } : undefined}>
+            <div className="footer-cin" style={isV2 ? { borderColor: 'rgba(242, 184, 53, 0.4)', color: '#f2b835' } : undefined}>
               CIN: {settings.cin}
             </div>
           </div>

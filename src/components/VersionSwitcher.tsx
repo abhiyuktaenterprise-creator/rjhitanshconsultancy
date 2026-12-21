@@ -10,7 +10,10 @@ export default function VersionSwitcher() {
   const isV2 = pathname === '/version-2';
 
   return (
-    <nav className="version-switcher" aria-label="Switch website design version">
+    <nav
+      className={`version-switcher${isV2 ? ' version-switcher--v2' : ''}`}
+      aria-label="Switch website design version"
+    >
       <Link
         href="/"
         className={`version-switcher__opt${!isV2 ? ' is-active' : ''}`}

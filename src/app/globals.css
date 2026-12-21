@@ -1114,33 +1114,24 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 
 /* Version 2 Full Stacked Logo Header Treatment */
 .site-header--v2 {
-	height: 88px;
-	background: rgba(255, 255, 255, 0.96);
-	border-bottom-color: #e0e4df;
-}
-.site-header--v2 .brand-logo img.brand-logo__full {
-	height: 58px;
-	width: auto;
-}
-@media (min-width: 640px) {
-	.site-header--v2 .brand-logo img.brand-logo__full {
-		height: 66px;
-	}
+	height: 82px;
+	background: rgba(255, 255, 255, 0.97);
+	border-bottom-color: #dce4ee;
 }
 .site-header--v2 .primary-nav a:hover,
 .site-header--v2 .primary-nav a[aria-current="page"],
 .site-header--v2 .nav-dropdown-trigger:hover {
-	color: #013a26;
+	color: #002c5a;
 }
 .site-header--v2 .primary-nav a[aria-current="page"]::after {
-	background: #d7ad5e;
+	background: #f2b835;
 }
 
 /* Floating Bottom-Center Option 1 / Option 2 Switcher Pill */
 .version-switcher {
 	position: fixed;
 	left: 50%;
-	bottom: 20px;
+	bottom: 16px;
 	transform: translateX(-50%);
 	z-index: 95;
 	display: inline-flex;
@@ -1170,4 +1161,16 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 .version-switcher__opt.is-active {
 	background: #d7ad5e;
 	color: #012418;
+}
+.version-switcher--v2 {
+	background: rgba(0, 27, 56, 0.95);
+	border-color: rgba(242, 184, 53, 0.48);
+	box-shadow: 0 14px 36px rgba(0, 20, 44, 0.34);
+}
+.version-switcher--v2 .version-switcher__opt.is-active {
+	background: #f2b835;
+	color: #001b38;
+}
+.site-footer--v2 {
+	padding-bottom: 84px;
 }
