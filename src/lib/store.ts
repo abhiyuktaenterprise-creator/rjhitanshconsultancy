@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   tagline: 'Building Better Businesses. Connecting the Right People.',
   cin: 'U70200RJ2025PTC103187',
   address:
-    'SHYAM GREENS BAKSAWALA, PN 161 A, VATIKA ROAD SHRI, Sanganer Bazar, Sanganer, Jaipur, Rajasthan 302029',
+    'Shyam Greens Baksawala, PN 161 A, Vatika Road Shri, Sanganer Bazar, Sanganer, Jaipur, Rajasthan 302029',
   contactEmail: '',
   contactPhone: '',
   linkedinUrl: '',

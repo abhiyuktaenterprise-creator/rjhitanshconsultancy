@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SiteHeader companyName={settings.companyName} />
+        <SiteHeader companyName={settings.companyName} cin={settings.cin} />
         <main id="main-content" role="main">
           {children}
         </main>

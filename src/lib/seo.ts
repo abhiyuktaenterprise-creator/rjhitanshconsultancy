@@ -22,7 +22,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'SHYAM GREENS BAKSAWALA, PN 161 A, VATIKA ROAD SHRI, Sanganer Bazar',
+      streetAddress: 'Shyam Greens Baksawala, PN 161 A, Vatika Road Shri, Sanganer Bazar',
       addressLocality: 'Jaipur',
       addressRegion: 'Rajasthan',
       postalCode: '302029',

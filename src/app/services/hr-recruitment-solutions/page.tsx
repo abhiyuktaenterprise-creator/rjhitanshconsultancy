@@ -56,12 +56,12 @@ export default async function HrRecruitmentPage() {
             </div>
             <div className="about-media">
               <picture>
-                <source srcSet="/images/services-consulting.webp" type="image/webp" />
+                <source srcSet="/images/service-hr-interview.webp" type="image/webp" />
                 <img
-                  src="/images/services-consulting.jpg"
-                  alt="Modern executive office corridor"
-                  width={1344}
-                  height={756}
+                  src="/images/service-hr-interview.jpg"
+                  alt="Warm corporate recruitment interview conversation"
+                  width={1200}
+                  height={675}
                 />
               </picture>
             </div>

@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 
 interface SiteHeaderProps {
   companyName: string;
+  cin: string;
 }
 
-export default function SiteHeader({ companyName }: SiteHeaderProps) {
+export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -65,6 +66,19 @@ export default function SiteHeader({ companyName }: SiteHeaderProps) {
 
   return (
     <>
+      <div className="utility-bar">
+        <div className="container utility-bar__inner">
+          <div className="utility-bar__meta">
+            <span>Jaipur, Rajasthan</span>
+            <span>CIN: {cin}</span>
+          </div>
+          <div className="utility-bar__links">
+            <Link href="/for-employers">For Employers</Link>
+            <Link href="/submit-resume">Submit Resume</Link>
+          </div>
+        </div>
+      </div>
+
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} role="banner">
         <div className="container header-inner">
           <Link className="brand-logo" href="/" aria-label={companyName}>
@@ -73,24 +87,17 @@ export default function SiteHeader({ companyName }: SiteHeaderProps) {
               <img
                 src="/images/logo-header.png"
                 alt="RJHITANSH Consultancies Private Limited"
-                width={240}
-                height={44}
+                width={260}
+                height={48}
               />
             </picture>
           </Link>
 
           <nav className="primary-nav" aria-label="Primary navigation">
-            <Link href="/" aria-current={isActive('/') ? 'page' : undefined}>
-              Home
-            </Link>
-            <Link href="/about-us" aria-current={isActive('/about-us') ? 'page' : undefined}>
-              About Us
-            </Link>
+            <Link href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</Link>
+            <Link href="/about-us" aria-current={isActive('/about-us') ? 'page' : undefined}>About Us</Link>
 
-            <div
-              className={`nav-dropdown${dropdownOpen ? ' is-open' : ''}`}
-              ref={dropdownRef}
-            >
+            <div className={`nav-dropdown${dropdownOpen ? ' is-open' : ''}`} ref={dropdownRef}>
               <button
                 type="button"
                 className="nav-dropdown-trigger"
@@ -110,24 +117,18 @@ export default function SiteHeader({ companyName }: SiteHeaderProps) {
                 </Link>
                 <Link href="/services/management-consultancy" role="menuitem">
                   <strong>Management Consultancy</strong>
-                  <span>Business guidance &amp; growth-oriented advisory</span>
+                  <span>Business planning &amp; advisory support</span>
                 </Link>
                 <Link href="/services/hr-recruitment-solutions" role="menuitem">
                   <strong>HR &amp; Recruitment Solutions</strong>
-                  <span>People-focused talent &amp; hiring support</span>
+                  <span>Talent discovery &amp; hiring support</span>
                 </Link>
               </div>
             </div>
 
-            <Link href="/industries" aria-current={isActive('/industries') ? 'page' : undefined}>
-              Industries
-            </Link>
-            <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>
-              Careers
-            </Link>
-            <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>
-              Contact Us
-            </Link>
+            <Link href="/for-employers" aria-current={isActive('/for-employers') ? 'page' : undefined}>Employers</Link>
+            <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
+            <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
 
           <Link className="btn btn--primary btn--sm header-cta" href="/contact-us">
@@ -163,7 +164,7 @@ export default function SiteHeader({ companyName }: SiteHeaderProps) {
       >
         <div className="mobile-drawer__panel">
           <div className="mobile-drawer__head">
-            <img src="/images/logo-header.png" alt="RJHITANSH" width={180} height={33} />
+            <img src="/images/logo-header.png" alt="RJHITANSH" width={190} height={35} />
             <button
               ref={closeBtnRef}
               type="button"
@@ -184,15 +185,17 @@ export default function SiteHeader({ companyName }: SiteHeaderProps) {
               <Link href="/services/management-consultancy">Management Consultancy</Link>
               <Link href="/services/hr-recruitment-solutions">HR &amp; Recruitment Solutions</Link>
             </div>
-            <Link href="/industries">Industries</Link>
             <Link href="/for-employers">For Employers</Link>
             <Link href="/careers">Careers</Link>
             <Link href="/submit-resume">Submit Resume</Link>
             <Link href="/contact-us">Contact Us</Link>
           </nav>
-          <div style={{ marginTop: 'auto' }}>
+          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Link className="btn btn--primary" style={{ width: '100%' }} href="/contact-us">
               Get in Touch
+            </Link>
+            <Link className="btn btn--outline" style={{ width: '100%' }} href="/submit-resume">
+              Submit Resume
             </Link>
           </div>
         </div>

@@ -73,10 +73,10 @@ export default async function AboutPage() {
             <div>
               <div className="about-media" style={{ marginBottom: 24 }}>
                 <picture>
-                  <source srcSet="/images/about-architecture.webp" type="image/webp" />
+                  <source srcSet="/images/about-collaboration.webp" type="image/webp" />
                   <img
-                    src="/images/about-architecture.jpg"
-                    alt="Executive consulting meeting room"
+                    src="/images/about-collaboration.jpg"
+                    alt="Senior business advisor reviewing strategy notes with a founder"
                     width={1152}
                     height={864}
                   />
