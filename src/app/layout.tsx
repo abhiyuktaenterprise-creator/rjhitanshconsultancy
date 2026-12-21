@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Manrope } from 'next/font/google';
+import BackToTop from '@/components/BackToTop';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import { buildOrganizationJsonLd, siteUrl } from '@/lib/seo';
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <SiteFooter settings={settings} />
+        <BackToTop />
       </body>
     </html>
   );

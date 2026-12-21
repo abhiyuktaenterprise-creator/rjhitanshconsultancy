@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import AboutTabs from '@/components/AboutTabs';
 import ContactSection from '@/components/ContactSection';
 import EmployerCta from '@/components/EmployerCta';
+import FaqAccordion from '@/components/FaqAccordion';
 import JobCard from '@/components/JobCard';
 import Reveal from '@/components/Reveal';
 import { getIndustries, getPublishedJobs, getSettings } from '@/lib/store';
@@ -241,22 +243,9 @@ export default async function HomePage() {
                 people-aware thinking.
               </p>
 
-              <div className="about-mvv-grid">
-                <div className="about-mvv">
-                  <h3>Mission</h3>
-                  <p>Help organisations think through business priorities with clarity and consider practical, responsible next steps.</p>
-                </div>
-                <div className="about-mvv">
-                  <h3>Vision</h3>
-                  <p>Be a trusted consultancy partner for organisations seeking considered management guidance and people solutions.</p>
-                </div>
-                <div className="about-mvv">
-                  <h3>Core Values</h3>
-                  <p>Clarity, integrity, practicality, respect for people, and continuous learning.</p>
-                </div>
-              </div>
+              <AboutTabs />
 
-              <div style={{ marginTop: 30 }}>
+              <div style={{ marginTop: 26 }}>
                 <Link className="text-link" href="/about-us">
                   Read our corporate profile <span className="arrow" aria-hidden="true">&rarr;</span>
                 </Link>
@@ -522,6 +511,30 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Common Questions FAQ */}
+      <section className="section" id="faq">
+        <div className="container">
+          <div className="about-split">
+            <Reveal>
+              <span className="eyebrow">Common Questions</span>
+              <h2>Answers before you reach out</h2>
+              <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-lead)' }}>
+                Straightforward clarity on how we start conversations, define scope, and handle
+                submitted information.
+              </p>
+              <div style={{ marginTop: 24 }}>
+                <Link className="text-link" href="/how-we-work">
+                  Read how we work <span className="arrow" aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal>
+              <FaqAccordion />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* 10. Contact Section */}
       <ContactSection settings={settings} />

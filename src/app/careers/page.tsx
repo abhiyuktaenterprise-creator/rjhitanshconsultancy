@@ -75,7 +75,7 @@ export default async function CareersPage({
           <form method="get" action="/careers" className="filter-bar" role="search" aria-label="Filter jobs">
             <div className="form-field">
               <label htmlFor="job-q">Search Role</label>
-              <input id="job-q" name="q" type="search" defaultValue={q} placeholder="Search by job title, skill, or location" />
+              <input id="job-q" name="q" type="search" defaultValue={q} placeholder="Title, skill, or role" />
             </div>
             <div className="form-field">
               <label htmlFor="job-loc">Location</label>
@@ -140,16 +140,30 @@ export default async function CareersPage({
               )}
             </>
           ) : (
-            <div className="empty-state">
-              <h3>There are no current openings listed.</h3>
-              <p>
-                Please check back soon for future opportunities, or submit your resume for
-                confidential consideration.
-              </p>
-              <Link className="btn btn--primary" href="/submit-resume">
-                Submit Your Resume
-              </Link>
-            </div>
+            <>
+              <div className="empty-state">
+                <h3>There are no current openings listed.</h3>
+                <p>
+                  Please check back soon for future opportunities, or submit your resume for
+                  confidential consideration.
+                </p>
+                <Link className="btn btn--primary" href="/submit-resume">
+                  Submit Your Resume
+                </Link>
+              </div>
+              <div className="pathway-cards">
+                <div className="pathway-card">
+                  <h3>For Candidates</h3>
+                  <p>Share your PDF, DOC, or DOCX resume once through our secure private vault for relevant future roles.</p>
+                  <Link className="text-link" href="/submit-resume">Submit Resume <span className="arrow" aria-hidden="true">&rarr;</span></Link>
+                </div>
+                <div className="pathway-card pathway-card--gold">
+                  <h3>For Employers</h3>
+                  <p>Have a role to define or hiring brief to discuss? Tell us what your team needs and confirm scope directly.</p>
+                  <Link className="text-link" href="/for-employers">Discuss a Hiring Need <span className="arrow" aria-hidden="true">&rarr;</span></Link>
+                </div>
+              </div>
+            </>
           )}
         </div>
       </section>
