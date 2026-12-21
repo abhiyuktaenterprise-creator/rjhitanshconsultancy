@@ -45,7 +45,7 @@ const VALUE_STRIP = [
     ),
   },
   {
-    label: 'Focus on agreed priorities',
+    label: 'Agreed priorities',
     icon: (
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
@@ -68,25 +68,6 @@ export default async function VersionTwoPage() {
 
   return (
     <div className="v2-page">
-      {/* Slim Preview & Anchor Navigation Bar */}
-      <div className="v2-indicator">
-        <div className="v2-container v2-indicator__inner">
-          <span>
-            <strong>Version 2</strong> &mdash; Editorial Consulting Layout
-          </span>
-          <div className="v2-indicator__nav">
-            <a href="#v2-about">About</a>
-            <a href="#v2-services">Services</a>
-            <a href="#v2-approach">Approach</a>
-            <a href="#v2-opportunities">Careers</a>
-            <a href="#v2-contact">Contact</a>
-            <Link className="v2-indicator__switch" href="/">
-              Version 1 (Home) &rarr;
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* 1. Full-Bleed Editorial Hero with Executive Photography & Index Card */}
       <section className="v2-hero">
         <picture>

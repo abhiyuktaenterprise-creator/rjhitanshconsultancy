@@ -11,6 +11,7 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
   const pathname = usePathname();
+  const isV2 = pathname === '/version-2';
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -66,7 +67,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
 
   return (
     <>
-      <div className="utility-bar">
+      <div className="utility-bar" style={isV2 ? { background: '#012418', borderBottomColor: 'rgba(215, 173, 94, 0.25)' } : undefined}>
         <div className="container utility-bar__inner">
           <div className="utility-bar__meta">
             <span>Jaipur, Rajasthan</span>
@@ -79,16 +80,23 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
         </div>
       </div>
 
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} role="banner">
+      <header
+        className={`site-header${scrolled ? ' is-scrolled' : ''}${isV2 ? ' site-header--v2' : ''}`}
+        role="banner"
+      >
         <div className="container header-inner">
-          <Link className="brand-logo" href="/" aria-label={companyName}>
+          <Link className="brand-logo" href={isV2 ? '/version-2' : '/'} aria-label={companyName}>
             <picture>
-              <source srcSet="/images/logo-header.webp" type="image/webp" />
+              <source
+                srcSet={isV2 ? '/images/logo-full.webp' : '/images/logo-header.webp'}
+                type="image/webp"
+              />
               <img
-                src="/images/logo-header.png"
+                src={isV2 ? '/images/logo-full.png' : '/images/logo-header.png'}
                 alt="RJHITANSH Consultancies Private Limited"
-                width={260}
-                height={48}
+                width={isV2 ? 124 : 260}
+                height={isV2 ? 62 : 48}
+                className={isV2 ? 'brand-logo__full' : undefined}
               />
             </picture>
           </Link>
@@ -128,12 +136,15 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
 
             <Link href="/how-we-work" aria-current={isActive('/how-we-work') ? 'page' : undefined}>How We Work</Link>
             <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
-            <Link href="/version-2" aria-current={isActive('/version-2') ? 'page' : undefined}>Version 2</Link>
             <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
 
-          <Link className="btn btn--primary btn--sm header-cta" href="/contact-us">
-            Discuss a Need
+          <Link
+            className="btn btn--primary btn--sm header-cta"
+            href="/contact-us"
+            style={isV2 ? { background: '#013A26', borderColor: '#013A26', borderRadius: 3 } : undefined}
+          >
+            {isV2 ? 'Talk to Our Team' : 'Discuss a Need'}
           </Link>
 
           <button
@@ -189,7 +200,6 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/how-we-work">How We Work</Link>
             <Link href="/for-employers">For Employers</Link>
             <Link href="/careers">Careers</Link>
-            <Link href="/version-2">Version 2</Link>
             <Link href="/submit-resume">Submit Resume</Link>
             <Link href="/contact-us">Contact Us</Link>
           </nav>

@@ -1,21 +1,35 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { SiteSettings } from '@/lib/types';
 
 export default function SiteFooter({ settings }: { settings: SiteSettings }) {
+  const pathname = usePathname();
+  const isV2 = pathname === '/version-2';
   const year = new Date().getFullYear();
+
   return (
-    <footer className="site-footer" role="contentinfo">
+    <footer
+      className="site-footer"
+      role="contentinfo"
+      style={isV2 ? { background: '#012418', borderTopColor: '#d7ad5e' } : undefined}
+    >
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" aria-label={settings.companyName}>
+            <Link href={isV2 ? '/version-2' : '/'} aria-label={settings.companyName}>
               <picture>
-                <source srcSet="/images/logo-header-light.webp" type="image/webp" />
+                <source
+                  srcSet={isV2 ? '/images/logo-light.webp' : '/images/logo-header-light.webp'}
+                  type="image/webp"
+                />
                 <img
-                  src="/images/logo-header-light.png"
+                  src={isV2 ? '/images/logo-light.png' : '/images/logo-header-light.png'}
                   alt="RJHITANSH Consultancies Private Limited"
-                  width={240}
-                  height={44}
+                  width={isV2 ? 180 : 240}
+                  height={isV2 ? 90 : 44}
+                  style={isV2 ? { height: 76, width: 'auto' } : undefined}
                   loading="lazy"
                 />
               </picture>
@@ -25,11 +39,17 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               people-focused advisory supporting clearer business priorities and decisions.
             </p>
             <div style={{ marginTop: 18 }}>
-              <Link className="btn btn--gold btn--sm" href="/contact-us">
+              <Link
+                className="btn btn--gold btn--sm"
+                href="/contact-us"
+                style={isV2 ? { background: '#d7ad5e', borderColor: '#d7ad5e', color: '#012418', borderRadius: 3 } : undefined}
+              >
                 Discuss a Business Need
               </Link>
             </div>
-            <div className="footer-cin">CIN: {settings.cin}</div>
+            <div className="footer-cin" style={isV2 ? { borderColor: 'rgba(215, 173, 94, 0.4)', color: '#d7ad5e' } : undefined}>
+              CIN: {settings.cin}
+            </div>
           </div>
 
           <div className="footer-col">
