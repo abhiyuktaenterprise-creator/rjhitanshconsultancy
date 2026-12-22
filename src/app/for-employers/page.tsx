@@ -47,6 +47,20 @@ export default function ForEmployersPage() {
                   <p>Steady, respectful communication across every stage of the brief.</p>
                 </div>
               </div>
+
+              <div className="card" style={{ marginTop: 24, padding: '22px 24px', background: 'var(--color-white)' }}>
+                <span className="eyebrow" style={{ marginBottom: 10 }}>What to Include</span>
+                <h3 style={{ marginBottom: 10, fontSize: '1.08rem' }}>Helpful details for a faster review</h3>
+                <ul style={{ margin: 0, paddingLeft: '1.15rem', display: 'grid', gap: 6, fontSize: '0.93rem', color: 'var(--color-text-muted)' }}>
+                  <li>Role title, primary responsibilities, and team context</li>
+                  <li>Preferred location, work mode (in-office / hybrid / remote), and vacancies</li>
+                  <li>Must-have experience, skills, or qualifications</li>
+                  <li>Target start timeline or urgency for the brief</li>
+                </ul>
+                <p style={{ marginTop: 12, marginBottom: 0, fontSize: '0.88rem', color: 'var(--color-text-subtle)' }}>
+                  Based in Sanganer, Jaipur — in-person and remote coordination are confirmed per enquiry.
+                </p>
+              </div>
             </div>
 
             <div className="card">

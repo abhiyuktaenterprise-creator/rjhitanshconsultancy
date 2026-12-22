@@ -105,7 +105,7 @@ export default async function HomePage() {
               </p>
               <div className="split-hero__actions hero-anim hero-d4">
                 <Link className="btn btn--gold" href="/contact-us">
-                  Discuss a Business Need
+                  Book an Advisory Call
                 </Link>
                 <Link className="btn btn--outline-light" href="/services">
                   Explore Our Services
@@ -246,9 +246,9 @@ export default async function HomePage() {
                 priorities, clarify decisions, and consider practical next steps.
               </p>
               <p style={{ color: 'var(--color-text-muted)' }}>
-                Starting with a clear understanding of the business context and the question at
-                hand, our communication stays transparent about scope, responsibilities, and
-                people-aware thinking.
+                Rooted in Sanganer, Jaipur, our communication stays transparent about
+                responsibilities, practical trade-offs, and people-aware thinking—coordinating
+                in-person or remote discussions to suit each organisation.
               </p>
 
               <div style={{ marginTop: 28 }}>
@@ -392,7 +392,7 @@ export default async function HomePage() {
                   </ul>
                   <div className="vertical-card__action">
                     <Link className="btn btn--gold" href="/services/management-consultancy">
-                      Discuss a Management Consultancy Need
+                      Book an Advisory Call
                     </Link>
                   </div>
                 </div>
@@ -449,7 +449,7 @@ export default async function HomePage() {
                   </ul>
                   <div className="vertical-card__action">
                     <Link className="btn btn--primary" href="/services/hr-recruitment-solutions">
-                      Discuss a Hiring or HR Need
+                      Share a Hiring Brief
                     </Link>
                   </div>
                 </div>
@@ -518,10 +518,10 @@ export default async function HomePage() {
               </div>
               <div className="jobs-compact-cta__actions">
                 <Link className="btn btn--primary" href="/submit-resume">
-                  Submit Your Resume
+                  Upload Your CV Privately
                 </Link>
                 <Link className="btn btn--outline" href="/careers">
-                  View All Jobs
+                  See Open Roles
                 </Link>
               </div>
             </Reveal>

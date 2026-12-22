@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
+import FaqAccordion from '@/components/FaqAccordion';
 import JobCard from '@/components/JobCard';
 import V2Motion from '@/components/V2Motion';
 import { getPublishedJobs, getSettings } from '@/lib/store';
@@ -152,7 +153,7 @@ export default async function VersionTwoPage() {
               </p>
               <div style={{ marginTop: 'auto' }}>
                 <Link className="v2-btn v2-btn--navy" href="/for-employers">
-                  Submit Hiring Requirement <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+                  Share a Hiring Brief <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
@@ -166,10 +167,10 @@ export default async function VersionTwoPage() {
               </p>
               <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <Link className="v2-btn v2-btn--amber" href="/submit-resume">
-                  Submit Resume
+                  Upload Your CV Privately
                 </Link>
                 <Link className="v2-btn v2-btn--outline-navy" href="/careers">
-                  Browse Jobs
+                  See Open Roles
                 </Link>
               </div>
             </div>
@@ -201,9 +202,13 @@ export default async function VersionTwoPage() {
                 management consultancy activities—combining structured business thinking with a
                 genuine respect for people.
               </p>
-              <p style={{ color: 'var(--v2-muted)', marginBottom: '1.75rem' }}>
+              <p style={{ color: 'var(--v2-muted)', marginBottom: '1.1rem' }}>
                 We focus on clear communication, honest scope, and practical recommendations—avoiding
                 inflated promises so both organisations and candidates know exactly what to expect.
+              </p>
+              <p style={{ color: 'var(--v2-muted)', fontSize: '0.94rem', marginBottom: '1.75rem' }}>
+                Headquartered in Sanganer, Jaipur, Rajasthan — supporting organisations locally and
+                coordinating remote discussions based on each enquiry’s practical needs.
               </p>
               <Link className="v2-btn v2-btn--outline-navy" href="/about-us">
                 Read Corporate Profile <span className="v2-arrow" aria-hidden="true">&rarr;</span>
@@ -353,6 +358,70 @@ export default async function VersionTwoPage() {
               <Link className="v2-btn v2-btn--amber" href="/submit-resume">Submit Your Resume</Link>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* 7.5. Employer & Candidate Readiness Highlights */}
+      <section className="v2-section v2-section--surface" id="v2-readiness">
+        <div className="v2-container">
+          <span className="v2-badge">Prepare With Clarity</span>
+          <h2 className="v2-h2">Two Clear Paths to Get Started</h2>
+          <p className="v2-sub">
+            Whether you are scoping a business or hiring brief, or sharing your profile for upcoming
+            roles, knowing what to include saves time on both sides.
+          </p>
+
+          <div className="v2-ready-grid">
+            <div className="v2-ready-card" data-v2-reveal>
+              <span className="v2-dual-card__tag" style={{ color: 'var(--v2-navy)' }}>For Employers &amp; Leaders</span>
+              <h3>What to include in your brief</h3>
+              <ul className="v2-check-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Business priority or role responsibilities</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Location, work mode, and estimated vacancies</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Core capability or experience requirements</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Preferred timeline for starting discussions</li>
+              </ul>
+              <Link className="v2-btn v2-btn--navy" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/for-employers">
+                Share a Hiring Brief <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+
+            <div className="v2-ready-card v2-ready-card--amber" data-v2-reveal style={{ '--v2-delay': '100ms' } as React.CSSProperties}>
+              <span className="v2-dual-card__tag">For Candidates</span>
+              <h3>How we support job seekers</h3>
+              <ul className="v2-check-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Secure CV upload (PDF, DOC, DOCX up to 5 MB)</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Stored privately — never posted publicly online</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Reviewed against real, active hiring briefs</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Honest, direct follow-up when a fit arises</li>
+              </ul>
+              <Link className="v2-btn v2-btn--amber" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/submit-resume">
+                Upload Your CV Privately <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7.8. Common Questions FAQ */}
+      <section className="v2-section" id="v2-faq">
+        <div className="v2-container">
+          <div className="v2-faq-grid">
+            <div data-v2-reveal>
+              <span className="v2-badge">Common Questions</span>
+              <h2 className="v2-h2">Answers Before You Reach Out</h2>
+              <p className="v2-sub" style={{ marginBottom: '1.5rem' }}>
+                Clear answers on engagement scoping, our Jaipur office, and how candidate resumes
+                are handled privately.
+              </p>
+              <Link className="v2-btn v2-btn--outline-navy" href="/how-we-work">
+                Read How We Work <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+            <div className="v2-faq-wrap" data-v2-reveal style={{ '--v2-delay': '90ms' } as React.CSSProperties}>
+              <FaqAccordion />
+            </div>
+          </div>
         </div>
       </section>
 

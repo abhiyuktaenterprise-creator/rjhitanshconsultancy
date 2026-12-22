@@ -535,6 +535,58 @@
 .v2-jobs-strip h3 { margin: 0 0 6px; font-size: 1.24rem; color: var(--v2-navy-deep); }
 .v2-jobs-strip p { margin: 0; color: var(--v2-muted); font-size: 0.95rem; }
 
+/* Readiness Split Cards */
+.v2-ready-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 2.25rem;
+}
+.v2-ready-card {
+  background: var(--v2-white);
+  border: 1px solid var(--v2-border);
+  border-top: 4px solid var(--v2-navy);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+.v2-ready-card--amber { border-top-color: var(--v2-amber); }
+.v2-ready-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(0, 44, 90, 0.09); }
+.v2-ready-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--v2-navy-deep);
+  margin: 6px 0 16px;
+}
+
+/* FAQ in Navy & Amber */
+.v2-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+.v2-faq-wrap .faq-item {
+  background: var(--v2-surface);
+  border-color: var(--v2-border);
+}
+.v2-faq-wrap .faq-item.is-open {
+  background: var(--v2-white);
+  border-color: var(--v2-navy);
+}
+.v2-faq-wrap .faq-trigger { color: var(--v2-navy-deep); }
+.v2-faq-wrap .faq-icon { color: var(--v2-navy); border-color: var(--v2-border); }
+.v2-faq-wrap .faq-item.is-open .faq-icon {
+  background: var(--v2-navy);
+  border-color: var(--v2-navy);
+  color: var(--v2-amber);
+}
+.v2-faq-wrap .faq-panel p { color: var(--v2-muted); }
+
 /* Contact */
 .v2-contact-grid {
   display: grid;
@@ -628,6 +680,8 @@
   .v2-hero__float { display: block; }
   .v2-about-grid { grid-template-columns: 0.95fr 1.05fr; }
   .v2-sol-grid { grid-template-columns: repeat(2, 1fr); }
+  .v2-ready-grid { grid-template-columns: repeat(2, 1fr); }
+  .v2-faq-grid { grid-template-columns: 0.85fr 1.15fr; }
   .v2-contact-grid { grid-template-columns: 0.85fr 1.15fr; }
 }
 @media (min-width: 1024px) {
