@@ -243,7 +243,7 @@ export default function AdminDashboard({
             ['applications', 'Applications'],
             ['enquiries', 'Employer Enquiries'],
             ['messages', 'Messages'],
-            ['services', 'Services (MOA)'],
+            ['services', 'Services'],
             ['industries', 'Industries'],
             ['settings', 'Settings & Approvals'],
           ] as [Tab, string][]
@@ -436,7 +436,7 @@ export default function AdminDashboard({
               {services.map((s) => (
                 <tr key={s.id}>
                   <td><strong>{s.title}</strong></td>
-                  <td>{s.vertical === 'management' ? 'Management Consultancy' : 'HR & Recruitment'}</td>
+                  <td>{s.vertical === 'hr' ? 'HR, Recruitment & Payroll' : 'HR & Recruitment'}</td>
                   <td>{s.summary}</td>
                   <td>{s.status}</td>
                   <td>
@@ -490,7 +490,7 @@ export default function AdminDashboard({
       {/* SETTINGS TAB */}
       {tab === 'settings' && settings && (
         <form onSubmit={saveSiteSettings} className="card form-grid">
-          <h3>Corporate Identity &amp; MOA Governance Gates</h3>
+          <h3>Corporate Identity &amp; Display Settings</h3>
           <div className="form-grid form-grid--2">
             <div className="form-field"><label>Public Email</label><input type="email" value={settings.contactEmail} onChange={(e) => setSettings({ ...settings, contactEmail: e.target.value })} /></div>
             <div className="form-field"><label>Public Phone</label><input type="text" value={settings.contactPhone} onChange={(e) => setSettings({ ...settings, contactPhone: e.target.value })} /></div>

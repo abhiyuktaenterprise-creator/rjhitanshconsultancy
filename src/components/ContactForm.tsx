@@ -81,11 +81,12 @@ export default function ContactForm() {
         </div>
         <div className="form-field">
           <label htmlFor="ct-subject">Enquiry Type</label>
-          <select id="ct-subject" name="subject" defaultValue="Management Consultancy">
-            <option value="Management Consultancy">Management Consultancy</option>
-            <option value="Hiring Requirement">Hiring Requirement (Employer)</option>
+          <select id="ct-subject" name="subject" defaultValue="Job Placement & HR">
+            <option value="Job Placement & HR">Job Placement &amp; HR</option>
+            <option value="Blue / White-Collar Hiring">Blue / White-Collar Hiring</option>
+            <option value="Permanent Hiring">Permanent Hiring</option>
+            <option value="Payroll Management">Payroll Management</option>
             <option value="Candidate Enquiry">Candidate Enquiry</option>
-            <option value="General Enquiry">General Enquiry</option>
           </select>
         </div>
       </div>

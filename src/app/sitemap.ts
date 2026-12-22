@@ -10,7 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '',
     '/about-us',
     '/services',
-    '/services/management-consultancy',
     '/services/hr-recruitment-solutions',
     '/how-we-work',
     '/industries',

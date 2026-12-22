@@ -119,21 +119,21 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
               </button>
               <div className="nav-dropdown-menu" id="services-submenu" role="menu">
                 <Link href="/services" role="menuitem">
-                  <strong>Services Overview</strong>
-                  <span>Explore our two consulting verticals</span>
-                </Link>
-                <Link href="/services/management-consultancy" role="menuitem">
-                  <strong>Management Consultancy</strong>
-                  <span>Business planning &amp; advisory support</span>
+                  <strong>All HR &amp; Hiring Services</strong>
+                  <span>Placement, talent solutions &amp; payroll</span>
                 </Link>
                 <Link href="/services/hr-recruitment-solutions" role="menuitem">
-                  <strong>HR &amp; Recruitment Solutions</strong>
-                  <span>Talent discovery &amp; hiring support</span>
+                  <strong>Recruitment &amp; Placement</strong>
+                  <span>Blue-collar, white-collar &amp; permanent hiring</span>
+                </Link>
+                <Link href="/services#payroll" role="menuitem">
+                  <strong>Payroll Management</strong>
+                  <span>Structured salary-cycle administration</span>
                 </Link>
               </div>
             </div>
 
-            <Link href="/how-we-work" aria-current={isActive('/how-we-work') ? 'page' : undefined}>How We Work</Link>
+            <Link href="/industries" aria-current={isActive('/industries') ? 'page' : undefined}>Industries</Link>
             <Link href="/careers" aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
             <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
@@ -198,9 +198,10 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/about-us">About Us</Link>
             <Link href="/services">Services</Link>
             <div className="mobile-drawer__sub">
-              <Link href="/services/management-consultancy">Management Consultancy</Link>
-              <Link href="/services/hr-recruitment-solutions">HR &amp; Recruitment Solutions</Link>
+              <Link href="/services/hr-recruitment-solutions">Job Placement &amp; Recruitment</Link>
+              <Link href="/services#payroll">Payroll Management</Link>
             </div>
+            <Link href="/industries">Industries</Link>
             <Link href="/how-we-work">How We Work</Link>
             <Link href="/for-employers">For Employers</Link>
             <Link href="/careers">Careers</Link>

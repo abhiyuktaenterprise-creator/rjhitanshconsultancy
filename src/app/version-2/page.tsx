@@ -4,15 +4,15 @@ import ContactForm from '@/components/ContactForm';
 import FaqAccordion from '@/components/FaqAccordion';
 import JobCard from '@/components/JobCard';
 import V2Motion from '@/components/V2Motion';
-import { getPublishedJobs, getSettings } from '@/lib/store';
+import { getIndustries, getPublishedJobs, getSettings } from '@/lib/store';
 import './v2.css';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Option 2 — HR & Management Consultancy',
+  title: 'Option 2 — Job Placement, HR Consultancy & Payroll',
   description:
-    'RJHITANSH Consultancies Private Limited — practical management consultancy and people-focused recruitment solutions in Jaipur, Rajasthan.',
+    'RJHITANSH Consultancies Private Limited — Job Placement, HR Consultancy, Talent Solutions, Blue-Collar, White-Collar & Permanent Hiring, and Payroll Management in Jaipur, Rajasthan.',
   alternates: { canonical: '/version-2' },
   robots: { index: false, follow: false },
 };
@@ -70,8 +70,13 @@ const PROCESS = [
 ] as const;
 
 export default async function VersionTwoPage() {
-  const [settings, jobs] = await Promise.all([getSettings(), getPublishedJobs()]);
+  const [settings, jobs, allIndustries] = await Promise.all([
+    getSettings(),
+    getPublishedJobs(),
+    getIndustries(),
+  ]);
   const latestJobs = jobs.slice(0, 4);
+  const industries = allIndustries.filter((i) => i.status === 'published');
 
   return (
     <div className="v2-page">
@@ -81,13 +86,13 @@ export default async function VersionTwoPage() {
         <div className="v2-container">
           <div className="v2-hero__grid">
             <div>
-              <span className="v2-badge v2-anim-in v2-d1">Management &amp; People Consultancy · Jaipur</span>
+              <span className="v2-badge v2-anim-in v2-d1">Job Placement · HR Consultancy · Payroll · Jaipur</span>
               <h1 className="v2-hero__title v2-anim-in v2-d2">
-                Connecting Businesses With <em>Clarity</em> &amp; the Right People.
+                Connecting Businesses With the <em>Right Talent</em> Faster.
               </h1>
               <p className="v2-hero__lead v2-anim-in v2-d3">
-                Practical management consultancy and focused hiring support helping organisations
-                plan better—and helping professionals find their next step.
+                Dedicated HR &amp; recruitment solutions — job placement, talent sourcing,
+                blue-collar, white-collar &amp; permanent hiring, and payroll management.
               </p>
 
               <form method="get" action="/careers" className="v2-search-box v2-anim-in v2-d4" role="search">
@@ -198,9 +203,9 @@ export default async function VersionTwoPage() {
               <span className="v2-badge">About RJHITANSH</span>
               <h2 className="v2-h2">Your Practical Partner for Business &amp; People</h2>
               <p className="v2-sub" style={{ marginBottom: '1rem' }}>
-                {settings.companyName} is a Jaipur-based corporate consultancy anchored in
-                management consultancy activities—combining structured business thinking with a
-                genuine respect for people.
+                {settings.companyName} is a Jaipur-based HR &amp; recruitment consultancy focused
+                on job placement, talent solutions, blue-collar, white-collar &amp; permanent
+                hiring, and payroll management.
               </p>
               <p style={{ color: 'var(--v2-muted)', marginBottom: '1.1rem' }}>
                 We focus on clear communication, honest scope, and practical recommendations—avoiding
@@ -224,10 +229,10 @@ export default async function VersionTwoPage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
             <div>
               <span className="v2-badge">Our Solutions</span>
-              <h2 className="v2-h2">Two Focused Verticals</h2>
+              <h2 className="v2-h2">HR, Recruitment &amp; Payroll Solutions</h2>
               <p className="v2-sub">
-                Structured advisory and people-focused support tailored around each organisation’s
-                confirmed priorities.
+                Focused hiring across blue-collar, white-collar, and permanent roles alongside
+                dependable payroll management.
               </p>
             </div>
             <Link className="v2-btn v2-btn--outline-navy" href="/services">
@@ -239,22 +244,22 @@ export default async function VersionTwoPage() {
             <article className="v2-sol-card" data-v2-reveal>
               <div className="v2-sol-card__media">
                 <picture>
-                  <source srcSet="/images/v2-service-management.webp" type="image/webp" />
-                  <img src="/images/v2-service-management.jpg" alt="Executive strategy boardroom overlooking a modern cityscape" width={1280} height={720} loading="lazy" />
+                  <source srcSet="/images/v2-service-recruitment.webp" type="image/webp" />
+                  <img src="/images/v2-service-recruitment.jpg" alt="Welcoming HR recruitment interview in a bright glass meeting pod" width={1280} height={720} loading="lazy" />
                 </picture>
               </div>
               <div className="v2-sol-card__body">
-                <span className="v2-badge" style={{ alignSelf: 'flex-start' }}>Primary Vertical</span>
-                <h3>Management Consultancy</h3>
-                <p>Helping leadership clarify strategy, streamline workflows, and plan practical next steps.</p>
+                <span className="v2-badge" style={{ alignSelf: 'flex-start' }}>Recruitment &amp; Talent</span>
+                <h3>Job Placement &amp; Hiring Solutions</h3>
+                <p>Structured recruitment connecting dependable candidates with growing employers.</p>
                 <ul className="v2-check-list">
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Business direction and planning</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Organisation and role clarity</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Process and operating review</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Growth and implementation planning</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Job Placement &amp; HR Consultancy</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Blue-Collar Hiring</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>White-Collar Hiring</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Permanent Hiring</li>
                 </ul>
-                <Link className="v2-btn v2-btn--navy" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services/management-consultancy">
-                  Explore Management Consultancy <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+                <Link className="v2-btn v2-btn--navy" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services/hr-recruitment-solutions">
+                  Explore Hiring Solutions <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </article>
@@ -262,22 +267,22 @@ export default async function VersionTwoPage() {
             <article className="v2-sol-card" data-v2-reveal style={{ '--v2-delay': '110ms' } as React.CSSProperties}>
               <div className="v2-sol-card__media">
                 <picture>
-                  <source srcSet="/images/v2-service-recruitment.webp" type="image/webp" />
-                  <img src="/images/v2-service-recruitment.jpg" alt="Welcoming HR recruitment interview in a bright glass meeting pod" width={1280} height={720} loading="lazy" />
+                  <source srcSet="/images/v2-service-management.webp" type="image/webp" />
+                  <img src="/images/v2-service-management.jpg" alt="Modern corporate boardroom prepared for HR and payroll administration" width={1280} height={720} loading="lazy" />
                 </picture>
               </div>
               <div className="v2-sol-card__body">
-                <span className="v2-badge" style={{ alignSelf: 'flex-start' }}>People Vertical</span>
-                <h3>HR &amp; Recruitment Solutions</h3>
-                <p>Supporting thoughtful hiring briefs, candidate coordination, and internal people processes.</p>
+                <span className="v2-badge" style={{ alignSelf: 'flex-start' }}>Workforce Ops</span>
+                <h3>Payroll Management &amp; Talent Support</h3>
+                <p>Accurate salary-cycle administration and ongoing talent coordination for teams.</p>
                 <ul className="v2-check-list">
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Recruitment brief and role definition</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Candidate sourcing and shortlisting</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Interview coordination</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>HR process advisory</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Talent Solutions &amp; Screening</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Monthly Payroll Processing</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Attendance &amp; Pay-Cycle Coordination</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>Payslip &amp; Record Administration</li>
                 </ul>
-                <Link className="v2-btn v2-btn--amber" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services/hr-recruitment-solutions">
-                  Explore HR Solutions <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+                <Link className="v2-btn v2-btn--amber" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} href="/services#payroll">
+                  Explore Payroll Management <span className="v2-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </article>
@@ -285,8 +290,39 @@ export default async function VersionTwoPage() {
         </div>
       </section>
 
+      {/* 5. Industries We Serve */}
+      <section className="v2-section" id="v2-industries">
+        <div className="v2-container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
+            <div>
+              <span className="v2-badge">Industries We Serve</span>
+              <h2 className="v2-h2">Sectors We Hire Across</h2>
+              <p className="v2-sub">
+                Blue-collar, white-collar, and permanent recruitment across core business industries.
+              </p>
+            </div>
+            <Link className="v2-btn v2-btn--outline-navy" href="/industries">
+              All Industries <span className="v2-arrow" aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <div className="v2-industry-grid">
+            {industries.map((ind, idx) => (
+              <div
+                className="v2-industry-card"
+                key={ind.id}
+                data-v2-reveal
+                style={{ '--v2-delay': `${idx * 55}ms` } as React.CSSProperties}
+              >
+                <h3>{ind.name}</h3>
+                {ind.summary && <p>{ind.summary}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 5. Why Work With Us */}
-      <section className="v2-section">
+      <section className="v2-section v2-section--surface">
         <div className="v2-container">
           <span className="v2-badge">Why Choose Us</span>
           <h2 className="v2-h2">Built Around Trust, Clarity &amp; People</h2>
@@ -308,7 +344,7 @@ export default async function VersionTwoPage() {
       </section>
 
       {/* 6. 4-Step Process */}
-      <section className="v2-section v2-section--surface">
+      <section className="v2-section">
         <div className="v2-container">
           <span className="v2-badge">How It Works</span>
           <h2 className="v2-h2">Simple Four-Step Process</h2>
@@ -441,15 +477,15 @@ export default async function VersionTwoPage() {
               <div className="v2-contact-highlights">
                 <div>
                   <span className="v2-contact-dot" aria-hidden="true" />
-                  <span>Management consultancy &amp; planning briefs</span>
+                  <span>Job placement, talent solutions &amp; HR consultancy</span>
                 </div>
                 <div>
                   <span className="v2-contact-dot" aria-hidden="true" />
-                  <span>Employer hiring requirements &amp; coordination</span>
+                  <span>Blue-collar, white-collar &amp; permanent hiring</span>
                 </div>
                 <div>
                   <span className="v2-contact-dot" aria-hidden="true" />
-                  <span>Private candidate enquiries &amp; CV submissions</span>
+                  <span>Payroll management &amp; candidate CV submissions</span>
                 </div>
               </div>
               <div style={{ display: 'grid', gap: 18 }}>

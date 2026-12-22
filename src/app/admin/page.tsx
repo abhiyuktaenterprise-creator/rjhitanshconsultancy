@@ -21,7 +21,7 @@ export default async function AdminPage() {
           <h1>RJHITANSH Admin Portal</h1>
           <p>
             Manage jobs, candidate applications, private resume downloads, employer enquiries, and
-            MOA approval toggles.
+            service/industry settings.
           </p>
         </div>
       </section>

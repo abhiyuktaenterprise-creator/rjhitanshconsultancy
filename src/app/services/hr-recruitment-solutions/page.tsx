@@ -6,9 +6,9 @@ import { getServices } from '@/lib/store';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'HR & Recruitment Solutions',
+  title: 'Job Placement, HR Consultancy & Recruitment',
   description:
-    'People solutions shaped around hiring needs: role definition, candidate sourcing, interview coordination, and HR process advisory.',
+    'Job Placement & HR Consultancy, Talent Solutions, Blue-Collar Hiring, White-Collar Hiring, Permanent Hiring, and Payroll Management.',
   alternates: { canonical: '/services/hr-recruitment-solutions' },
 };
 
@@ -23,11 +23,11 @@ export default async function HrRecruitmentPage() {
             current="HR & Recruitment Solutions"
             trail={[{ label: 'Services', href: '/services' }]}
           />
-          <span className="eyebrow">People Vertical</span>
-          <h1>People solutions, shaped around your hiring needs</h1>
+          <span className="eyebrow">Core Focus</span>
+          <h1>Job Placement, Hiring &amp; Payroll Solutions</h1>
           <p>
-            Focused recruitment and HR support for organisations clarifying role requirements and
-            internal people processes.
+            Focused recruitment across blue-collar, white-collar, and permanent roles alongside
+            dependable talent solutions and payroll management.
           </p>
         </div>
       </section>
@@ -61,9 +61,9 @@ export default async function HrRecruitmentPage() {
             </div>
           </div>
 
-          <span className="eyebrow">People Support Areas</span>
-          <h2 style={{ marginBottom: 28 }}>Focus modules</h2>
-          <div className="grid-2">
+          <span className="eyebrow">Complete HR Suite</span>
+          <h2 style={{ marginBottom: 28 }}>Our core service areas</h2>
+          <div className="grid-3">
             {items.map((item) => (
               <div className="card" key={item.id} style={{ borderTop: '2px solid var(--color-gold)' }}>
                 <h3>{item.title}</h3>

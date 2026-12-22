@@ -19,7 +19,7 @@ const DATA_DIR =
 export const DEFAULT_SETTINGS: SiteSettings = {
   companyName: 'RJHITANSH CONSULTANCIES PRIVATE LIMITED',
   brandShort: 'RJHITANSH',
-  tagline: 'Building Better Businesses. Connecting the Right People.',
+  tagline: 'Connecting the Right Talent With Growing Businesses.',
   cin: 'U70200RJ2025PTC103187',
   address:
     'Shyam Greens Baksawala, PN 161 A, Vatika Road Shri, Sanganer Bazar, Sanganer, Jaipur, Rajasthan 302029',
@@ -28,8 +28,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linkedinUrl: '',
   addressVerified: false,
   mapsEmbedUrl: '',
-  hrVerticalApproved: false,
-  showIndustries: false,
+  hrVerticalApproved: true,
+  showIndustries: true,
   showLeadership: false,
   retentionDays: 365,
   grievanceOfficer: '',
@@ -37,75 +37,116 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
   {
-    id: 'svc-biz-direction',
-    title: 'Business Direction and Planning',
-    vertical: 'management',
+    id: 'svc-job-placement',
+    title: 'Job Placement & HR Consultancy',
+    vertical: 'hr',
     summary:
-      'Facilitate a structured review of objectives, priorities, constraints, and practical next steps.',
-    status: 'draft',
+      'Connecting qualified candidates with matching opportunities alongside practical HR guidance for growing businesses.',
+    status: 'published',
     order: 1,
   },
   {
-    id: 'svc-org-clarity',
-    title: 'Organisation and Role Clarity',
-    vertical: 'management',
+    id: 'svc-talent-solutions',
+    title: 'Talent Solutions',
+    vertical: 'hr',
     summary:
-      'Review how responsibilities and decision-making are arranged, identifying areas for sharper alignment.',
-    status: 'draft',
+      'Role definition, active candidate sourcing, screening, shortlisting, and structured interview coordination.',
+    status: 'published',
     order: 2,
   },
   {
-    id: 'svc-process-review',
-    title: 'Process and Operating Review',
-    vertical: 'management',
+    id: 'svc-blue-collar-hiring',
+    title: 'Blue-Collar Hiring',
+    vertical: 'hr',
     summary:
-      'Examine selected business processes to surface friction points and practical improvement opportunities.',
-    status: 'draft',
+      'Reliable recruitment for operational, technical, shop-floor, housekeeping, hospitality, and field roles.',
+    status: 'published',
     order: 3,
   },
   {
-    id: 'svc-growth-planning',
-    title: 'Growth and Implementation Planning',
-    vertical: 'management',
+    id: 'svc-white-collar-hiring',
+    title: 'White-Collar Hiring',
+    vertical: 'hr',
     summary:
-      'Translate agreed priorities into a sequenced action plan with clear ownership and review points.',
-    status: 'draft',
+      'Targeted hiring for corporate, office, finance, sales, IT, HR, and managerial positions.',
+    status: 'published',
     order: 4,
   },
   {
-    id: 'svc-role-definition',
-    title: 'Recruitment Brief and Role Definition',
+    id: 'svc-permanent-hiring',
+    title: 'Permanent Hiring',
     vertical: 'hr',
     summary:
-      'Clarify the role, responsibilities, required capabilities, and selection criteria with the hiring team.',
-    status: 'draft',
+      'Focused full-time placement solutions built for long-term team stability and cultural alignment.',
+    status: 'published',
     order: 5,
   },
   {
-    id: 'svc-sourcing-shortlisting',
-    title: 'Candidate Sourcing and Shortlisting',
+    id: 'svc-payroll-management',
+    title: 'Payroll Management',
     vertical: 'hr',
     summary:
-      'Identify and present relevant candidate profiles aligned against an agreed role brief.',
-    status: 'draft',
+      'Structured payroll processing, attendance-linked pay coordination, and smooth salary-cycle administration.',
+    status: 'published',
+    order: 6,
+  },
+];
+
+export const DEFAULT_INDUSTRIES: IndustryItem[] = [
+  {
+    id: 'ind-banking',
+    name: 'Banking & Financial Services',
+    summary: 'Branch operations, relationship management, accounts, and back-office hiring.',
+    status: 'published',
+    order: 1,
+  },
+  {
+    id: 'ind-hospitality',
+    name: 'Hospitality & Tourism',
+    summary: 'Hotels, front office, F&B service, housekeeping, kitchen, and operations talent.',
+    status: 'published',
+    order: 2,
+  },
+  {
+    id: 'ind-manufacturing',
+    name: 'Manufacturing & Industrial',
+    summary: 'Plant operations, technicians, quality, production, and supervisory staffing.',
+    status: 'published',
+    order: 3,
+  },
+  {
+    id: 'ind-it',
+    name: 'Information Technology (IT)',
+    summary: 'Software, IT support, digital operations, and technical team recruitment.',
+    status: 'published',
+    order: 4,
+  },
+  {
+    id: 'ind-retail',
+    name: 'Retail & Consumer Goods',
+    summary: 'Store teams, sales executives, merchandising, and regional management roles.',
+    status: 'published',
+    order: 5,
+  },
+  {
+    id: 'ind-healthcare',
+    name: 'Healthcare & Pharmaceuticals',
+    summary: 'Hospital administration, support staff, medical sales, and clinical coordination.',
+    status: 'published',
     order: 6,
   },
   {
-    id: 'svc-interview-coordination',
-    title: 'Interview Coordination',
-    vertical: 'hr',
-    summary:
-      'Structured coordination across interview stages and communication between hiring teams and candidates.',
-    status: 'draft',
+    id: 'ind-logistics',
+    name: 'Logistics & Supply Chain',
+    summary: 'Warehouse teams, dispatch coordination, fleet operations, and procurement staff.',
+    status: 'published',
     order: 7,
   },
   {
-    id: 'svc-hr-process-advisory',
-    title: 'HR Process Advisory',
-    vertical: 'hr',
-    summary:
-      'Focused review of selected people processes and internal documentation within agreed advisory scope.',
-    status: 'draft',
+    id: 'ind-education',
+    name: 'Education & Training',
+    summary: 'Academic, administrative, counselling, and institutional operations talent.',
+    status: 'published',
     order: 8,
   },
 ];
@@ -143,7 +184,7 @@ export async function saveSettings(next: Partial<SiteSettings>): Promise<SiteSet
   return merged;
 }
 
-// Services (MOA-gated; all default to draft)
+// Services (HR, Recruitment & Payroll; published by default and editable in /admin)
 export async function getServices(): Promise<ServiceItem[]> {
   return readJson<ServiceItem[]>('services.json', DEFAULT_SERVICES);
 }
@@ -151,9 +192,9 @@ export async function saveServices(items: ServiceItem[]): Promise<void> {
   await writeJson('services.json', items);
 }
 
-// Industries (empty until admin configures & approves)
+// Industries (pre-populated with core recruitment sectors; editable in /admin)
 export async function getIndustries(): Promise<IndustryItem[]> {
-  return readJson<IndustryItem[]>('industries.json', []);
+  return readJson<IndustryItem[]>('industries.json', DEFAULT_INDUSTRIES);
 }
 export async function saveIndustries(items: IndustryItem[]): Promise<void> {
   await writeJson('industries.json', items);

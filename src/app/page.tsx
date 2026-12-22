@@ -95,20 +95,21 @@ export default async function HomePage() {
         <div className="container">
           <div className="split-hero__grid">
             <div>
-              <span className="eyebrow hero-anim hero-d1">Management Consultancy &amp; People Solutions</span>
+              <span className="eyebrow hero-anim hero-d1">Job Placement, HR Consultancy &amp; Payroll</span>
               <h1 className="split-hero__title hero-anim hero-d2">
-                Turn business priorities into clearer plans&mdash;and people solutions.
+                Connecting the right talent with growing businesses.
               </h1>
               <p className="split-hero__lead hero-anim hero-d3">
-                RJHITANSH Consultancies Private Limited focuses on management consultancy and a
-                considered, people-focused approach to organisational priorities and growth.
+                RJHITANSH Consultancies Private Limited delivers focused HR &amp; recruitment
+                solutions — job placement, talent sourcing, blue-collar, white-collar &amp;
+                permanent hiring, and payroll management.
               </p>
               <div className="split-hero__actions hero-anim hero-d4">
-                <Link className="btn btn--gold" href="/contact-us">
-                  Book an Advisory Call
+                <Link className="btn btn--gold" href="/for-employers">
+                  Share a Hiring Brief
                 </Link>
                 <Link className="btn btn--outline-light" href="/services">
-                  Explore Our Services
+                  Explore HR Services
                 </Link>
               </div>
               <div className="split-hero__pillars hero-anim hero-d5">
@@ -147,15 +148,15 @@ export default async function HomePage() {
                 </picture>
                 <div className="hero-bento__badge">Advisory &amp; People Desk</div>
               </div>
-              <Link href="/services/management-consultancy" className="hero-bento__tile hero-bento__tile--cream">
-                <span className="hero-bento__tile-label">01 · Primary Vertical</span>
-                <strong>Management Consultancy</strong>
-                <span className="hero-bento__tile-link">Explore scope &rarr;</span>
+              <Link href="/services/hr-recruitment-solutions" className="hero-bento__tile hero-bento__tile--cream">
+                <span className="hero-bento__tile-label">01 · Talent &amp; Hiring</span>
+                <strong>Job Placement &amp; Hiring</strong>
+                <span className="hero-bento__tile-link">Blue, white &amp; permanent &rarr;</span>
               </Link>
-              <Link href="/for-employers" className="hero-bento__tile hero-bento__tile--dark">
-                <span className="hero-bento__tile-label">02 · People &amp; Hiring</span>
-                <strong>HR &amp; Recruitment</strong>
-                <span className="hero-bento__tile-link">Share a brief &rarr;</span>
+              <Link href="/services#payroll" className="hero-bento__tile hero-bento__tile--dark">
+                <span className="hero-bento__tile-label">02 · Workforce Ops</span>
+                <strong>Payroll Management</strong>
+                <span className="hero-bento__tile-link">Explore payroll &rarr;</span>
               </Link>
             </div>
           </div>
@@ -330,10 +331,10 @@ export default async function HomePage() {
           <Reveal className="section-header">
             <div className="section-header__copy">
               <span className="eyebrow">Our Services</span>
-              <h2>Management consultancy for clearer business decisions</h2>
+              <h2>Focused HR, recruitment &amp; payroll solutions</h2>
               <p>
-                A considered starting point for organisations reviewing priorities, operations,
-                and people needs—with exact scope agreed for each engagement.
+                Structured placement, talent acquisition, and payroll management designed around
+                your workforce requirements across blue-collar, white-collar, and permanent roles.
               </p>
             </div>
             <Link className="text-link" href="/services">
@@ -360,39 +361,40 @@ export default async function HomePage() {
                   <div className="vertical-card__top">
                     <span className="vertical-card__icon">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                        <path d="M3 21h18" />
-                        <path d="M5 21V7l7-4 7 4v14" />
-                        <path d="M9 11h6M9 15h6" />
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                       </svg>
                     </span>
-                    <span className="vertical-card__kicker">01 &mdash; Primary Vertical</span>
+                    <span className="vertical-card__kicker">01 &mdash; Recruitment &amp; Talent</span>
                   </div>
-                  <h3>Management Consultancy</h3>
+                  <h3>Job Placement &amp; Talent Solutions</h3>
                   <p style={{ color: 'rgba(255,255,255,0.82)' }}>
-                    A structured review of business priorities, organisational clarity, operating
-                    processes, and practical planning.
+                    Dedicated HR consultancy and end-to-end hiring support matching dependable
+                    candidates with the right roles.
                   </p>
                   <ul className="vertical-card__list">
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Business direction and planning
+                      Job Placement &amp; HR Consultancy
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Organisation and role clarity
+                      Blue-Collar Hiring
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Process and operating review
+                      White-Collar Hiring
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Growth and implementation planning
+                      Permanent Hiring
                     </li>
                   </ul>
                   <div className="vertical-card__action">
-                    <Link className="btn btn--gold" href="/services/management-consultancy">
-                      Book an Advisory Call
+                    <Link className="btn btn--gold" href="/services/hr-recruitment-solutions">
+                      Explore Hiring Solutions
                     </Link>
                   </div>
                 </div>
@@ -422,34 +424,34 @@ export default async function HomePage() {
                         <path d="M16.5 11.5l2 2 3.5-3.5" />
                       </svg>
                     </span>
-                    <span className="vertical-card__kicker">02 &mdash; People Vertical</span>
+                    <span className="vertical-card__kicker">02 &mdash; Payroll &amp; Workforce</span>
                   </div>
-                  <h3>HR &amp; Recruitment Solutions</h3>
+                  <h3>Payroll Management &amp; HR Ops</h3>
                   <p>
-                    People solutions shaped around your role definitions, hiring context, and
-                    internal people processes.
+                    Structured payroll processing and employee pay-cycle coordination that keeps
+                    workforce operations accurate and stress-free.
                   </p>
                   <ul className="vertical-card__list">
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Recruitment brief and role definition
+                      Monthly payroll processing
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Candidate sourcing and shortlisting
+                      Attendance &amp; salary-cycle coordination
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Interview coordination
+                      Payslip &amp; record administration
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      HR process advisory
+                      Dedicated HR support desk
                     </li>
                   </ul>
                   <div className="vertical-card__action">
-                    <Link className="btn btn--primary" href="/services/hr-recruitment-solutions">
-                      Share a Hiring Brief
+                    <Link className="btn btn--primary" href="/services#payroll">
+                      Share a Payroll Enquiry
                     </Link>
                   </div>
                 </div>
@@ -562,14 +564,14 @@ export default async function HomePage() {
           <div className="container">
             <Reveal className="section-header">
               <div className="section-header__copy">
-                <span className="eyebrow">Industries</span>
-                <h2>Business contexts we support</h2>
+                <span className="eyebrow">Industries We Serve</span>
+                <h2>Hiring across key sectors</h2>
               </div>
               <Link className="text-link" href="/industries">
                 View All <span className="arrow" aria-hidden="true">&rarr;</span>
               </Link>
             </Reveal>
-            <Reveal className="grid-3">
+            <Reveal className="grid-4">
               {confirmedIndustries.map((ind) => (
                 <div className="industry-card" key={ind.id}>
                   <h3>{ind.name}</h3>
@@ -582,7 +584,7 @@ export default async function HomePage() {
       )}
 
       {/* Common Questions FAQ */}
-      <section className="section section--light" id="faq">
+      <section className="section" id="faq">
         <div className="container">
           <div className="about-split">
             <Reveal>

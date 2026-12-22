@@ -713,11 +713,18 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 /* Industry Cards */
 .industry-card {
 	background: var(--color-white); border: 1px solid var(--color-border);
-	border-radius: var(--radius-card); padding: 24px;
+	border-top: 3px solid var(--color-forest);
+	border-radius: var(--radius-card); padding: 22px;
 	display: flex; flex-direction: column; gap: 8px;
+	transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
-.industry-card h3 { font-size: 1.12rem; margin: 0; }
-.industry-card p { font-size: 0.92rem; color: var(--color-text-muted); }
+.industry-card:hover {
+	border-top-color: var(--color-gold-action);
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-hover);
+}
+.industry-card h3 { font-size: 1.06rem; margin: 0; color: var(--color-forest); }
+.industry-card p { font-size: 0.9rem; color: var(--color-text-muted); margin: 0; line-height: 1.5; }
 
 /* Job Cards */
 .job-card {

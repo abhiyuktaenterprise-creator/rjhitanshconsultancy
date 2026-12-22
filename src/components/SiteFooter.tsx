@@ -34,16 +34,17 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               </picture>
             </Link>
             <p>
-              RJHITANSH Consultancies Private Limited focuses on management consultancy and
-              people-focused advisory supporting clearer business priorities and decisions.
+              RJHITANSH Consultancies Private Limited is a Jaipur-based HR consultancy specialising
+              in job placement, talent solutions, blue-collar, white-collar &amp; permanent hiring,
+              and payroll management.
             </p>
             <div style={{ marginTop: 18 }}>
               <Link
                 className="btn btn--gold btn--sm"
-                href="/contact-us"
+                href="/for-employers"
                 style={isV2 ? { background: '#f2b835', borderColor: '#f2b835', color: '#001b38', borderRadius: 8 } : undefined}
               >
-                Discuss a Business Need
+                Share a Hiring Brief
               </Link>
             </div>
             <div className="footer-cin" style={isV2 ? { borderColor: 'rgba(242, 184, 53, 0.4)', color: '#f2b835' } : undefined}>
@@ -66,8 +67,10 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="footer-col">
             <h4>Services &amp; Careers</h4>
             <ul>
-              <li><Link href="/services/management-consultancy">Management Consultancy</Link></li>
-              <li><Link href="/services/hr-recruitment-solutions">HR &amp; Recruitment Solutions</Link></li>
+              <li><Link href="/services/hr-recruitment-solutions">Job Placement &amp; HR</Link></li>
+              <li><Link href="/services#hiring">Blue &amp; White-Collar Hiring</Link></li>
+              <li><Link href="/services#payroll">Payroll Management</Link></li>
+              <li><Link href="/industries">Industries</Link></li>
               <li><Link href="/careers">Current Opportunities</Link></li>
               <li><Link href="/submit-resume">Submit Resume</Link></li>
             </ul>

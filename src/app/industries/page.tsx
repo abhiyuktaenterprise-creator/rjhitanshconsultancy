@@ -6,8 +6,8 @@ import { getIndustries, getSettings } from '@/lib/store';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Industries',
-  description: 'Confirmed industry categories published by RJHITANSH Consultancies Private Limited.',
+  title: 'Industries We Serve',
+  description: 'HR recruitment, placement, and payroll support across Banking, Hospitality, Manufacturing, IT, Retail, Healthcare, Logistics, and Education.',
   alternates: { canonical: '/industries' },
 };
 
@@ -20,11 +20,12 @@ export default async function IndustriesPage() {
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs current="Industries" />
-          <span className="eyebrow">Sector Focus</span>
-          <h1>Business contexts we may support</h1>
+          <span className="eyebrow">Industries We Serve</span>
+          <h1>Sectors we hire across</h1>
           <p>
-            Management and people-related questions arise across sectors. Only formally confirmed
-            industry categories are published here.
+            Blue-collar, white-collar, and permanent recruitment — plus payroll management —
+            across Banking, Hospitality, Manufacturing, IT, Retail, Healthcare, Logistics, and
+            Education.
           </p>
         </div>
       </section>
@@ -32,7 +33,7 @@ export default async function IndustriesPage() {
       <section className="section section--light">
         <div className="container">
           {confirmed.length > 0 ? (
-            <div className="grid-3">
+            <div className="grid-4">
               {confirmed.map((item) => (
                 <div className="industry-card" key={item.id}>
                   <h3>{item.name}</h3>

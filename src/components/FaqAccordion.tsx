@@ -8,8 +8,12 @@ const FAQS = [
     a: 'Every engagement begins with a short discovery discussion via our enquiry form. We clarify your business priority, context, and timeline first, then confirm the agreed scope, responsibilities, and deliverables before proceeding.',
   },
   {
-    q: 'What is RJHITANSH’s primary area of focus?',
-    a: 'Management Consultancy Activities form our primary object under the company’s Memorandum of Association—covering business direction and planning, organisation and role clarity, operating reviews, and implementation planning. People and recruitment support is scoped separately as required.',
+    q: 'What HR and recruitment services does RJHITANSH provide?',
+    a: 'We focus exclusively on HR & Recruitment solutions — including Job Placement & HR Consultancy, Talent Solutions, Blue-Collar Hiring, White-Collar Hiring, Permanent Hiring, and Payroll Management.',
+  },
+  {
+    q: 'Which industries do you support?',
+    a: 'We support hiring and HR needs across Banking & Financial Services, Hospitality & Tourism, Manufacturing & Industrial, IT, Retail & Consumer Goods, Healthcare & Pharma, Logistics & Supply Chain, and Education.',
   },
   {
     q: 'How are submitted candidate resumes handled?',

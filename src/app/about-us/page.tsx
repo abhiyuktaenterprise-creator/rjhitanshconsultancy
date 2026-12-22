@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Thoughtful advice for business decisions and people needs — corporate profile, mission, vision, and values of RJHITANSH Consultancies Private Limited.',
+    'RJHITANSH Consultancies Private Limited — Jaipur-based HR consultancy focused on job placement, talent solutions, blue-collar, white-collar & permanent hiring, and payroll management.',
   alternates: { canonical: '/about-us' },
 };
 
@@ -29,10 +29,10 @@ export default async function AboutPage() {
         <div className="container">
           <Breadcrumbs current="About Us" />
           <span className="eyebrow">About the Company</span>
-          <h1>Thoughtful advice for business decisions and people needs</h1>
+          <h1>Connecting dependable talent with growing businesses</h1>
           <p>
-            A consultancy-led approach to business clarity, practical decisions, and people-aware
-            thinking.
+            A focused HR &amp; recruitment consultancy delivering job placement, hiring solutions,
+            and payroll management from Jaipur, Rajasthan.
           </p>
         </div>
       </section>
@@ -44,16 +44,14 @@ export default async function AboutPage() {
               <span className="eyebrow">Company Overview</span>
               <h2>{settings.companyName}</h2>
               <p>
-                RJHITANSH Consultancies Private Limited is positioned to support organisations
-                through management consultancy—starting with a clear understanding of the business
-                context, the decisions at hand, and the outcomes the organisation wants to pursue.
-                Its primary object under the Memorandum of Association is Management Consultancy
-                Activities.
+                RJHITANSH Consultancies Private Limited is a Jaipur-based HR &amp; recruitment
+                consultancy focused exclusively on job placement, talent solutions, blue-collar,
+                white-collar &amp; permanent hiring, and payroll management.
               </p>
               <p>
-                A people-focused perspective complements this foundation. Across every conversation,
-                our communication remains clear about scope, responsibilities, and practical next
-                steps.
+                We work closely with employers and job seekers across Banking, Hospitality,
+                Manufacturing, IT, Retail, Healthcare, Logistics, and Education — keeping hiring
+                communication clear, respectful, and straightforward.
               </p>
 
               <div className="mvv-stack">
@@ -91,7 +89,7 @@ export default async function AboutPage() {
                   <li><strong>Legal Entity</strong>{settings.companyName}</li>
                   <li><strong>CIN</strong>{settings.cin}</li>
                   <li><strong>Registered Office</strong>{settings.address}</li>
-                  <li><strong>Primary MOA Object</strong>Management Consultancy Activities</li>
+                  <li><strong>Core Focus</strong>HR Consultancy, Recruitment, Hiring &amp; Payroll Management</li>
                 </ul>
               </div>
             </div>
