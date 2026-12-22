@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 
 export default function ScrollProgress() {
   const pathname = usePathname();
-  const isV2 = pathname === '/version-2';
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -31,10 +30,7 @@ export default function ScrollProgress() {
   }, [pathname]);
 
   return (
-    <div
-      className={`scroll-progress${isV2 ? ' scroll-progress--v2' : ''}`}
-      aria-hidden="true"
-    >
+    <div className="scroll-progress" aria-hidden="true">
       <span style={{ transform: `scaleX(${progress})` }} />
     </div>
   );

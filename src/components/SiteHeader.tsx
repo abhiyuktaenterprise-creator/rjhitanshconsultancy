@@ -11,7 +11,6 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
   const pathname = usePathname();
-  const isV2 = pathname === '/version-2';
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -67,7 +66,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
 
   return (
     <>
-      <div className="utility-bar" style={isV2 ? { background: '#001b38', borderBottomColor: 'rgba(242, 184, 53, 0.25)' } : undefined}>
+      <div className="utility-bar">
         <div className="container utility-bar__inner">
           <div className="utility-bar__meta">
             <span>Jaipur, Rajasthan</span>
@@ -81,27 +80,24 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
       </div>
 
       <header
-        className={`site-header${scrolled ? ' is-scrolled' : ''}${isV2 ? ' site-header--v2' : ''}`}
+        className={`site-header${scrolled ? ' is-scrolled' : ''}`}
         role="banner"
       >
         <div className="container header-inner">
-          <Link className="brand-logo" href={isV2 ? '/version-2' : '/'} aria-label={companyName}>
+          <Link className="brand-logo" href="/" aria-label={companyName}>
             <picture>
-              <source
-                srcSet={isV2 ? '/images/logo-v2-header.webp' : '/images/logo-header.webp'}
-                type="image/webp"
-              />
+              <source srcSet="/images/logo-header.webp" type="image/webp" />
               <img
-                src={isV2 ? '/images/logo-v2-header.png' : '/images/logo-header.png'}
+                src="/images/logo-header.png"
                 alt="RJHITANSH Consultancies Private Limited"
-                width={isV2 ? 266 : 260}
+                width={260}
                 height={48}
               />
             </picture>
           </Link>
 
           <nav className="primary-nav" aria-label="Primary navigation">
-            <Link href={isV2 ? '/version-2' : '/'} aria-current={(isV2 ? pathname === '/version-2' : isActive('/')) ? 'page' : undefined}>Home</Link>
+            <Link href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</Link>
             <Link href="/about-us" aria-current={isActive('/about-us') ? 'page' : undefined}>About Us</Link>
 
             <div className={`nav-dropdown${dropdownOpen ? ' is-open' : ''}`} ref={dropdownRef}>
@@ -138,12 +134,8 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/contact-us" aria-current={isActive('/contact-us') ? 'page' : undefined}>Contact</Link>
           </nav>
 
-          <Link
-            className="btn btn--primary btn--sm header-cta"
-            href="/contact-us"
-            style={isV2 ? { background: '#002c5a', borderColor: '#002c5a', borderRadius: 8 } : undefined}
-          >
-            {isV2 ? 'Talk to Our Team' : 'Discuss a Need'}
+          <Link className="btn btn--primary btn--sm header-cta" href="/contact-us">
+            Discuss a Need
           </Link>
 
           <button
@@ -163,7 +155,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
       </header>
 
       <div
-        className={`mobile-drawer${drawerOpen ? ' is-open' : ''}${isV2 ? ' mobile-drawer--v2' : ''}`}
+        className={`mobile-drawer${drawerOpen ? ' is-open' : ''}`}
         id="mobile-drawer"
         aria-hidden={!drawerOpen}
         role="dialog"
@@ -176,9 +168,9 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
         <div className="mobile-drawer__panel">
           <div className="mobile-drawer__head">
             <img
-              src={isV2 ? '/images/logo-v2-header.png' : '/images/logo-header.png'}
+              src="/images/logo-header.png"
               alt="RJHITANSH"
-              width={isV2 ? 199 : 190}
+              width={190}
               height={36}
             />
             <button
@@ -194,7 +186,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             </button>
           </div>
           <nav className="mobile-drawer__links">
-            <Link href={isV2 ? '/version-2' : '/'}>Home</Link>
+            <Link href="/">Home</Link>
             <Link href="/about-us">About Us</Link>
             <Link href="/services">Services</Link>
             <div className="mobile-drawer__sub">
@@ -209,11 +201,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/contact-us">Contact Us</Link>
           </nav>
           <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <Link
-              className="btn btn--primary"
-              style={isV2 ? { width: '100%', background: '#002c5a', borderColor: '#002c5a', borderRadius: 8 } : { width: '100%' }}
-              href="/contact-us"
-            >
+            <Link className="btn btn--primary" style={{ width: '100%' }} href="/contact-us">
               Get in Touch
             </Link>
             <Link className="btn btn--outline" style={{ width: '100%' }} href="/submit-resume">

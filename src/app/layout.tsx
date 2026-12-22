@@ -4,7 +4,6 @@ import BackToTop from '@/components/BackToTop';
 import ScrollProgress from '@/components/ScrollProgress';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
-import VersionSwitcher from '@/components/VersionSwitcher';
 import { buildOrganizationJsonLd, siteUrl } from '@/lib/seo';
 import { getSettings } from '@/lib/store';
 import './globals.css';
@@ -86,7 +85,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <SiteFooter settings={settings} />
-        <VersionSwitcher />
         <BackToTop />
       </body>
     </html>

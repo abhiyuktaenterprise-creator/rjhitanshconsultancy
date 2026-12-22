@@ -1,11 +1,8 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export default function BackToTop() {
-  const pathname = usePathname();
-  const isV2 = pathname === '/version-2';
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -18,7 +15,7 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      className={`back-to-top${show ? ' is-visible' : ''}${isV2 ? ' back-to-top--v2' : ''}`}
+      className={`back-to-top${show ? ' is-visible' : ''}`}
       aria-label="Scroll back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}

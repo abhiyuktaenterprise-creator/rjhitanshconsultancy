@@ -1,31 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import type { SiteSettings } from '@/lib/types';
 
 export default function SiteFooter({ settings }: { settings: SiteSettings }) {
-  const pathname = usePathname();
-  const isV2 = pathname === '/version-2';
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className={`site-footer${isV2 ? ' site-footer--v2' : ''}`}
-      role="contentinfo"
-      style={isV2 ? { background: '#001b38', borderTopColor: '#f2b835' } : undefined}
-    >
+    <footer className="site-footer" role="contentinfo">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href={isV2 ? '/version-2' : '/'} aria-label={settings.companyName}>
+            <Link href="/" aria-label={settings.companyName}>
               <picture>
-                <source
-                  srcSet={isV2 ? '/images/logo-v2-header-light.webp' : '/images/logo-header-light.webp'}
-                  type="image/webp"
-                />
+                <source srcSet="/images/logo-header-light.webp" type="image/webp" />
                 <img
-                  src={isV2 ? '/images/logo-v2-header-light.png' : '/images/logo-header-light.png'}
+                  src="/images/logo-header-light.png"
                   alt="RJHITANSH Consultancies Private Limited"
                   width={240}
                   height={44}
@@ -39,23 +29,17 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               and payroll management.
             </p>
             <div style={{ marginTop: 18 }}>
-              <Link
-                className="btn btn--gold btn--sm"
-                href="/for-employers"
-                style={isV2 ? { background: '#f2b835', borderColor: '#f2b835', color: '#001b38', borderRadius: 8 } : undefined}
-              >
+              <Link className="btn btn--gold btn--sm" href="/for-employers">
                 Share a Hiring Brief
               </Link>
             </div>
-            <div className="footer-cin" style={isV2 ? { borderColor: 'rgba(242, 184, 53, 0.4)', color: '#f2b835' } : undefined}>
-              CIN: {settings.cin}
-            </div>
+            <div className="footer-cin">CIN: {settings.cin}</div>
           </div>
 
           <div className="footer-col">
             <h4>Quick Links</h4>
             <ul>
-              <li><Link href={isV2 ? '/version-2' : '/'}>Home</Link></li>
+              <li><Link href="/">Home</Link></li>
               <li><Link href="/about-us">About</Link></li>
               <li><Link href="/services">Our Services</Link></li>
               <li><Link href="/how-we-work">How We Work</Link></li>
