@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: '%s | RJHITANSH',
     },
     description:
-      'RJHITANSH Consultancies Private Limited — Job Placement, HR Consultancy, Talent Solutions, Blue-Collar, White-Collar & Permanent Hiring, and Payroll Management in Jaipur, Rajasthan.',
+      'RJHITANSH Consultancies Private Limited — Manpower Recruitment, Placement Services, White-Collar, Blue-Collar & Permanent Hiring, and Payroll Services across India.',
     icons: {
       icon: [
         { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },

@@ -1,5 +1,18 @@
 export type SubmissionStatus = 'new' | 'reviewed' | 'shortlisted' | 'contacted' | 'closed';
 
+export type ApplicationStatus =
+  | 'new'
+  | 'reviewed'
+  | 'shortlisted'
+  | 'interview_scheduled'
+  | 'interviewed'
+  | 'selected'
+  | 'contacted'
+  | 'rejected'
+  | 'closed';
+
+export type InterviewMode = 'In-Person' | 'Video' | 'Phone';
+
 export interface SiteSettings {
   companyName: string;
   brandShort: string;
@@ -78,7 +91,13 @@ export interface ApplicationRecord {
   resumeMime: string;
   resumeSize: number;
   privacyConsent: boolean;
-  status: SubmissionStatus;
+  status: ApplicationStatus;
+  interviewDate?: string;
+  interviewTime?: string;
+  interviewMode?: InterviewMode | '';
+  interviewLocation?: string;
+  adminNotes?: string;
+  updatedAt?: string;
   createdAt: string;
 }
 
@@ -92,7 +111,13 @@ export interface EmployerEnquiry {
   vacancies: string;
   message: string;
   privacyConsent: boolean;
-  status: SubmissionStatus;
+  status: ApplicationStatus;
+  interviewDate?: string;
+  interviewTime?: string;
+  interviewMode?: InterviewMode | '';
+  interviewLocation?: string;
+  adminNotes?: string;
+  updatedAt?: string;
   createdAt: string;
 }
 
@@ -104,6 +129,12 @@ export interface ContactMessage {
   subject: string;
   message: string;
   privacyConsent: boolean;
-  status: SubmissionStatus;
+  status: ApplicationStatus;
+  interviewDate?: string;
+  interviewTime?: string;
+  interviewMode?: InterviewMode | '';
+  interviewLocation?: string;
+  adminNotes?: string;
+  updatedAt?: string;
   createdAt: string;
 }

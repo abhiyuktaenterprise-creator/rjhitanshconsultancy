@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Get in touch with RJHITANSH Consultancies Private Limited in Jaipur, Rajasthan.',
+  description: 'Get in touch with RJHITANSH Consultancies Private Limited — serving organisations across India.',
   alternates: { canonical: '/contact-us' },
 };
 

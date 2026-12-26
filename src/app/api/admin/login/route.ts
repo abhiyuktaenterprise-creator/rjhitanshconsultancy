@@ -23,10 +23,13 @@ export async function POST(req: NextRequest) {
   if (!body.password || !verifyPassword(body.password)) {
     return NextResponse.json({ error: 'Invalid credentials.' }, { status: 401 });
   }
+  const isHttps =
+    req.nextUrl.protocol === 'https:' ||
+    req.headers.get('x-forwarded-proto') === 'https';
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, createSessionToken(), {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' && isHttps,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 8,

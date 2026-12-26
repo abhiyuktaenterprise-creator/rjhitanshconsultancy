@@ -24,9 +24,9 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               </picture>
             </Link>
             <p>
-              RJHITANSH Consultancies Private Limited is a Jaipur-based HR consultancy specialising
-              in job placement, talent solutions, blue-collar, white-collar &amp; permanent hiring,
-              and payroll management.
+              RJHITANSH Consultancies Private Limited is a Pan-India HR consultancy specialising
+              in manpower recruitment, placement services, white-collar &amp; blue-collar hiring,
+              and payroll services.
             </p>
             <div style={{ marginTop: 18 }}>
               <Link className="btn btn--gold btn--sm" href="/for-employers">
@@ -51,9 +51,9 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="footer-col">
             <h4>Services &amp; Careers</h4>
             <ul>
-              <li><Link href="/services/hr-recruitment-solutions">Job Placement &amp; HR</Link></li>
-              <li><Link href="/services#hiring">Blue &amp; White-Collar Hiring</Link></li>
-              <li><Link href="/services#payroll">Payroll Management</Link></li>
+              <li><Link href="/services/hr-recruitment-solutions#hiring-brief">Manpower Recruitment</Link></li>
+              <li><Link href="/services/hr-recruitment-solutions">Placement Services</Link></li>
+              <li><Link href="/services#payroll">Payroll Services</Link></li>
               <li><Link href="/industries">Industries</Link></li>
               <li><Link href="/careers">Current Opportunities</Link></li>
               <li><Link href="/submit-resume">Submit Resume</Link></li>

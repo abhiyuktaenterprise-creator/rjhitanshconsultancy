@@ -37,13 +37,40 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
   {
+    id: 'svc-manpower-recruitment',
+    title: 'Manpower Recruitment',
+    vertical: 'hr',
+    summary:
+      'Pan-India hiring across executive search, volume hiring, and IT & non-IT roles backed by structured screening and cultural-fit evaluation.',
+    status: 'published',
+    order: 1,
+  },
+  {
+    id: 'svc-placement-services',
+    title: 'Placement Services',
+    vertical: 'hr',
+    summary:
+      'Dedicated placement support connecting qualified candidates with suitable opportunities through resume review, screening, and interview coordination.',
+    status: 'published',
+    order: 2,
+  },
+  {
+    id: 'svc-payroll-management',
+    title: 'Payroll Services',
+    vertical: 'hr',
+    summary:
+      'Structured monthly payroll processing, attendance-linked pay coordination, payslip administration, and statutory compliance coordination.',
+    status: 'published',
+    order: 3,
+  },
+  {
     id: 'svc-job-placement',
     title: 'Job Placement & HR Consultancy',
     vertical: 'hr',
     summary:
-      'Connecting qualified candidates with matching opportunities alongside practical HR guidance for growing businesses.',
+      'Connecting qualified candidates with matching opportunities alongside practical HR guidance for growing businesses across India.',
     status: 'published',
-    order: 1,
+    order: 4,
   },
   {
     id: 'svc-talent-solutions',
@@ -52,25 +79,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     summary:
       'Role definition, active candidate sourcing, screening, shortlisting, and structured interview coordination.',
     status: 'published',
-    order: 2,
-  },
-  {
-    id: 'svc-blue-collar-hiring',
-    title: 'Blue-Collar Hiring',
-    vertical: 'hr',
-    summary:
-      'Reliable recruitment for operational, technical, shop-floor, housekeeping, hospitality, and field roles.',
-    status: 'published',
-    order: 3,
-  },
-  {
-    id: 'svc-white-collar-hiring',
-    title: 'White-Collar Hiring',
-    vertical: 'hr',
-    summary:
-      'Targeted hiring for corporate, office, finance, sales, IT, HR, and managerial positions.',
-    status: 'published',
-    order: 4,
+    order: 5,
   },
   {
     id: 'svc-permanent-hiring',
@@ -78,15 +87,6 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     vertical: 'hr',
     summary:
       'Focused full-time placement solutions built for long-term team stability and cultural alignment.',
-    status: 'published',
-    order: 5,
-  },
-  {
-    id: 'svc-payroll-management',
-    title: 'Payroll Management',
-    vertical: 'hr',
-    summary:
-      'Structured payroll processing, attendance-linked pay coordination, and smooth salary-cycle administration.',
     status: 'published',
     order: 6,
   },

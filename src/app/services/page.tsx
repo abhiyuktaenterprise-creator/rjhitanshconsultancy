@@ -7,9 +7,9 @@ import { getIndustries, getServices } from '@/lib/store';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'HR, Recruitment & Payroll Services',
+  title: 'Manpower Recruitment, Placement & Payroll Services',
   description:
-    'Job Placement & HR Consultancy, Talent Solutions, Blue-Collar Hiring, White-Collar Hiring, Permanent Hiring, and Payroll Management from RJHITANSH Consultancies Private Limited.',
+    'Pan-India Manpower Recruitment, Placement Services, and Payroll Services — supporting white-collar, blue-collar, and permanent hiring from RJHITANSH Consultancies Private Limited.',
   alternates: { canonical: '/services' },
 };
 
@@ -24,10 +24,10 @@ export default async function ServicesPage() {
         <div className="container">
           <Breadcrumbs current="Services" />
           <span className="eyebrow">Our Services</span>
-          <h1>Focused HR, recruitment &amp; payroll solutions</h1>
+          <h1>Manpower, placement &amp; payroll services</h1>
           <p>
-            End-to-end job placement, talent solutions, blue-collar, white-collar &amp; permanent
-            hiring, and structured payroll management for growing organisations.
+            End-to-end manpower recruitment, placement services across white-collar, blue-collar
+            &amp; permanent roles, and structured payroll services for organisations across India.
           </p>
         </div>
       </section>
@@ -51,14 +51,14 @@ export default async function ServicesPage() {
                 <span className="vertical-card__kicker" style={{ marginBottom: 10 }}>
                   01 &mdash; Recruitment &amp; Talent
                 </span>
-                <h3>Job Placement &amp; Hiring Solutions</h3>
+                <h3>Manpower &amp; Placement Services</h3>
                 <p style={{ color: 'rgba(255,255,255,0.82)' }}>
-                  Complete recruitment support covering Job Placement &amp; HR Consultancy, Talent
-                  Solutions, Blue-Collar Hiring, White-Collar Hiring, and Permanent Hiring.
+                  Complete Pan-India recruitment and placement support spanning executive search,
+                  volume hiring, and white-collar, blue-collar &amp; permanent roles.
                 </p>
                 <div className="vertical-card__action">
                   <Link className="btn btn--gold" href="/services/hr-recruitment-solutions">
-                    Explore Hiring Solutions
+                    Explore more
                   </Link>
                 </div>
               </div>
@@ -78,12 +78,12 @@ export default async function ServicesPage() {
               </div>
               <div className="vertical-card__body">
                 <span className="vertical-card__kicker" style={{ marginBottom: 10 }}>
-                  02 &mdash; Payroll &amp; Workforce Ops
+                  02 &mdash; Payroll Services
                 </span>
-                <h3>Payroll Management</h3>
+                <h3>Payroll Services</h3>
                 <p>
                   Accurate monthly payroll processing, attendance-linked pay coordination, payslip
-                  generation, and smooth salary-cycle administration for your workforce.
+                  generation, and statutory compliance administration for your workforce across India.
                 </p>
                 <div className="vertical-card__action">
                   <Link className="btn btn--primary" href="/for-employers">

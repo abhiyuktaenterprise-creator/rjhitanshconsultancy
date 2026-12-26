@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JobCard from '@/components/JobCard';
+import { filterJobs, getLocationSuggestions } from '@/lib/job-filter';
 import { getPublishedJobs } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -27,19 +28,12 @@ export default async function CareersPage({
   const page = Math.max(1, Number(typeof sp.page === 'string' ? sp.page : '1') || 1);
 
   const all = await getPublishedJobs();
-  const locations = Array.from(new Set(all.map((j) => j.location).filter(Boolean))).sort();
+  const locations = getLocationSuggestions(all);
   const categories = Array.from(new Set(all.map((j) => j.category).filter(Boolean))).sort();
   const types = ['Full-Time', 'Part-Time', 'Contract', 'Internship'];
 
-  const filtered = all.filter((j) => {
-    if (q && !`${j.title} ${j.summary} ${j.description}`.toLowerCase().includes(q.toLowerCase())) {
-      return false;
-    }
-    if (loc && !j.location.toLowerCase().includes(loc.toLowerCase())) return false;
-    if (cat && j.category.toLowerCase() !== cat.toLowerCase()) return false;
-    if (type && j.employmentType !== type) return false;
-    return true;
-  });
+  const filtered = filterJobs(all, { q, location: loc, category: cat, type });
+  const hasFilters = Boolean(q || loc || cat || type);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -79,12 +73,19 @@ export default async function CareersPage({
             </div>
             <div className="form-field">
               <label htmlFor="job-loc">Location</label>
-              <select id="job-loc" name="location" defaultValue={loc}>
-                <option value="">All Locations</option>
+              <input
+                id="job-loc"
+                name="location"
+                type="text"
+                list="job-loc-list"
+                defaultValue={loc}
+                placeholder="e.g., India, Mumbai, Delhi"
+              />
+              <datalist id="job-loc-list">
                 {locations.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+                  <option key={l} value={l} />
                 ))}
-              </select>
+              </datalist>
             </div>
             <div className="form-field">
               <label htmlFor="job-cat">Category</label>
@@ -106,6 +107,22 @@ export default async function CareersPage({
             </div>
             <button type="submit" className="btn btn--primary">Filter Jobs</button>
           </form>
+
+          {hasFilters && (
+            <div className="filter-summary" role="status" aria-live="polite">
+              <span>
+                Showing <strong>{filtered.length}</strong> of <strong>{all.length}</strong>{' '}
+                published {all.length === 1 ? 'role' : 'roles'}
+              </span>
+              <div className="filter-summary__chips">
+                {q && <span className="filter-chip">Keyword: {q}</span>}
+                {loc && <span className="filter-chip">Location: {loc}</span>}
+                {cat && <span className="filter-chip">Category: {cat}</span>}
+                {type && <span className="filter-chip">Type: {type}</span>}
+                <Link href="/careers" className="filter-clear">Clear filters</Link>
+              </div>
+            </div>
+          )}
 
           {pageJobs.length > 0 ? (
             <>
@@ -142,14 +159,50 @@ export default async function CareersPage({
           ) : (
             <>
               <div className="empty-state">
-                <h3>There are no current openings listed.</h3>
-                <p>
-                  Please check back soon for future opportunities, or submit your resume for
-                  confidential consideration.
-                </p>
-                <Link className="btn btn--primary" href="/submit-resume">
-                  Submit Your Resume
-                </Link>
+                {hasFilters && all.length > 0 ? (
+                  <>
+                    <h3>No roles match your current search.</h3>
+                    <p>
+                      Try broadening your keyword or location, clear filters to browse all open
+                      roles, or submit your resume for confidential consideration.
+                    </p>
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+                      <Link className="btn btn--primary" href="/careers">
+                        Clear Filters
+                      </Link>
+                      <Link className="btn btn--outline" href="/submit-resume">
+                        Submit Your Resume
+                      </Link>
+                    </div>
+                  </>
+                ) : hasFilters ? (
+                  <>
+                    <h3>No open roles are published yet for this search.</h3>
+                    <p>
+                      There are currently no published openings on the job board. Please submit
+                      your resume so our team can reach out as soon as a matching role opens.
+                    </p>
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+                      <Link className="btn btn--primary" href="/submit-resume">
+                        Submit Your Resume
+                      </Link>
+                      <Link className="btn btn--outline" href="/careers">
+                        Clear Search
+                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3>There are no current openings listed.</h3>
+                    <p>
+                      Please check back soon for future opportunities, or submit your resume for
+                      confidential consideration.
+                    </p>
+                    <Link className="btn btn--primary" href="/submit-resume">
+                      Submit Your Resume
+                    </Link>
+                  </>
+                )}
               </div>
               <div className="pathway-cards">
                 <div className="pathway-card">

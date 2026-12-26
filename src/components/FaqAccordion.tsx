@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: 'What HR and recruitment services does RJHITANSH provide?',
-    a: 'We focus exclusively on HR & Recruitment solutions — including Job Placement & HR Consultancy, Talent Solutions, Blue-Collar Hiring, White-Collar Hiring, Permanent Hiring, and Payroll Management.',
+    a: 'We focus on Pan-India HR & Recruitment solutions — including Manpower Recruitment, Placement Services, Talent Solutions, Permanent Hiring, and Payroll Services covering white-collar and blue-collar roles.',
   },
   {
     q: 'Which industries do you support?',
@@ -20,8 +20,8 @@ const FAQS = [
     a: 'Uploaded resumes (PDF, DOC, or DOCX, up to 5 MB) are validated on the server, renamed with randomised identifiers, and stored outside public web directories. Only authorised administrators can download files through authenticated sessions.',
   },
   {
-    q: 'Do you only work with organisations in Jaipur?',
-    a: 'Our registered office is in Sanganer, Jaipur, Rajasthan. Scope, geography, and delivery format—whether in-person or remote—are confirmed individually for each enquiry based on feasibility.',
+    q: 'Do you provide Pan-India recruitment and payroll services?',
+    a: 'Yes. We provide manpower recruitment, placement, and payroll support Pan India. Our registered office is in Sanganer, Jaipur, Rajasthan, and scope, geography, and delivery format—whether in-person or remote—are confirmed individually for each enquiry.',
   },
 ] as const;
 

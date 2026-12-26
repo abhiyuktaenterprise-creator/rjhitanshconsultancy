@@ -6,13 +6,14 @@ import { getApplications } from '@/lib/store';
 export const runtime = 'nodejs';
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const { id } = await context.params;
+  const inlineRequested = req.nextUrl.searchParams.get('inline') === '1';
   const apps = await getApplications();
   const record = apps.find((a) => a.id === id);
   if (!record) {
@@ -22,11 +23,16 @@ export async function GET(
   try {
     const fileBuf = await readResumeFile(record.resumeStoredName);
     const safeDownloadName = record.resumeOriginalName.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const isPdf =
+      record.resumeMime === 'application/pdf' ||
+      record.resumeStoredName.toLowerCase().endsWith('.pdf');
+    const serveInline = inlineRequested && isPdf;
+
     return new NextResponse(new Uint8Array(fileBuf), {
       status: 200,
       headers: {
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': `attachment; filename="${safeDownloadName}"`,
+        'Content-Type': serveInline ? 'application/pdf' : 'application/octet-stream',
+        'Content-Disposition': `${serveInline ? 'inline' : 'attachment'}; filename="${safeDownloadName}"`,
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-store',
       },

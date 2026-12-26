@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import ApplicationForm from '@/components/ApplicationForm';
 import ContactSection from '@/components/ContactSection';
 import EmployerCta from '@/components/EmployerCta';
 import FaqAccordion from '@/components/FaqAccordion';
 import JobCard from '@/components/JobCard';
 import Reveal from '@/components/Reveal';
+import { getLocationSuggestions } from '@/lib/job-filter';
 import { getIndustries, getPublishedJobs, getSettings } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -84,6 +86,7 @@ export default async function HomePage() {
   ]);
 
   const latestJobs = allJobs.slice(0, 4);
+  const locationSuggestions = getLocationSuggestions(allJobs);
   const confirmedIndustries = settings.showIndustries
     ? allIndustries.filter((i) => i.status === 'published')
     : [];
@@ -101,8 +104,8 @@ export default async function HomePage() {
               </h1>
               <p className="split-hero__lead hero-anim hero-d3">
                 RJHITANSH Consultancies Private Limited delivers focused HR &amp; recruitment
-                solutions — job placement, talent sourcing, blue-collar, white-collar &amp;
-                permanent hiring, and payroll management.
+                solutions — manpower recruitment, placement services, white-collar &amp;
+                blue-collar hiring across India, and payroll services.
               </p>
               <div className="split-hero__actions hero-anim hero-d4">
                 <Link className="btn btn--gold" href="/for-employers">
@@ -117,7 +120,7 @@ export default async function HomePage() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
-                  Jaipur, Rajasthan
+                  Pan-India Services
                 </span>
                 <span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -151,11 +154,11 @@ export default async function HomePage() {
               <Link href="/services/hr-recruitment-solutions" className="hero-bento__tile hero-bento__tile--cream">
                 <span className="hero-bento__tile-label">01 · Talent &amp; Hiring</span>
                 <strong>Job Placement &amp; Hiring</strong>
-                <span className="hero-bento__tile-link">Blue, white &amp; permanent &rarr;</span>
+                <span className="hero-bento__tile-link">Explore more &rarr;</span>
               </Link>
               <Link href="/services#payroll" className="hero-bento__tile hero-bento__tile--dark">
                 <span className="hero-bento__tile-label">02 · Workforce Ops</span>
-                <strong>Payroll Management</strong>
+                <strong>Payroll Services</strong>
                 <span className="hero-bento__tile-link">Explore payroll &rarr;</span>
               </Link>
             </div>
@@ -205,8 +208,14 @@ export default async function HomePage() {
                   id="hero-job-loc"
                   name="location"
                   type="text"
-                  placeholder="Location (e.g., Jaipur)"
+                  list="hero-job-loc-list"
+                  placeholder="Location (e.g., India)"
                 />
+                <datalist id="hero-job-loc-list">
+                  {locationSuggestions.map((loc) => (
+                    <option key={loc} value={loc} />
+                  ))}
+                </datalist>
               </div>
               <button type="submit" className="btn btn--primary">
                 Search Jobs
@@ -247,7 +256,7 @@ export default async function HomePage() {
                 priorities, clarify decisions, and consider practical next steps.
               </p>
               <p style={{ color: 'var(--color-text-muted)' }}>
-                Rooted in Sanganer, Jaipur, our communication stays transparent about
+                Serving organisations across India, our communication stays transparent about
                 responsibilities, practical trade-offs, and people-aware thinking—coordinating
                 in-person or remote discussions to suit each organisation.
               </p>
@@ -333,8 +342,8 @@ export default async function HomePage() {
               <span className="eyebrow">Our Services</span>
               <h2>Focused HR, recruitment &amp; payroll solutions</h2>
               <p>
-                Structured placement, talent acquisition, and payroll management designed around
-                your workforce requirements across blue-collar, white-collar, and permanent roles.
+                Structured placement, talent acquisition, and payroll services designed around
+                your workforce requirements across white-collar, blue-collar, and permanent roles Pan India.
               </p>
             </div>
             <Link className="text-link" href="/services">
@@ -377,24 +386,24 @@ export default async function HomePage() {
                   <ul className="vertical-card__list">
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Job Placement &amp; HR Consultancy
+                      Manpower Recruitment
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Blue-Collar Hiring
+                      Placement Services
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      White-Collar Hiring
+                      Talent Solutions &amp; Screening
                     </li>
                     <li>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                      Permanent Hiring
+                      Permanent &amp; Volume Hiring
                     </li>
                   </ul>
                   <div className="vertical-card__action">
                     <Link className="btn btn--gold" href="/services/hr-recruitment-solutions">
-                      Explore Hiring Solutions
+                      Explore more
                     </Link>
                   </div>
                 </div>
@@ -424,9 +433,9 @@ export default async function HomePage() {
                         <path d="M16.5 11.5l2 2 3.5-3.5" />
                       </svg>
                     </span>
-                    <span className="vertical-card__kicker">02 &mdash; Payroll &amp; Workforce</span>
+                    <span className="vertical-card__kicker">02 &mdash; Payroll Services</span>
                   </div>
-                  <h3>Payroll Management &amp; HR Ops</h3>
+                  <h3>Payroll Services &amp; HR Ops</h3>
                   <p>
                     Structured payroll processing and employee pay-cycle coordination that keeps
                     workforce operations accurate and stress-free.
@@ -528,6 +537,76 @@ export default async function HomePage() {
               </div>
             </Reveal>
           )}
+        </div>
+      </section>
+
+      {/* 6b. Submit Resume Section (Candidates) */}
+      <section className="section section--light" id="submit-resume">
+        <div className="container">
+          <Reveal className="section-header">
+            <div className="section-header__copy">
+              <span className="eyebrow">For Candidates</span>
+              <h2>Submit your resume privately</h2>
+              <p>
+                Looking for your next role across India? Share your CV once into our secure,
+                non-public vault so our hiring team can match you with upcoming white-collar and
+                blue-collar opportunities.
+              </p>
+            </div>
+            <Link className="text-link" href="/submit-resume">
+              Open full submission page <span className="arrow" aria-hidden="true">&rarr;</span>
+            </Link>
+          </Reveal>
+
+          <Reveal className="contact-layout">
+            <div className="contact-panel">
+              <div>
+                <h3>One CV, Pan-India Reach</h3>
+                <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.96rem' }}>
+                  No public job-board listings, no spam. Authorised reviewers evaluate your profile
+                  against confirmed employer mandates.
+                </p>
+              </div>
+
+              <div className="contact-panel__highlights">
+                <div>
+                  <span className="contact-panel__dot" aria-hidden="true" />
+                  <span>01 · Private Vault — stored outside public web directories</span>
+                </div>
+                <div>
+                  <span className="contact-panel__dot" aria-hidden="true" />
+                  <span>02 · White-Collar &amp; Blue-Collar roles across India</span>
+                </div>
+                <div>
+                  <span className="contact-panel__dot" aria-hidden="true" />
+                  <span>03 · Direct coordination for interviews &amp; shortlisting</span>
+                </div>
+              </div>
+
+              <div className="contact-panel__items">
+                <div className="contact-panel__item">
+                  <strong>Accepted Formats</strong>
+                  <p>PDF, DOC, or DOCX · Maximum 5 MB</p>
+                </div>
+                <div className="contact-panel__item">
+                  <strong>Verification</strong>
+                  <p>Every upload is checked for file integrity before secure storage.</p>
+                </div>
+                <div className="contact-panel__item">
+                  <strong>Want to browse openings first?</strong>
+                  <Link href="/careers">Explore open roles &rarr;</Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-form-card">
+              <h3 style={{ marginBottom: 6 }}>Upload your CV</h3>
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.94rem', marginBottom: 22 }}>
+                Share your details below — it takes less than a minute.
+              </p>
+              <ApplicationForm />
+            </div>
+          </Reveal>
         </div>
       </section>
 

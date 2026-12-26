@@ -69,12 +69,19 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
       <div className="utility-bar">
         <div className="container utility-bar__inner">
           <div className="utility-bar__meta">
-            <span>Jaipur, Rajasthan</span>
+            <span>Pan-India Services</span>
             <span>CIN: {cin}</span>
           </div>
           <div className="utility-bar__links">
             <Link href="/for-employers">For Employers</Link>
             <Link href="/submit-resume">Submit Resume</Link>
+            <Link href="/admin" className="utility-bar__admin">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Admin Login
+            </Link>
           </div>
         </div>
       </div>
@@ -115,15 +122,19 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
               </button>
               <div className="nav-dropdown-menu" id="services-submenu" role="menu">
                 <Link href="/services" role="menuitem">
-                  <strong>All HR &amp; Hiring Services</strong>
-                  <span>Placement, talent solutions &amp; payroll</span>
+                  <strong>All Services</strong>
+                  <span>Manpower recruitment, placement &amp; payroll</span>
+                </Link>
+                <Link href="/services/hr-recruitment-solutions#hiring-brief" role="menuitem">
+                  <strong>Manpower Recruitment</strong>
+                  <span>White-collar &amp; blue-collar hiring Pan India</span>
                 </Link>
                 <Link href="/services/hr-recruitment-solutions" role="menuitem">
-                  <strong>Recruitment &amp; Placement</strong>
-                  <span>Blue-collar, white-collar &amp; permanent hiring</span>
+                  <strong>Placement Services</strong>
+                  <span>Job placement, screening &amp; career support</span>
                 </Link>
                 <Link href="/services#payroll" role="menuitem">
-                  <strong>Payroll Management</strong>
+                  <strong>Payroll Services</strong>
                   <span>Structured salary-cycle administration</span>
                 </Link>
               </div>
@@ -190,8 +201,9 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/about-us">About Us</Link>
             <Link href="/services">Services</Link>
             <div className="mobile-drawer__sub">
-              <Link href="/services/hr-recruitment-solutions">Job Placement &amp; Recruitment</Link>
-              <Link href="/services#payroll">Payroll Management</Link>
+              <Link href="/services/hr-recruitment-solutions#hiring-brief">Manpower Recruitment</Link>
+              <Link href="/services/hr-recruitment-solutions">Placement Services</Link>
+              <Link href="/services#payroll">Payroll Services</Link>
             </div>
             <Link href="/industries">Industries</Link>
             <Link href="/how-we-work">How We Work</Link>
@@ -206,6 +218,9 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             </Link>
             <Link className="btn btn--outline" style={{ width: '100%' }} href="/submit-resume">
               Submit Resume
+            </Link>
+            <Link className="btn btn--outline" style={{ width: '100%' }} href="/admin">
+              Admin Login
             </Link>
           </div>
         </div>

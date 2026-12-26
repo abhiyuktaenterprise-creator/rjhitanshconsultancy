@@ -70,8 +70,8 @@ export function buildJobPostingJsonLd(job: JobPosting, settings: SiteSettings) {
       '@type': 'Place',
       address: {
         '@type': 'PostalAddress',
-        addressLocality: job.city || 'Jaipur',
-        addressRegion: job.region || 'Rajasthan',
+        ...(job.city ? { addressLocality: job.city } : {}),
+        ...(job.region ? { addressRegion: job.region } : {}),
         addressCountry: 'IN',
       },
     },

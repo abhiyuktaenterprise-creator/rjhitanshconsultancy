@@ -1,27 +1,67 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import type {
   ApplicationRecord,
+  ApplicationStatus,
   ContactMessage,
   EmployerEnquiry,
   IndustryItem,
+  InterviewMode,
   JobPosting,
   ServiceItem,
   SiteSettings,
   SubmissionStatus,
 } from '@/lib/types';
 
-type Tab = 'jobs' | 'applications' | 'enquiries' | 'messages' | 'services' | 'industries' | 'settings';
+type Tab =
+  | 'jobs'
+  | 'applications'
+  | 'interviews'
+  | 'enquiries'
+  | 'messages'
+  | 'services'
+  | 'industries'
+  | 'settings';
 const STATUSES: SubmissionStatus[] = ['new', 'reviewed', 'shortlisted', 'contacted', 'closed'];
+const APP_STATUSES: ApplicationStatus[] = [
+  'new',
+  'reviewed',
+  'shortlisted',
+  'interview_scheduled',
+  'interviewed',
+  'selected',
+  'contacted',
+  'rejected',
+  'closed',
+];
+const APP_STATUS_LABELS: Record<ApplicationStatus, string> = {
+  new: 'New',
+  reviewed: 'Reviewed',
+  shortlisted: 'Shortlisted',
+  interview_scheduled: 'Interview Scheduled',
+  interviewed: 'Interviewed',
+  selected: 'Selected',
+  contacted: 'Contacted',
+  rejected: 'Rejected',
+  closed: 'Closed',
+};
+const INTERVIEW_MODES: InterviewMode[] = ['In-Person', 'Video', 'Phone'];
+
+function formatFileSize(bytes: number): string {
+  if (!bytes || bytes <= 0) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 const EMPTY_JOB = {
   id: '',
   title: '',
   organisation: '',
-  location: 'Jaipur',
-  city: 'Jaipur',
-  region: 'Rajasthan',
+  location: 'India',
+  city: '',
+  region: '',
   category: 'Advisory',
   employmentType: 'Full-Time' as JobPosting['employmentType'],
   experience: '',
@@ -60,17 +100,46 @@ export default function AdminDashboard({
 
   const [jobForm, setJobForm] = useState(EMPTY_JOB);
   const [newInd, setNewInd] = useState({ name: '', summary: '' });
+  const [appQuery, setAppQuery] = useState('');
+  const [appStatusFilter, setAppStatusFilter] = useState<'all' | ApplicationStatus>('all');
+  const [editingAppId, setEditingAppId] = useState<string | null>(null);
+  const [appDraft, setAppDraft] = useState<{
+    status: ApplicationStatus;
+    interviewDate: string;
+    interviewTime: string;
+    interviewMode: InterviewMode | '';
+    interviewLocation: string;
+    adminNotes: string;
+  }>({
+    status: 'new',
+    interviewDate: '',
+    interviewTime: '',
+    interviewMode: '',
+    interviewLocation: '',
+    adminNotes: '',
+  });
 
   const loadAll = useCallback(async () => {
-    const [j, a, e, m, sv, ind, st] = await Promise.all([
-      fetch('/api/admin/jobs').then((r) => r.json()),
-      fetch('/api/admin/applications').then((r) => r.json()),
-      fetch('/api/admin/enquiries').then((r) => r.json()),
-      fetch('/api/admin/messages').then((r) => r.json()),
-      fetch('/api/admin/services').then((r) => r.json()),
-      fetch('/api/admin/industries').then((r) => r.json()),
-      fetch('/api/admin/settings').then((r) => r.json()),
-    ]);
+    const endpoints = [
+      '/api/admin/jobs',
+      '/api/admin/applications',
+      '/api/admin/enquiries',
+      '/api/admin/messages',
+      '/api/admin/services',
+      '/api/admin/industries',
+      '/api/admin/settings',
+    ] as const;
+    const responses = await Promise.all(endpoints.map((url) => fetch(url)));
+    if (responses.some((r) => r.status === 401)) {
+      setAuthed(false);
+      setLoginErr('Your session expired. Please sign in again.');
+      return;
+    }
+    if (responses.some((r) => !r.ok)) {
+      setNotice({ ok: false, text: 'Some admin records failed to load. Please retry.' });
+      return;
+    }
+    const [j, a, e, m, sv, ind, st] = await Promise.all(responses.map((r) => r.json()));
     setJobs(j.jobs ?? []);
     setApplications(a.applications ?? []);
     setEnquiries(e.enquiries ?? []);
@@ -134,7 +203,7 @@ export default function AdminDashboard({
   }
 
   async function updateRecordStatus(
-    entity: 'applications' | 'enquiries' | 'messages',
+    entity: 'enquiries' | 'messages',
     id: string,
     status: SubmissionStatus
   ) {
@@ -144,6 +213,52 @@ export default function AdminDashboard({
       body: JSON.stringify({ id, status }),
     });
     await loadAll();
+  }
+
+  async function updateApplication(id: string, patch: Record<string, unknown>, okMessage = 'Candidate record updated.') {
+    const res = await fetch('/api/admin/applications', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, ...patch }),
+    });
+    const data = (await res.json()) as { error?: string };
+    if (!res.ok) {
+      setNotice({ ok: false, text: data.error || 'Could not update candidate record.' });
+      return;
+    }
+    setNotice({ ok: true, text: okMessage });
+    setEditingAppId(null);
+    await loadAll();
+  }
+
+  async function deleteApplication(id: string) {
+    if (!window.confirm('Delete this candidate application and stored CV permanently?')) return;
+    const res = await fetch(`/api/admin/applications?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) {
+      setNotice({ ok: false, text: 'Could not delete application.' });
+      return;
+    }
+    if (editingAppId === id) setEditingAppId(null);
+    setNotice({ ok: true, text: 'Candidate application and resume deleted.' });
+    await loadAll();
+  }
+
+  function openApplicationEditor(app: ApplicationRecord) {
+    if (editingAppId === app.id) {
+      setEditingAppId(null);
+      return;
+    }
+    setEditingAppId(app.id);
+    setAppDraft({
+      status: app.status,
+      interviewDate: app.interviewDate || '',
+      interviewTime: app.interviewTime || '',
+      interviewMode: app.interviewMode || '',
+      interviewLocation: app.interviewLocation || '',
+      adminNotes: app.adminNotes || '',
+    });
   }
 
   async function toggleService(svc: ServiceItem) {
@@ -221,11 +336,154 @@ export default function AdminDashboard({
     );
   }
 
+  const filteredApplications = applications.filter((a) => {
+    if (appStatusFilter !== 'all' && a.status !== appStatusFilter) return false;
+    const q = appQuery.trim().toLowerCase();
+    if (!q) return true;
+    return [
+      a.fullName,
+      a.email,
+      a.phone,
+      a.jobTitle,
+      a.preferredRole,
+      a.currentLocation,
+      a.totalExperience,
+      a.coverNote,
+      a.adminNotes || '',
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
+
+  const interviewRecords = applications
+    .filter(
+      (a) =>
+        Boolean(a.interviewDate) ||
+        a.status === 'interview_scheduled' ||
+        a.status === 'interviewed' ||
+        a.status === 'selected'
+    )
+    .sort((a, b) => {
+      const ka = `${a.interviewDate || '9999-99-99'} ${a.interviewTime || '99:99'}`;
+      const kb = `${b.interviewDate || '9999-99-99'} ${b.interviewTime || '99:99'}`;
+      return ka.localeCompare(kb);
+    });
+
+  const scheduledInterviewCount = applications.filter(
+    (a) => a.status === 'interview_scheduled' || Boolean(a.interviewDate)
+  ).length;
+
+  function renderApplicationDetailRow(a: ApplicationRecord, colSpan: number) {
+    if (editingAppId !== a.id) return null;
+    return (
+      <tr className="admin-detail-row">
+        <td colSpan={colSpan}>
+          <div className="admin-detail-box">
+            {a.coverNote && (
+              <div>
+                <strong>Candidate Cover Note:</strong>
+                <p style={{ margin: '4px 0 0', color: 'var(--color-text-muted)' }}>{a.coverNote}</p>
+              </div>
+            )}
+            <div className="form-grid form-grid--2">
+              <div className="form-field">
+                <label>Candidate Status</label>
+                <select
+                  value={appDraft.status}
+                  onChange={(e) =>
+                    setAppDraft({ ...appDraft, status: e.target.value as ApplicationStatus })
+                  }
+                >
+                  {APP_STATUSES.map((s) => (
+                    <option key={s} value={s}>{APP_STATUS_LABELS[s]}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-field">
+                <label>Interview Mode</label>
+                <select
+                  value={appDraft.interviewMode}
+                  onChange={(e) =>
+                    setAppDraft({
+                      ...appDraft,
+                      interviewMode: e.target.value as InterviewMode | '',
+                    })
+                  }
+                >
+                  <option value="">Not Scheduled</option>
+                  {INTERVIEW_MODES.map((m) => (
+                    <option key={m} value={m}>{m}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="form-grid form-grid--2">
+              <div className="form-field">
+                <label>Interview Date</label>
+                <input
+                  type="text"
+                  placeholder="YYYY-MM-DD"
+                  value={appDraft.interviewDate}
+                  onChange={(e) => setAppDraft({ ...appDraft, interviewDate: e.target.value })}
+                />
+              </div>
+              <div className="form-field">
+                <label>Interview Time</label>
+                <input
+                  type="text"
+                  placeholder="HH:MM (24-hr, e.g., 14:30)"
+                  value={appDraft.interviewTime}
+                  onChange={(e) => setAppDraft({ ...appDraft, interviewTime: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="form-field">
+              <label>Interview Venue / Meeting Link</label>
+              <input
+                type="text"
+                placeholder="Office address or Google Meet / Zoom link"
+                value={appDraft.interviewLocation}
+                onChange={(e) => setAppDraft({ ...appDraft, interviewLocation: e.target.value })}
+              />
+            </div>
+            <div className="form-field">
+              <label>Internal Recruiter / Interview Notes</label>
+              <textarea
+                rows={3}
+                placeholder="Screening feedback, salary expectations, notice period, follow-up notes..."
+                value={appDraft.adminNotes}
+                onChange={(e) => setAppDraft({ ...appDraft, adminNotes: e.target.value })}
+              />
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={() => updateApplication(a.id, appDraft, 'Interview & candidate notes saved.')}
+              >
+                Save Update
+              </button>
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => setEditingAppId(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    );
+  }
+
   return (
     <div>
       <div className="admin-stat-row">
         <div className="admin-stat"><strong>{jobs.filter((j) => j.status === 'published').length}</strong><span>Published Jobs</span></div>
-        <div className="admin-stat"><strong>{applications.length}</strong><span>Applications &amp; Resumes</span></div>
+        <div className="admin-stat"><strong>{applications.length}</strong><span>Candidates &amp; CVs</span></div>
+        <div className="admin-stat"><strong>{scheduledInterviewCount}</strong><span>Interviews</span></div>
         <div className="admin-stat"><strong>{enquiries.length}</strong><span>Employer Enquiries</span></div>
         <div className="admin-stat"><strong>{messages.length}</strong><span>Contact Messages</span></div>
       </div>
@@ -240,7 +498,8 @@ export default function AdminDashboard({
         {(
           [
             ['jobs', 'Jobs'],
-            ['applications', 'Applications'],
+            ['applications', 'Candidates & CVs'],
+            ['interviews', 'Interviews'],
             ['enquiries', 'Employer Enquiries'],
             ['messages', 'Messages'],
             ['services', 'Services'],
@@ -273,8 +532,16 @@ export default function AdminDashboard({
                 <div className="form-field"><label>Organisation (if approved)</label><input type="text" value={jobForm.organisation} onChange={(e) => setJobForm({ ...jobForm, organisation: e.target.value })} /></div>
               </div>
               <div className="form-grid form-grid--2">
-                <div className="form-field"><label>Location</label><input type="text" value={jobForm.location} onChange={(e) => setJobForm({ ...jobForm, location: e.target.value })} /></div>
-                <div className="form-field"><label>Category</label><input type="text" value={jobForm.category} onChange={(e) => setJobForm({ ...jobForm, category: e.target.value })} /></div>
+                <div className="form-field"><label>Location</label><input type="text" placeholder="e.g., Pan India / Mumbai" value={jobForm.location} onChange={(e) => setJobForm({ ...jobForm, location: e.target.value })} /></div>
+                <div className="form-field"><label>Category</label><input type="text" placeholder="e.g., Sales, IT, Operations" value={jobForm.category} onChange={(e) => setJobForm({ ...jobForm, category: e.target.value })} /></div>
+              </div>
+              <div className="form-grid form-grid--2">
+                <div className="form-field"><label>City (Optional)</label><input type="text" placeholder="e.g., Mumbai" value={jobForm.city} onChange={(e) => setJobForm({ ...jobForm, city: e.target.value })} /></div>
+                <div className="form-field"><label>State / Region (Optional)</label><input type="text" placeholder="e.g., Maharashtra" value={jobForm.region} onChange={(e) => setJobForm({ ...jobForm, region: e.target.value })} /></div>
+              </div>
+              <div className="form-grid form-grid--2">
+                <div className="form-field"><label>Salary Range (Optional)</label><input type="text" placeholder="e.g., 4–6 LPA" value={jobForm.salaryRange} onChange={(e) => setJobForm({ ...jobForm, salaryRange: e.target.value })} /></div>
+                <div className="form-field"><label>Vacancies</label><input type="text" placeholder="1" value={jobForm.vacancies} onChange={(e) => setJobForm({ ...jobForm, vacancies: e.target.value })} /></div>
               </div>
               <div className="form-grid form-grid--2">
                 <div className="form-field">
@@ -339,35 +606,243 @@ export default function AdminDashboard({
         </div>
       )}
 
-      {/* APPLICATIONS TAB */}
+      {/* CANDIDATES & CVS TAB */}
       {tab === 'applications' && (
         <div>
-          <div style={{ marginBottom: 14 }}>
-            <a className="btn btn--outline btn--sm" href="/api/admin/export/applications">Export CSV</a>
+          <div className="admin-toolbar">
+            <div className="form-field">
+              <label htmlFor="adm-app-q">Search Candidates</label>
+              <input
+                id="adm-app-q"
+                type="search"
+                placeholder="Name, email, phone, role, location, or note"
+                value={appQuery}
+                onChange={(e) => setAppQuery(e.target.value)}
+              />
+            </div>
+            <div className="form-field" style={{ flex: '0 1 220px' }}>
+              <label htmlFor="adm-app-st">Status Filter</label>
+              <select
+                id="adm-app-st"
+                value={appStatusFilter}
+                onChange={(e) => setAppStatusFilter(e.target.value as 'all' | ApplicationStatus)}
+              >
+                <option value="all">All Statuses</option>
+                {APP_STATUSES.map((s) => (
+                  <option key={s} value={s}>{APP_STATUS_LABELS[s]}</option>
+                ))}
+              </select>
+            </div>
+            <a className="btn btn--outline btn--sm" href="/api/admin/export/applications">
+              Export CSV
+            </a>
           </div>
+
           <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Candidate</th><th>Role / Type</th><th>Exp &amp; Location</th><th>Resume</th><th>Status</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Role / Type</th>
+                  <th>Exp &amp; Location</th>
+                  <th>Resume / CV</th>
+                  <th>Interview &amp; Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
               <tbody>
-                {applications.length === 0 ? <tr><td colSpan={5}>No applications received yet.</td></tr> : applications.map((a) => (
-                  <tr key={a.id}>
-                    <td><strong>{a.fullName}</strong><br />{a.email}<br />{a.phone}</td>
-                    <td>{a.jobTitle}<br /><small>{a.preferredRole}</small></td>
-                    <td>{a.totalExperience}<br /><small>{a.currentLocation}</small></td>
-                    <td>
-                      <a className="btn btn--primary btn--sm" href={`/api/admin/resumes/${a.id}`}>Download CV</a>
-                      <br /><small>{a.resumeOriginalName}</small>
-                    </td>
-                    <td>
-                      <select value={a.status} onChange={(e) => updateRecordStatus('applications', a.id, e.target.value as SubmissionStatus)}>
-                        {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-                      </select>
+                {filteredApplications.length === 0 ? (
+                  <tr>
+                    <td colSpan={6}>
+                      {applications.length === 0
+                        ? 'No candidate applications received yet.'
+                        : 'No candidates match the current search/filter.'}
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  filteredApplications.map((a) => {
+                    const isPdf =
+                      a.resumeMime === 'application/pdf' ||
+                      a.resumeOriginalName.toLowerCase().endsWith('.pdf');
+                    return (
+                      <Fragment key={a.id}>
+                        <tr>
+                          <td>
+                            <strong>{a.fullName}</strong>
+                            <br />
+                            {a.email}
+                            <br />
+                            {a.phone}
+                            <br />
+                            <small>Applied {a.createdAt.slice(0, 10)}</small>
+                          </td>
+                          <td>
+                            {a.jobTitle}
+                            <br />
+                            <small>{a.preferredRole}</small>
+                            {a.coverNote && (
+                              <>
+                                <br />
+                                <small>Has cover note</small>
+                              </>
+                            )}
+                          </td>
+                          <td>
+                            {a.totalExperience}
+                            <br />
+                            <small>{a.currentLocation}</small>
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
+                              {isPdf && (
+                                <a
+                                  className="btn btn--outline btn--sm"
+                                  href={`/api/admin/resumes/${a.id}?inline=1`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  View CV
+                                </a>
+                              )}
+                              <a className="btn btn--primary btn--sm" href={`/api/admin/resumes/${a.id}`}>
+                                Download
+                              </a>
+                            </div>
+                            <small>
+                              {a.resumeOriginalName}
+                              {a.resumeSize ? ` (${formatFileSize(a.resumeSize)})` : ''}
+                            </small>
+                          </td>
+                          <td>
+                            <span className={`admin-status-pill admin-status-pill--${a.status}`}>
+                              {APP_STATUS_LABELS[a.status]}
+                            </span>
+                            {a.interviewDate && (
+                              <>
+                                <br />
+                                <small>
+                                  {a.interviewDate}
+                                  {a.interviewTime ? ` · ${a.interviewTime}` : ''}
+                                  {a.interviewMode ? ` (${a.interviewMode})` : ''}
+                                </small>
+                              </>
+                            )}
+                            {a.adminNotes && (
+                              <>
+                                <br />
+                                <small>{a.adminNotes.slice(0, 60)}{a.adminNotes.length > 60 ? '…' : ''}</small>
+                              </>
+                            )}
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                              <button
+                                type="button"
+                                className="btn btn--outline btn--sm"
+                                onClick={() => openApplicationEditor(a)}
+                              >
+                                {editingAppId === a.id ? 'Hide' : 'Interview / Notes'}
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn--outline btn--sm"
+                                onClick={() => deleteApplication(a.id)}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        {renderApplicationDetailRow(a, 6)}
+                      </Fragment>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {/* INTERVIEWS TAB */}
+      {tab === 'interviews' && (
+        <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Candidate</th>
+                <th>Role</th>
+                <th>Mode &amp; Venue / Link</th>
+                <th>Status &amp; Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {interviewRecords.length === 0 ? (
+                <tr>
+                  <td colSpan={6}>
+                    No interviews scheduled yet. Open any candidate in <strong>Candidates &amp; CVs</strong> and click <strong>Interview / Notes</strong> to schedule.
+                  </td>
+                </tr>
+              ) : (
+                interviewRecords.map((a) => (
+                  <Fragment key={a.id}>
+                    <tr>
+                      <td>
+                        <strong>{a.interviewDate || 'Date TBD'}</strong>
+                        <br />
+                        <small>{a.interviewTime || 'Time TBD'}</small>
+                      </td>
+                      <td>
+                        <strong>{a.fullName}</strong>
+                        <br />
+                        {a.phone}
+                        <br />
+                        <small>{a.email}</small>
+                      </td>
+                      <td>{a.jobTitle}<br /><small>{a.preferredRole}</small></td>
+                      <td>
+                        {a.interviewMode || 'Mode TBD'}
+                        {a.interviewLocation && (
+                          <>
+                            <br />
+                            <small>{a.interviewLocation}</small>
+                          </>
+                        )}
+                      </td>
+                      <td>
+                        <span className={`admin-status-pill admin-status-pill--${a.status}`}>
+                          {APP_STATUS_LABELS[a.status]}
+                        </span>
+                        {a.adminNotes && (
+                          <>
+                            <br />
+                            <small>{a.adminNotes}</small>
+                          </>
+                        )}
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => openApplicationEditor(a)}
+                          >
+                            {editingAppId === a.id ? 'Hide' : 'Update'}
+                          </button>
+                          <a className="btn btn--primary btn--sm" href={`/api/admin/resumes/${a.id}`}>
+                            CV
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                    {renderApplicationDetailRow(a, 6)}
+                  </Fragment>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       )}
 

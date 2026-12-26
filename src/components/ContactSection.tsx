@@ -29,15 +29,15 @@ export default function ContactSection({ settings }: { settings: SiteSettings })
             <div className="contact-panel__highlights">
               <div>
                 <span className="contact-panel__dot" aria-hidden="true" />
-                <span>Job placement, talent solutions &amp; HR consultancy</span>
+                <span>Manpower recruitment, placement services &amp; HR consultancy</span>
               </div>
               <div>
                 <span className="contact-panel__dot" aria-hidden="true" />
-                <span>Blue-collar, white-collar &amp; permanent hiring</span>
+                <span>White-collar, blue-collar &amp; permanent hiring Pan India</span>
               </div>
               <div>
                 <span className="contact-panel__dot" aria-hidden="true" />
-                <span>Payroll management &amp; candidate CV submissions</span>
+                <span>Payroll services &amp; candidate CV submissions</span>
               </div>
             </div>
 

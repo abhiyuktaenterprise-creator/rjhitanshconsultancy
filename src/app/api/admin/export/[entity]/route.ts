@@ -18,8 +18,48 @@ export async function GET(
   if (entity === 'applications') {
     const rows = await getApplications();
     lines = [
-      ['ID', 'Type', 'Job Title', 'Name', 'Email', 'Phone', 'Location', 'Experience', 'Preferred Role', 'Resume', 'Status', 'Created At'].map(csvCell).join(','),
-      ...rows.map((r) => [r.id, r.applicationType, r.jobTitle, r.fullName, r.email, r.phone, r.currentLocation, r.totalExperience, r.preferredRole, r.resumeOriginalName, r.status, r.createdAt].map(csvCell).join(',')),
+      [
+        'ID',
+        'Type',
+        'Job Title',
+        'Name',
+        'Email',
+        'Phone',
+        'Location',
+        'Experience',
+        'Preferred Role',
+        'Cover Note',
+        'Resume',
+        'Status',
+        'Interview Date',
+        'Interview Time',
+        'Interview Mode',
+        'Interview Venue / Link',
+        'Admin Notes',
+        'Created At',
+      ].map(csvCell).join(','),
+      ...rows.map((r) =>
+        [
+          r.id,
+          r.applicationType,
+          r.jobTitle,
+          r.fullName,
+          r.email,
+          r.phone,
+          r.currentLocation,
+          r.totalExperience,
+          r.preferredRole,
+          r.coverNote,
+          r.resumeOriginalName,
+          r.status,
+          r.interviewDate || '',
+          r.interviewTime || '',
+          r.interviewMode || '',
+          r.interviewLocation || '',
+          r.adminNotes || '',
+          r.createdAt,
+        ].map(csvCell).join(',')
+      ),
     ];
   } else if (entity === 'enquiries') {
     const rows = await getEnquiries();

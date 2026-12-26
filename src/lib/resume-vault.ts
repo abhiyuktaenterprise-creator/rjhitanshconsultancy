@@ -77,3 +77,12 @@ export async function readResumeFile(storedName: string): Promise<Buffer> {
   const fullPath = path.join(VAULT_DIR, safeName);
   return fs.readFile(fullPath);
 }
+
+export async function deleteResumeFile(storedName: string): Promise<void> {
+  const safeName = path.basename(storedName);
+  if (!/^cv-[a-f0-9-]+\.(pdf|doc|docx)$/i.test(safeName)) {
+    return;
+  }
+  const fullPath = path.join(VAULT_DIR, safeName);
+  await fs.unlink(fullPath).catch(() => undefined);
+}

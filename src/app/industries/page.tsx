@@ -23,7 +23,7 @@ export default async function IndustriesPage() {
           <span className="eyebrow">Industries We Serve</span>
           <h1>Sectors we hire across</h1>
           <p>
-            Blue-collar, white-collar, and permanent recruitment — plus payroll management —
+            White-collar, blue-collar, and permanent recruitment — plus payroll services — Pan India
             across Banking, Hospitality, Manufacturing, IT, Retail, Healthcare, Logistics, and
             Education.
           </p>

@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
   }
 
   const jobs = await getJobs();
-  const matchedJob = jobId ? jobs.find((j) => j.id === jobId) : undefined;
+  const matchedJob = jobId ? jobs.find((j) => j.id === jobId && j.status === 'published') : undefined;
 
   const list = await getApplications();
   const record = {

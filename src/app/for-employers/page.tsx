@@ -58,7 +58,7 @@ export default function ForEmployersPage() {
                   <li>Target start timeline or urgency for the brief</li>
                 </ul>
                 <p style={{ marginTop: 12, marginBottom: 0, fontSize: '0.88rem', color: 'var(--color-text-subtle)' }}>
-                  Based in Sanganer, Jaipur — in-person and remote coordination are confirmed per enquiry.
+                  Serving organisations Pan India — in-person and remote coordination are confirmed per enquiry.
                 </p>
               </div>
             </div>

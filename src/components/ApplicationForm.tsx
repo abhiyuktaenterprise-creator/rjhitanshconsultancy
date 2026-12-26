@@ -79,7 +79,7 @@ export default function ApplicationForm({
         </div>
         <div className="form-field">
           <label htmlFor={`${uid}-loc`}>Current Location <span className="req">*</span></label>
-          <input id={`${uid}-loc`} name="currentLocation" type="text" required placeholder="e.g., Jaipur, Rajasthan" />
+          <input id={`${uid}-loc`} name="currentLocation" type="text" required placeholder="e.g., City, State (India)" />
         </div>
       </div>
 

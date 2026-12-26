@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'RJHITANSH Consultancies Private Limited — Jaipur-based HR consultancy focused on job placement, talent solutions, blue-collar, white-collar & permanent hiring, and payroll management.',
+    'RJHITANSH Consultancies Private Limited — Pan-India HR consultancy focused on manpower recruitment, placement services, white-collar, blue-collar & permanent hiring, and payroll services.',
   alternates: { canonical: '/about-us' },
 };
 
@@ -31,8 +31,8 @@ export default async function AboutPage() {
           <span className="eyebrow">About the Company</span>
           <h1>Connecting dependable talent with growing businesses</h1>
           <p>
-            A focused HR &amp; recruitment consultancy delivering job placement, hiring solutions,
-            and payroll management from Jaipur, Rajasthan.
+            A focused HR &amp; recruitment consultancy delivering manpower recruitment, placement
+            services, and payroll services across India.
           </p>
         </div>
       </section>
@@ -44,9 +44,9 @@ export default async function AboutPage() {
               <span className="eyebrow">Company Overview</span>
               <h2>{settings.companyName}</h2>
               <p>
-                RJHITANSH Consultancies Private Limited is a Jaipur-based HR &amp; recruitment
-                consultancy focused exclusively on job placement, talent solutions, blue-collar,
-                white-collar &amp; permanent hiring, and payroll management.
+                RJHITANSH Consultancies Private Limited is a Pan-India HR &amp; recruitment
+                consultancy focused exclusively on manpower recruitment, placement services,
+                white-collar, blue-collar &amp; permanent hiring, and payroll services.
               </p>
               <p>
                 We work closely with employers and job seekers across Banking, Hospitality,
