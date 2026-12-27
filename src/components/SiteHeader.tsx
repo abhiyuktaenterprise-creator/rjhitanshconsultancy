@@ -183,15 +183,15 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
                   <strong>All Services</strong>
                   <span>Manpower recruitment, placement &amp; payroll</span>
                 </Link>
-                <Link href="/services/hr-recruitment-solutions#hiring-brief" role="menuitem">
+                <Link href="/services/manpower-recruitment" role="menuitem">
                   <strong>Manpower Recruitment</strong>
                   <span>White-collar &amp; blue-collar hiring Pan India</span>
                 </Link>
-                <Link href="/services/hr-recruitment-solutions" role="menuitem">
+                <Link href="/services/placement-services" role="menuitem">
                   <strong>Placement Services</strong>
                   <span>Job placement, screening &amp; career support</span>
                 </Link>
-                <Link href="/services#payroll" role="menuitem">
+                <Link href="/services/payroll-services" role="menuitem">
                   <strong>Payroll Services</strong>
                   <span>Structured salary-cycle administration</span>
                 </Link>
@@ -259,9 +259,9 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link href="/about-us">About Us</Link>
             <Link href="/services">Services</Link>
             <div className="mobile-drawer__sub">
-              <Link href="/services/hr-recruitment-solutions#hiring-brief">Manpower Recruitment</Link>
-              <Link href="/services/hr-recruitment-solutions">Placement Services</Link>
-              <Link href="/services#payroll">Payroll Services</Link>
+              <Link href="/services/manpower-recruitment">Manpower Recruitment</Link>
+              <Link href="/services/placement-services">Placement Services</Link>
+              <Link href="/services/payroll-services">Payroll Services</Link>
             </div>
             <Link href="/industries">Industries</Link>
             <Link href="/how-we-work">How We Work</Link>

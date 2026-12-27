@@ -51,9 +51,9 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="footer-col">
             <h4>Services &amp; Careers</h4>
             <ul>
-              <li><Link href="/services/hr-recruitment-solutions#hiring-brief">Manpower Recruitment</Link></li>
-              <li><Link href="/services/hr-recruitment-solutions">Placement Services</Link></li>
-              <li><Link href="/services#payroll">Payroll Services</Link></li>
+              <li><Link href="/services/manpower-recruitment">Manpower Recruitment</Link></li>
+              <li><Link href="/services/placement-services">Placement Services</Link></li>
+              <li><Link href="/services/payroll-services">Payroll Services</Link></li>
               <li><Link href="/industries">Industries</Link></li>
               <li><Link href="/careers">Current Opportunities</Link></li>
               <li><Link href="/submit-resume">Submit Resume</Link></li>

@@ -57,8 +57,8 @@ export default async function ServicesPage() {
                   volume hiring, and white-collar, blue-collar &amp; permanent roles.
                 </p>
                 <div className="vertical-card__action">
-                  <Link className="btn btn--gold" href="/services/hr-recruitment-solutions">
-                    Explore more
+                  <Link className="btn btn--gold" href="/services/manpower-recruitment">
+                    Explore Manpower Recruitment
                   </Link>
                 </div>
               </div>
@@ -86,8 +86,8 @@ export default async function ServicesPage() {
                   generation, and statutory compliance administration for your workforce across India.
                 </p>
                 <div className="vertical-card__action">
-                  <Link className="btn btn--primary" href="/for-employers">
-                    Request Payroll Support
+                  <Link className="btn btn--primary" href="/services/payroll-services">
+                    Explore Payroll Services
                   </Link>
                 </div>
               </div>
@@ -101,16 +101,31 @@ export default async function ServicesPage() {
           <span className="eyebrow">Core Offerings</span>
           <h2 style={{ marginBottom: 28 }}>Every HR service we deliver</h2>
           <div className="grid-3">
-            {hrServices.map((item) => (
-              <div
-                className="card"
-                key={item.id}
-                style={{ borderTop: '3px solid var(--color-gold-action)', padding: '24px' }}
-              >
-                <h3 style={{ marginBottom: 8 }}>{item.title}</h3>
-                <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>{item.summary}</p>
-              </div>
-            ))}
+            {hrServices.map((item) => {
+              const target =
+                item.id === 'svc-manpower-recruitment'
+                  ? '/services/manpower-recruitment'
+                  : item.id === 'svc-placement-services'
+                    ? '/services/placement-services'
+                    : item.id === 'svc-payroll-management'
+                      ? '/services/payroll-services'
+                      : null;
+              return (
+                <div
+                  className="card"
+                  key={item.id}
+                  style={{ borderTop: '3px solid var(--color-gold-action)', padding: '24px', display: 'flex', flexDirection: 'column', gap: 10 }}
+                >
+                  <h3 style={{ margin: 0 }}>{item.title}</h3>
+                  <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>{item.summary}</p>
+                  {target && (
+                    <Link className="text-link" href={target} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                      Learn more <span className="arrow" aria-hidden="true">&rarr;</span>
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

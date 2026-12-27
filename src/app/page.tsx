@@ -152,12 +152,12 @@ export default async function HomePage() {
                 </picture>
                 <div className="hero-bento__badge">Pan-India Hiring &amp; Payroll Desk</div>
               </div>
-              <Link href="/services/hr-recruitment-solutions" className="hero-bento__tile hero-bento__tile--cream">
+              <Link href="/services/manpower-recruitment" className="hero-bento__tile hero-bento__tile--cream">
                 <span className="hero-bento__tile-label">01 · Talent &amp; Hiring</span>
                 <strong>Job Placement &amp; Hiring</strong>
                 <span className="hero-bento__tile-link">Explore more &rarr;</span>
               </Link>
-              <Link href="/services#payroll" className="hero-bento__tile hero-bento__tile--dark">
+              <Link href="/services/payroll-services" className="hero-bento__tile hero-bento__tile--dark">
                 <span className="hero-bento__tile-label">02 · Workforce Ops</span>
                 <strong>Payroll Services</strong>
                 <span className="hero-bento__tile-link">Explore payroll &rarr;</span>
@@ -405,7 +405,7 @@ export default async function HomePage() {
                     </li>
                   </ul>
                   <div className="vertical-card__action">
-                    <Link className="btn btn--gold" href="/services/hr-recruitment-solutions">
+                    <Link className="btn btn--gold" href="/services/manpower-recruitment">
                       Explore more
                     </Link>
                   </div>
@@ -462,8 +462,8 @@ export default async function HomePage() {
                     </li>
                   </ul>
                   <div className="vertical-card__action">
-                    <Link className="btn btn--primary" href="/services#payroll">
-                      Share a Payroll Enquiry
+                    <Link className="btn btn--primary" href="/services/payroll-services">
+                      Explore Payroll Services
                     </Link>
                   </div>
                 </div>
