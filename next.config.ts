@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: '/admin/login', destination: '/admin', permanent: false },
+      { source: '/services/management-consultancy', destination: '/services', permanent: false },
+    ];
+  },
   async headers() {
     const baseHeaders = [
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
