@@ -106,6 +106,7 @@ export default function ContactForm() {
 
       <div>
         <button type="submit" className="btn btn--primary" disabled={submitting}>
+          {submitting && <span className="btn-spinner" aria-hidden="true" />}
           {submitting ? 'Sending...' : 'Send Enquiry'}
         </button>
       </div>

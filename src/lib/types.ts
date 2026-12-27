@@ -107,17 +107,13 @@ export interface EmployerEnquiry {
   contactPerson: string;
   businessEmail: string;
   phone: string;
+  serviceType?: string;
+  location?: string;
   hiringRequirement: string;
   vacancies: string;
   message: string;
   privacyConsent: boolean;
-  status: ApplicationStatus;
-  interviewDate?: string;
-  interviewTime?: string;
-  interviewMode?: InterviewMode | '';
-  interviewLocation?: string;
-  adminNotes?: string;
-  updatedAt?: string;
+  status: SubmissionStatus;
   createdAt: string;
 }
 
@@ -129,12 +125,6 @@ export interface ContactMessage {
   subject: string;
   message: string;
   privacyConsent: boolean;
-  status: ApplicationStatus;
-  interviewDate?: string;
-  interviewTime?: string;
-  interviewMode?: InterviewMode | '';
-  interviewLocation?: string;
-  adminNotes?: string;
-  updatedAt?: string;
+  status: SubmissionStatus;
   createdAt: string;
 }

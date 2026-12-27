@@ -93,3 +93,26 @@ export function isValidSafeHttpsUrl(url: string): boolean {
     return false;
   }
 }
+
+export function isSameOriginRequest(req: NextRequest): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) return true; // Non-browser / same-origin curl without Origin header
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (
+      req.headers.get('x-forwarded-host') ||
+      req.headers.get('host') ||
+      req.nextUrl.host
+    )
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    return originHost === requestHost;
+  } catch {
+    return false;
+  }
+}
+
+export function createReferenceId(prefix: string, id: string): string {
+  return `${prefix}-${id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 8).toUpperCase()}`;
+}

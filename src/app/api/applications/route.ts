@@ -4,12 +4,13 @@ import { storeResumeFile } from '@/lib/resume-vault';
 import {
   checkAntiSpam,
   checkRateLimit,
+  createReferenceId,
   isValidEmail,
   isValidPhone,
   sanitizeText,
   verifyTurnstile,
 } from '@/lib/security';
-import { getApplications, getJobs, saveApplications } from '@/lib/store';
+import { getApplications, getJobs, saveApplications, withStoreLock } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
@@ -87,33 +88,37 @@ export async function POST(req: NextRequest) {
 
   const jobs = await getJobs();
   const matchedJob = jobId ? jobs.find((j) => j.id === jobId && j.status === 'published') : undefined;
+  const id = crypto.randomUUID();
+  const referenceId = createReferenceId('CV', id);
 
-  const list = await getApplications();
-  const record = {
-    id: crypto.randomUUID(),
-    jobId: matchedJob ? matchedJob.id : null,
-    jobTitle: matchedJob ? matchedJob.title : 'General Resume Submission',
-    applicationType: matchedJob ? ('job' as const) : ('general' as const),
-    fullName,
-    email,
-    phone,
-    currentLocation,
-    totalExperience,
-    preferredRole,
-    coverNote,
-    resumeOriginalName: stored.originalName,
-    resumeStoredName: stored.storedName,
-    resumeMime: stored.mime,
-    resumeSize: stored.size,
-    privacyConsent: true,
-    status: 'new' as const,
-    createdAt: new Date().toISOString(),
-  };
-
-  await saveApplications([record, ...list]);
+  await withStoreLock('applications.json', async () => {
+    const list = await getApplications();
+    const record = {
+      id,
+      jobId: matchedJob ? matchedJob.id : null,
+      jobTitle: matchedJob ? matchedJob.title : 'General Resume Submission',
+      applicationType: matchedJob ? ('job' as const) : ('general' as const),
+      fullName,
+      email,
+      phone,
+      currentLocation,
+      totalExperience,
+      preferredRole,
+      coverNote,
+      resumeOriginalName: stored.originalName,
+      resumeStoredName: stored.storedName,
+      resumeMime: stored.mime,
+      resumeSize: stored.size,
+      privacyConsent: true,
+      status: 'new' as const,
+      createdAt: new Date().toISOString(),
+    };
+    await saveApplications([record, ...list]);
+  });
 
   return NextResponse.json({
     ok: true,
-    message: 'Thank you. Your profile and resume have been received securely.',
+    referenceId,
+    message: `Thank you. Your profile and resume have been received securely. Reference ID: ${referenceId}.`,
   });
 }

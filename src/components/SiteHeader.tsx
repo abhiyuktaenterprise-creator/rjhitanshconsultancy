@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useFocusTrap } from '@/lib/use-focus-trap';
 
 interface SiteHeaderProps {
   companyName: string;
@@ -17,8 +18,12 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
   const [adminAuthed, setAdminAuthed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
+  useFocusTrap(drawerOpen, drawerPanelRef, closeDrawer);
 
   useEffect(() => {
     let active = true;
@@ -229,7 +234,7 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
           if (e.target === e.currentTarget) setDrawerOpen(false);
         }}
       >
-        <div className="mobile-drawer__panel">
+        <div className="mobile-drawer__panel" ref={drawerPanelRef}>
           <div className="mobile-drawer__head">
             <img
               src="/images/logo-header.png"

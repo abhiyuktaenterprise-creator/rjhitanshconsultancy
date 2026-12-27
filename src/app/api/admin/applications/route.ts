@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdminAuthenticated } from '@/lib/auth';
+import { isAdminAuthenticated, requireAdminMutation } from '@/lib/auth';
 import { deleteResumeFile } from '@/lib/resume-vault';
 import { sanitizeText } from '@/lib/security';
-import { getApplications, saveApplications } from '@/lib/store';
+import { getApplications, saveApplications, withStoreLock } from '@/lib/store';
 import type { ApplicationStatus, InterviewMode } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -29,9 +29,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const id = sanitizeText(body.id, 80);
   if (!id) {
@@ -104,17 +103,19 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const id = req.nextUrl.searchParams.get('id') || '';
-  const list = await getApplications();
-  const target = list.find((a) => a.id === id);
-  if (!target) {
+  const removed = await withStoreLock('applications.json', async () => {
+    const list = await getApplications();
+    const target = list.find((a) => a.id === id);
+    if (!target) return null;
+    await saveApplications(list.filter((a) => a.id !== id));
+    return target;
+  });
+  if (!removed) {
     return NextResponse.json({ error: 'Application not found.' }, { status: 404 });
   }
-  const next = list.filter((a) => a.id !== id);
-  await saveApplications(next);
-  await deleteResumeFile(target.resumeStoredName);
+  await deleteResumeFile(removed.resumeStoredName);
   return NextResponse.json({ ok: true });
 }

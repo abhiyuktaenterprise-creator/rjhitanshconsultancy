@@ -3,11 +3,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   checkAntiSpam,
   checkRateLimit,
+  createReferenceId,
   isValidEmail,
   sanitizeText,
   verifyTurnstile,
 } from '@/lib/security';
-import { getMessages, saveMessages } from '@/lib/store';
+import { getMessages, saveMessages, withStoreLock } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
@@ -53,24 +54,29 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const list = await getMessages();
-  await saveMessages([
-    {
-      id: crypto.randomUUID(),
-      fullName,
-      email,
-      phone,
-      subject,
-      message,
-      privacyConsent: true,
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    },
-    ...list,
-  ]);
+  const id = crypto.randomUUID();
+  const referenceId = createReferenceId('MSG', id);
+  await withStoreLock('messages.json', async () => {
+    const list = await getMessages();
+    await saveMessages([
+      {
+        id,
+        fullName,
+        email,
+        phone,
+        subject,
+        message,
+        privacyConsent: true,
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      },
+      ...list,
+    ]);
+  });
 
   return NextResponse.json({
     ok: true,
-    message: 'Thank you for getting in touch. We have received your message.',
+    referenceId,
+    message: `Thank you for getting in touch. We have received your message. Reference ID: ${referenceId}.`,
   });
 }

@@ -17,6 +17,8 @@ export default function EmployerEnquiryForm() {
       contactPerson: fd.get('contactPerson'),
       businessEmail: fd.get('businessEmail'),
       phone: fd.get('phone'),
+      serviceType: fd.get('serviceType'),
+      location: fd.get('location'),
       hiringRequirement: fd.get('hiringRequirement'),
       vacancies: fd.get('vacancies'),
       message: fd.get('message'),
@@ -92,6 +94,22 @@ export default function EmployerEnquiryForm() {
 
       <div className="form-grid form-grid--2">
         <div className="form-field">
+          <label htmlFor="emp-service">Service Needed</label>
+          <select id="emp-service" name="serviceType" defaultValue="Manpower Recruitment">
+            <option value="Manpower Recruitment">Manpower Recruitment</option>
+            <option value="Placement Services">Placement Services</option>
+            <option value="Payroll Services">Payroll Services</option>
+            <option value="Permanent Hiring">Permanent Hiring</option>
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="emp-location">Location / City</label>
+          <input id="emp-location" name="location" type="text" placeholder="e.g., Pan India / Mumbai" />
+        </div>
+      </div>
+
+      <div className="form-grid form-grid--2">
+        <div className="form-field">
           <label htmlFor="emp-req">Hiring Requirement <span className="req">*</span></label>
           <input id="emp-req" name="hiringRequirement" type="text" required placeholder="e.g., Operations Manager" />
         </div>
@@ -116,6 +134,7 @@ export default function EmployerEnquiryForm() {
 
       <div>
         <button type="submit" className="btn btn--primary" disabled={submitting}>
+          {submitting && <span className="btn-spinner" aria-hidden="true" />}
           {submitting ? 'Submitting...' : 'Submit Hiring Requirement'}
         </button>
       </div>

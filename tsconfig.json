@@ -19,5 +19,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "wp-content", "preview", "dist"]
+  "exclude": ["node_modules", "wp-content", "preview", "dist", "tests"]
 }

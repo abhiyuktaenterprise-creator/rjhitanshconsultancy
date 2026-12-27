@@ -5,11 +5,14 @@ import {
   SESSION_COOKIE,
   verifyPassword,
 } from '@/lib/auth';
-import { checkRateLimit } from '@/lib/security';
+import { checkRateLimit, isSameOriginRequest } from '@/lib/security';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: 'Cross-origin request denied.' }, { status: 403 });
+  }
   if (!checkRateLimit(req, 'admin-login')) {
     return NextResponse.json({ error: 'Too many login attempts. Please wait.' }, { status: 429 });
   }

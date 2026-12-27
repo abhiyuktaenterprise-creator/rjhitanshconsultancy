@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useFocusTrap } from '@/lib/use-focus-trap';
 import ApplicationForm from './ApplicationForm';
 
 const OPEN_EVENT = 'rjh:open-resume-modal';
@@ -25,12 +26,40 @@ export function ResumeModalTrigger({
 
 export default function ResumeUploadModal() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const requestClose = useCallback(() => {
+    if (closing) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setOpen(false);
+      return;
+    }
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setClosing(false);
+      setOpen(false);
+    }, 180);
+  }, [closing]);
+
+  useFocusTrap(open, dialogRef, requestClose);
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setClosing(false);
+      setOpen(true);
+    };
     window.addEventListener(OPEN_EVENT, onOpen);
-    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -38,13 +67,8 @@ export default function ResumeUploadModal() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -52,15 +76,15 @@ export default function ResumeUploadModal() {
 
   return (
     <div
-      className="rjh-modal-backdrop"
+      className={`rjh-modal-backdrop${closing ? ' is-closing' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) setOpen(false);
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
-      <div className="rjh-modal">
+      <div className={`rjh-modal${closing ? ' is-closing' : ''}`} ref={dialogRef}>
         <div className="rjh-modal__head">
           <div>
             <span className="eyebrow" style={{ marginBottom: 6 }}>Private Candidate Vault</span>
@@ -75,7 +99,7 @@ export default function ResumeUploadModal() {
             type="button"
             className="rjh-modal__close"
             aria-label="Close resume upload popup"
-            onClick={() => setOpen(false)}
+            onClick={requestClose}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12" />

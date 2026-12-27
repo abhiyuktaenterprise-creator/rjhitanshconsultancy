@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdminAuthenticated } from '@/lib/auth';
+import { isAdminAuthenticated, requireAdminMutation } from '@/lib/auth';
 import { sanitizeText, slugify } from '@/lib/security';
-import { getJobs, saveJobs } from '@/lib/store';
+import { getJobs, saveJobs, withStoreLock } from '@/lib/store';
 import type { JobPosting } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -27,9 +27,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const title = sanitizeText(body.title, 180);
   if (!title) return NextResponse.json({ error: 'Job title is required.' }, { status: 400 });
@@ -81,9 +80,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const id = sanitizeText(body.id, 80);
   const jobs = await getJobs();
@@ -136,15 +134,18 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const id = req.nextUrl.searchParams.get('id') || '';
-  const jobs = await getJobs();
-  const next = jobs.filter((j) => j.id !== id);
-  if (next.length === jobs.length) {
+  const deleted = await withStoreLock('jobs.json', async () => {
+    const jobs = await getJobs();
+    const next = jobs.filter((j) => j.id !== id);
+    if (next.length === jobs.length) return false;
+    await saveJobs(next);
+    return true;
+  });
+  if (!deleted) {
     return NextResponse.json({ error: 'Job not found.' }, { status: 404 });
   }
-  await saveJobs(next);
   return NextResponse.json({ ok: true });
 }

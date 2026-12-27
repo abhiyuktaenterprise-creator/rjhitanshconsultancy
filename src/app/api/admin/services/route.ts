@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdminAuthenticated } from '@/lib/auth';
+import { isAdminAuthenticated, requireAdminMutation } from '@/lib/auth';
 import { sanitizeText } from '@/lib/security';
 import { getServices, saveServices } from '@/lib/store';
 
@@ -13,9 +13,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as {
     id?: string;
     title?: string;

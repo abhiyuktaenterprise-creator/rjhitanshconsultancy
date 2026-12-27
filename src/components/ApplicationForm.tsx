@@ -3,6 +3,15 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
+const MAX_BYTES = 5 * 1024 * 1024;
+const ALLOWED_EXT = new Set(['pdf', 'doc', 'docx']);
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function ApplicationForm({
   jobId = '',
   preferredRole = '',
@@ -14,13 +23,56 @@ export default function ApplicationForm({
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState('');
+  const [dragActive, setDragActive] = useState(false);
   const loadedAtRef = useRef(Date.now());
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const uid = idPrefix || (jobId ? `app-${jobId}` : 'app-general');
+
+  function acceptFile(file: File | null) {
+    setFileError('');
+    if (!file) {
+      setSelectedFile(null);
+      return;
+    }
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+    if (!ALLOWED_EXT.has(ext)) {
+      setSelectedFile(null);
+      setFileError('Only PDF, DOC, and DOCX files are accepted.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setSelectedFile(null);
+      setFileError('Resume size must be 5 MB or smaller.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+    setSelectedFile(file);
+  }
+
+  function handleDrop(e: React.DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setDragActive(false);
+    const file = e.dataTransfer.files?.[0] ?? null;
+    if (!file) return;
+    acceptFile(file);
+    if (fileInputRef.current && e.dataTransfer.files.length > 0) {
+      try {
+        fileInputRef.current.files = e.dataTransfer.files;
+      } catch {
+        // Fallback: state holds selectedFile and FormData appends it explicitly
+      }
+    }
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (fileError) return;
     const form = e.currentTarget;
     const data = new FormData(form);
+    if (selectedFile) data.set('resume', selectedFile);
     data.set('formTs', String(loadedAtRef.current));
     if (jobId) data.set('jobId', jobId);
 
@@ -37,6 +89,8 @@ export default function ApplicationForm({
           text: json.message || 'Your profile and resume have been received securely.',
         });
         form.reset();
+        setSelectedFile(null);
+        setFileError('');
         loadedAtRef.current = Date.now();
       }
     } catch {
@@ -98,18 +152,50 @@ export default function ApplicationForm({
 
       <div className="form-field">
         <label htmlFor={`${uid}-resume`}>Resume Upload <span className="req">*</span></label>
-        <div className="file-drop">
+        <div
+          className={`file-drop${dragActive ? ' is-drag-active' : ''}${selectedFile ? ' has-file' : ''}${fileError ? ' has-error' : ''}`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragActive(true);
+          }}
+          onDragLeave={() => setDragActive(false)}
+          onDrop={handleDrop}
+        >
           <input
+            ref={fileInputRef}
             id={`${uid}-resume`}
             name="resume"
             type="file"
-            required
+            required={!selectedFile}
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            onChange={(e) => acceptFile(e.target.files?.[0] ?? null)}
           />
+          {selectedFile && (
+            <div className="file-drop__meta" role="status" aria-live="polite">
+              <span>
+                Attached: <strong>{selectedFile.name}</strong> ({formatBytes(selectedFile.size)})
+              </span>
+              <button
+                type="button"
+                className="file-drop__clear"
+                onClick={() => {
+                  setSelectedFile(null);
+                  setFileError('');
+                  if (fileInputRef.current) fileInputRef.current.value = '';
+                }}
+              >
+                Remove
+              </button>
+            </div>
+          )}
         </div>
-        <span className="form-field__hint">
-          Accepted formats: PDF, DOC, DOCX · Maximum size: 5 MB. Stored securely outside public access.
-        </span>
+        {fileError ? (
+          <span className="form-field__error" role="alert">{fileError}</span>
+        ) : (
+          <span className="form-field__hint">
+            Drag &amp; drop or choose PDF, DOC, DOCX · Max 5 MB. Stored securely outside public access.
+          </span>
+        )}
       </div>
 
       <div className="form-field">
@@ -128,6 +214,7 @@ export default function ApplicationForm({
 
       <div>
         <button type="submit" className="btn btn--primary" disabled={submitting}>
+          {submitting && <span className="btn-spinner" aria-hidden="true" />}
           {submitting ? 'Submitting...' : jobId ? 'Submit Application' : 'Submit Resume'}
         </button>
       </div>

@@ -3,12 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   checkAntiSpam,
   checkRateLimit,
+  createReferenceId,
   isValidEmail,
   isValidPhone,
   sanitizeText,
   verifyTurnstile,
 } from '@/lib/security';
-import { getEnquiries, saveEnquiries } from '@/lib/store';
+import { getEnquiries, saveEnquiries, withStoreLock } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
@@ -38,6 +39,8 @@ export async function POST(req: NextRequest) {
   const contactPerson = sanitizeText(body.contactPerson, 150);
   const businessEmail = sanitizeText(body.businessEmail, 190).toLowerCase();
   const phone = sanitizeText(body.phone, 40);
+  const serviceType = sanitizeText(body.serviceType, 80) || 'Manpower Recruitment';
+  const location = sanitizeText(body.location, 120) || 'Pan India';
   const hiringRequirement = sanitizeText(body.hiringRequirement, 220);
   const vacancies = sanitizeText(body.vacancies, 40);
   const message = sanitizeText(body.message, 3000);
@@ -56,26 +59,33 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const list = await getEnquiries();
-  await saveEnquiries([
-    {
-      id: crypto.randomUUID(),
-      companyName,
-      contactPerson,
-      businessEmail,
-      phone,
-      hiringRequirement,
-      vacancies,
-      message,
-      privacyConsent: true,
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    },
-    ...list,
-  ]);
+  const id = crypto.randomUUID();
+  const referenceId = createReferenceId('EMP', id);
+  await withStoreLock('enquiries.json', async () => {
+    const list = await getEnquiries();
+    await saveEnquiries([
+      {
+        id,
+        companyName,
+        contactPerson,
+        businessEmail,
+        phone,
+        serviceType,
+        location,
+        hiringRequirement,
+        vacancies,
+        message,
+        privacyConsent: true,
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      },
+      ...list,
+    ]);
+  });
 
   return NextResponse.json({
     ok: true,
-    message: 'Thank you for sharing your hiring requirement. Our team will review and respond promptly.',
+    referenceId,
+    message: `Thank you for sharing your hiring requirement. Reference ID: ${referenceId}. Our team will respond promptly.`,
   });
 }

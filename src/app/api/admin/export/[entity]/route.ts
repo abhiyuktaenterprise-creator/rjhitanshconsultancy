@@ -64,8 +64,8 @@ export async function GET(
   } else if (entity === 'enquiries') {
     const rows = await getEnquiries();
     lines = [
-      ['ID', 'Company', 'Contact Person', 'Business Email', 'Phone', 'Requirement', 'Vacancies', 'Message', 'Status', 'Created At'].map(csvCell).join(','),
-      ...rows.map((r) => [r.id, r.companyName, r.contactPerson, r.businessEmail, r.phone, r.hiringRequirement, r.vacancies, r.message, r.status, r.createdAt].map(csvCell).join(',')),
+      ['ID', 'Company', 'Contact Person', 'Business Email', 'Phone', 'Service Type', 'Location', 'Requirement', 'Vacancies', 'Message', 'Status', 'Created At'].map(csvCell).join(','),
+      ...rows.map((r) => [r.id, r.companyName, r.contactPerson, r.businessEmail, r.phone, r.serviceType || '', r.location || '', r.hiringRequirement, r.vacancies, r.message, r.status, r.createdAt].map(csvCell).join(',')),
     ];
   } else if (entity === 'messages') {
     const rows = await getMessages();

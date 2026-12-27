@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdminAuthenticated } from '@/lib/auth';
+import { isAdminAuthenticated, requireAdminMutation } from '@/lib/auth';
 import { sanitizeText } from '@/lib/security';
 import { getIndustries, saveIndustries } from '@/lib/store';
 
@@ -14,9 +14,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as {
     name?: string;
     summary?: string;
@@ -37,9 +36,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const body = (await req.json().catch(() => ({}))) as {
     id?: string;
     name?: string;
@@ -57,9 +55,8 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const denied = await requireAdminMutation(req);
+  if (denied) return denied;
   const id = req.nextUrl.searchParams.get('id') || '';
   const list = await getIndustries();
   await saveIndustries(list.filter((i) => i.id !== id));

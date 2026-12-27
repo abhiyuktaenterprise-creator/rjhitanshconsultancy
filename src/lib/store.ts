@@ -155,6 +155,28 @@ async function ensureDir(): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
 }
 
+// Per-file async mutex so concurrent read-modify-write requests do not clobber each other.
+const writeQueues = new Map<string, Promise<void>>();
+
+export async function withStoreLock<T>(fileName: string, fn: () => Promise<T>): Promise<T> {
+  const prev = writeQueues.get(fileName) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const chained = prev.then(() => gate);
+  writeQueues.set(fileName, chained);
+  await prev;
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (writeQueues.get(fileName) === chained) {
+      writeQueues.delete(fileName);
+    }
+  }
+}
+
 async function readJson<T>(fileName: string, fallback: T): Promise<T> {
   const fullPath = path.join(DATA_DIR, fileName);
   try {
@@ -168,7 +190,7 @@ async function readJson<T>(fileName: string, fallback: T): Promise<T> {
 async function writeJson<T>(fileName: string, value: T): Promise<void> {
   await ensureDir();
   const fullPath = path.join(DATA_DIR, fileName);
-  const tmpPath = `${fullPath}.${Date.now()}.tmp`;
+  const tmpPath = `${fullPath}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`;
   await fs.writeFile(tmpPath, JSON.stringify(value, null, 2), 'utf-8');
   await fs.rename(tmpPath, fullPath);
 }

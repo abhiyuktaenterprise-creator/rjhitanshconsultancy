@@ -1,5 +1,7 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
+import { NextRequest, NextResponse } from 'next/server';
+import { isSameOriginRequest } from './security';
 
 export const SESSION_COOKIE = 'rjh_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
@@ -57,4 +59,14 @@ export function verifySessionToken(token: string | undefined): boolean {
 export async function isAdminAuthenticated(): Promise<boolean> {
   const jar = await cookies();
   return verifySessionToken(jar.get(SESSION_COOKIE)?.value);
+}
+
+export async function requireAdminMutation(req: NextRequest): Promise<NextResponse | null> {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: 'Cross-origin request denied.' }, { status: 403 });
+  }
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  return null;
 }
