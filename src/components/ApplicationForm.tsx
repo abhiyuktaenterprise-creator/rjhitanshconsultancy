@@ -6,14 +6,16 @@ import { useRef, useState } from 'react';
 export default function ApplicationForm({
   jobId = '',
   preferredRole = '',
+  idPrefix,
 }: {
   jobId?: string;
   preferredRole?: string;
+  idPrefix?: string;
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const loadedAtRef = useRef(Date.now());
-  const uid = jobId ? `app-${jobId}` : 'app-general';
+  const uid = idPrefix || (jobId ? `app-${jobId}` : 'app-general');
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

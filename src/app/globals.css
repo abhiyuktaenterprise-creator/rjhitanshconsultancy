@@ -278,6 +278,20 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	border-color: var(--color-gold-action);
 	color: var(--color-forest-deep) !important;
 }
+.utility-bar__logout {
+	display: inline-flex; align-items: center;
+	padding: 3px 10px; border-radius: var(--radius-pill);
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	background: transparent; color: rgba(255, 255, 255, 0.9);
+	font-family: inherit; font-size: inherit; font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.utility-bar__logout:hover {
+	background: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.6);
+	color: var(--color-white);
+}
 
 /* Sticky Navigation */
 .site-header {
@@ -529,6 +543,12 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 }
 .job-search-bar__label svg { color: var(--color-gold-text); }
 .job-search-bar__quick { display: inline-flex; align-items: center; gap: 18px; font-size: 0.84rem; font-weight: 600; }
+.job-search-bar__trigger {
+	background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+	font: inherit; color: var(--color-forest); font-weight: 600;
+	transition: color 0.2s var(--ease-out);
+}
+.job-search-bar__trigger:hover { color: var(--color-gold-text); text-decoration: underline; }
 .job-search-bar__form { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .search-input-wrap { position: relative; display: flex; align-items: center; }
 .search-input-wrap svg { position: absolute; left: 14px; color: var(--color-text-subtle); pointer-events: none; }
@@ -1156,6 +1176,46 @@ ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
 	border: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-forest);
 }
 .filter-clear { font-size: 0.85rem; font-weight: 600; color: var(--color-forest); text-decoration: underline; }
+
+/* Resume Upload Modal Popup */
+.rjh-modal-backdrop {
+	position: fixed; inset: 0; z-index: 1200;
+	background: rgba(17, 36, 32, 0.62);
+	backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+	display: flex; align-items: center; justify-content: center;
+	padding: 16px;
+}
+.rjh-modal {
+	width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-top: 3px solid var(--color-gold-action);
+	border-radius: var(--radius-card);
+	box-shadow: 0 28px 64px rgba(17, 36, 32, 0.28);
+	animation: rjhModalIn 0.22s var(--ease-out) both;
+}
+.rjh-modal__head {
+	display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+	padding: 22px 24px 16px;
+	border-bottom: 1px solid var(--color-border);
+	position: sticky; top: 0; background: var(--color-white); z-index: 2;
+}
+.rjh-modal__head h2 { font-size: 1.4rem; margin: 0 0 4px; color: var(--color-forest); }
+.rjh-modal__head p { font-size: 0.9rem; color: var(--color-text-muted); margin: 0; }
+.rjh-modal__close {
+	flex-shrink: 0; width: 38px; height: 38px;
+	display: inline-flex; align-items: center; justify-content: center;
+	border-radius: var(--radius-control);
+	border: 1px solid var(--color-border); background: var(--color-bg-light);
+	color: var(--color-forest); cursor: pointer;
+	transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.rjh-modal__close:hover { background: var(--color-forest); border-color: var(--color-forest); color: var(--color-white); }
+.rjh-modal__body { padding: 20px 24px 24px; }
+@keyframes rjhModalIn {
+	from { opacity: 0; transform: translateY(10px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 /* Responsive */
 @media (min-width: 640px) {

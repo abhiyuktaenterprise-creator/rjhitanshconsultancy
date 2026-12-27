@@ -4,6 +4,7 @@ import ContactSection from '@/components/ContactSection';
 import EmployerCta from '@/components/EmployerCta';
 import FaqAccordion from '@/components/FaqAccordion';
 import JobCard from '@/components/JobCard';
+import ResumeUploadModal, { ResumeModalTrigger } from '@/components/ResumeUploadModal';
 import Reveal from '@/components/Reveal';
 import { getLocationSuggestions } from '@/lib/job-filter';
 import { getIndustries, getPublishedJobs, getSettings } from '@/lib/store';
@@ -13,30 +14,30 @@ export const dynamic = 'force-dynamic';
 const PROCESS_STEPS = [
   {
     num: '01',
-    title: 'Understand the need',
-    desc: 'We listen to the business context, the question to address, and the outcome being considered.',
+    title: 'Understand the requirement',
+    desc: 'We capture the role brief, team context, location, compensation band, and hiring timeline across India.',
   },
   {
     num: '02',
     title: 'Agree the scope',
-    desc: 'We define the work, responsibilities, timing, and information needed before proceeding.',
+    desc: 'We align on mandate terms, sourcing channels, screening criteria, confidentiality, and ownership before starting.',
   },
   {
     num: '03',
-    title: 'Explore options',
-    desc: 'We review relevant information and present practical options or recommendations within the agreed scope.',
+    title: 'Source & shortlist',
+    desc: 'We tap Pan-India talent networks, evaluate capability and culture fit, and share vetted shortlists promptly.',
   },
   {
     num: '04',
-    title: 'Review next steps',
-    desc: 'We discuss decisions, owners, and follow-up needs; further implementation support is separately agreed.',
+    title: 'Coordinate & close',
+    desc: 'We manage interview scheduling, feedback loops, and onboarding hand-offs—with ongoing payroll support if needed.',
   },
 ] as const;
 
 const VALUES = [
   {
-    title: 'Begin with context',
-    desc: 'We take time to understand the organisation’s situation, priorities, and constraints before discussing next steps.',
+    title: 'Context-first hiring',
+    desc: 'We study your team structure, role expectations, and operating realities before sourcing a single profile.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
@@ -45,8 +46,8 @@ const VALUES = [
     ),
   },
   {
-    title: 'Make the scope clear',
-    desc: 'A useful engagement starts with shared understanding of the question, expected work, and responsibilities.',
+    title: 'Clear, agreed scope',
+    desc: 'Every recruitment or payroll mandate begins with defined deliverables, realistic timelines, and single-point ownership.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M9 11l3 3L22 4" />
@@ -55,8 +56,8 @@ const VALUES = [
     ),
   },
   {
-    title: 'Keep recommendations practical',
-    desc: 'Advice connects to capacity, timing, and resources—supporting informed decisions without unsupported guarantees.',
+    title: 'Quality over volume',
+    desc: 'Structured screening keeps shortlists sharp and relevant—saving hiring managers time without making unrealistic promises.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M3 17l6-6 4 4 8-8" />
@@ -65,8 +66,8 @@ const VALUES = [
     ),
   },
   {
-    title: 'Consider people alongside plans',
-    desc: 'Business decisions affect teams, roles, and daily work. A people-aware lens helps organisations plan responsibly.',
+    title: 'People-first execution',
+    desc: 'Both employers and candidates deserve respectful, transparent updates at every stage from briefing to joining.',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -149,7 +150,7 @@ export default async function HomePage() {
                     fetchPriority="high"
                   />
                 </picture>
-                <div className="hero-bento__badge">Advisory &amp; People Desk</div>
+                <div className="hero-bento__badge">Pan-India Hiring &amp; Payroll Desk</div>
               </div>
               <Link href="/services/hr-recruitment-solutions" className="hero-bento__tile hero-bento__tile--cream">
                 <span className="hero-bento__tile-label">01 · Talent &amp; Hiring</span>
@@ -180,7 +181,9 @@ export default async function HomePage() {
                 Find a role that fits your next step
               </span>
               <div className="job-search-bar__quick">
-                <Link href="/submit-resume">Submit Your Resume &rarr;</Link>
+                <ResumeModalTrigger className="job-search-bar__trigger">
+                  Submit Your Resume &rarr;
+                </ResumeModalTrigger>
                 <Link href="/for-employers">Discuss a Hiring Need &rarr;</Link>
               </div>
             </div>
@@ -250,15 +253,15 @@ export default async function HomePage() {
 
             <div>
               <span className="eyebrow">About RJHITANSH</span>
-              <h2>Thoughtful advice for business decisions and people needs</h2>
+              <h2>Dependable hiring and payroll built for growing teams</h2>
               <p style={{ fontSize: 'var(--text-lead)', color: 'var(--color-text-muted)' }}>
-                RJHITANSH Consultancies Private Limited is focused on helping organisations examine
-                priorities, clarify decisions, and consider practical next steps.
+                RJHITANSH Consultancies Private Limited partners with organisations across India
+                to close critical roles faster and run dependable payroll operations.
               </p>
               <p style={{ color: 'var(--color-text-muted)' }}>
-                Serving organisations across India, our communication stays transparent about
-                responsibilities, practical trade-offs, and people-aware thinking—coordinating
-                in-person or remote discussions to suit each organisation.
+                From executive and white-collar searches to high-volume blue-collar staffing and
+                monthly salary administration, our communication stays transparent, structured, and
+                grounded in each client’s operating reality.
               </p>
 
               <div style={{ marginTop: 28 }}>
@@ -286,18 +289,18 @@ export default async function HomePage() {
             <div className="mv-bento__top">
               <article className="mv-card mv-card--dark">
                 <span className="mv-card__pill">Mission</span>
-                <h3>Clear thinking for practical decisions</h3>
+                <h3>Right talent, dependable workforce operations</h3>
                 <p>
-                  To help organisations think through business priorities with clarity and consider
-                  practical, responsible next steps grounded in their real operating context.
+                  To connect growing organisations across India with vetted talent through honest
+                  screening, responsive coordination, and structured payroll administration.
                 </p>
               </article>
               <article className="mv-card mv-card--white">
                 <span className="mv-card__pill">Vision</span>
-                <h3>A dependable corporate partner</h3>
+                <h3>A trusted Pan-India HR partner</h3>
                 <p>
-                  To be a trusted consultancy partner for organisations seeking considered
-                  management guidance and respectful, people-focused solutions.
+                  To be the go-to recruitment, placement, and payroll partner for employers and job
+                  seekers who value clarity, speed, and respect for people.
                 </p>
               </article>
             </div>
@@ -311,22 +314,22 @@ export default async function HomePage() {
                 <div className="mv-value-tile">
                   <span className="mv-value-tile__num">01</span>
                   <h4>Clarity</h4>
-                  <p>Make the issue, options, and next steps understandable.</p>
+                  <p>Keep role briefs, terms, and hiring updates clear at every step.</p>
                 </div>
                 <div className="mv-value-tile">
                   <span className="mv-value-tile__num">02</span>
                   <h4>Integrity</h4>
-                  <p>Communicate scope honestly without overpromising.</p>
+                  <p>Communicate honestly on timelines, fit, and deliverable scope.</p>
                 </div>
                 <div className="mv-value-tile">
                   <span className="mv-value-tile__num">03</span>
                   <h4>Practicality</h4>
-                  <p>Keep recommendations aligned to context and capacity.</p>
+                  <p>Focus on screened, job-ready talent aligned to budget and urgency.</p>
                 </div>
                 <div className="mv-value-tile">
                   <span className="mv-value-tile__num">04</span>
                   <h4>Respect for people</h4>
-                  <p>Weigh human impact across business and workplace decisions.</p>
+                  <p>Treat every employer mandate and candidate profile with dignity.</p>
                 </div>
               </div>
             </div>
@@ -476,10 +479,10 @@ export default async function HomePage() {
           <Reveal className="section-header">
             <div className="section-header__copy">
               <span className="eyebrow">How We Work</span>
-              <h2>A clear path from question to next step</h2>
+              <h2>A structured path from brief to onboarding</h2>
               <p>
-                A simple process helps keep expectations aligned. The exact work and deliverables
-                are agreed for each engagement.
+                A disciplined four-step process keeps hiring and payroll mandates predictable,
+                transparent, and aligned to your timelines.
               </p>
             </div>
             <Link className="text-link" href="/how-we-work">
@@ -528,9 +531,9 @@ export default async function HomePage() {
                 </p>
               </div>
               <div className="jobs-compact-cta__actions">
-                <Link className="btn btn--primary" href="/submit-resume">
+                <ResumeModalTrigger className="btn btn--primary">
                   Upload Your CV Privately
-                </Link>
+                </ResumeModalTrigger>
                 <Link className="btn btn--outline" href="/careers">
                   See Open Roles
                 </Link>
@@ -619,9 +622,10 @@ export default async function HomePage() {
           <Reveal className="section-header">
             <div className="section-header__copy">
               <span className="eyebrow">Why Choose Us</span>
-              <h2>A considered approach, from the first conversation</h2>
+              <h2>A disciplined approach from the first brief</h2>
               <p>
-                The way a consultancy works matters as much as the question it is asked to solve.
+                How a recruitment partner screens, communicates, and delivers matters as much as
+                the role being filled.
               </p>
             </div>
           </Reveal>
@@ -688,6 +692,9 @@ export default async function HomePage() {
 
       {/* 10. Contact Section */}
       <ContactSection settings={settings} />
+
+      {/* Resume Upload Popup Modal (triggered from Find a Role sections) */}
+      <ResumeUploadModal />
     </>
   );
 }

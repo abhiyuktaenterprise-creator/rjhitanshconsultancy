@@ -37,7 +37,7 @@ export default async function PrivacyPolicyPage() {
           </p>
           <h2>2. How We Use Information</h2>
           <ul>
-            <li>Respond to business consultancy and general enquiries.</li>
+            <li>Respond to recruitment, payroll, and general enquiries.</li>
             <li>Evaluate candidate profiles against relevant opportunities.</li>
             <li>Review and respond to employer hiring requirements.</li>
             <li>Protect our forms and systems against spam or misuse.</li>

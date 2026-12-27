@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 };
 
 const CORE_VALUES = [
-  ['Clarity', 'Make the issue, options, and next steps understandable.'],
-  ['Integrity', 'Communicate scope honestly and avoid promises beyond what can be delivered.'],
-  ['Practicality', 'Keep recommendations grounded in the organisation’s context and capacity.'],
-  ['Respect for people', 'Consider the people affected by business and workplace decisions.'],
-  ['Continuous learning', 'Stay open to new information as needs and operating conditions change.'],
+  ['Clarity', 'Keep role briefs, terms, and hiring updates clear at every step.'],
+  ['Integrity', 'Communicate honestly on timelines, fit, and deliverable scope without overpromising.'],
+  ['Practicality', 'Focus on screened, job-ready talent aligned to budget, context, and urgency.'],
+  ['Respect for people', 'Treat every employer mandate and candidate profile with dignity and confidentiality.'],
+  ['Continuous learning', 'Adapt sourcing and HR practices as industries and workforce expectations evolve.'],
 ] as const;
 
 export default async function AboutPage() {
@@ -58,15 +58,15 @@ export default async function AboutPage() {
                 <div className="mvv-item">
                   <h3>Mission</h3>
                   <p>
-                    To help organisations think through business priorities with clarity and
-                    consider practical, responsible next steps.
+                    To connect growing organisations across India with vetted talent through honest
+                    screening, responsive coordination, and structured payroll administration.
                   </p>
                 </div>
                 <div className="mvv-item">
                   <h3>Vision</h3>
                   <p>
-                    To be a trusted consultancy partner for organisations seeking considered
-                    management guidance and people-focused solutions.
+                    To be a trusted Pan-India recruitment, placement, and payroll partner for
+                    employers and job seekers who value clarity, speed, and respect for people.
                   </p>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import { useState } from 'react';
 const FAQS = [
   {
     q: 'How does an engagement with RJHITANSH begin?',
-    a: 'Every engagement begins with a short discovery discussion via our enquiry form. We clarify your business priority, context, and timeline first, then confirm the agreed scope, responsibilities, and deliverables before proceeding.',
+    a: 'Every engagement begins with a short discovery call after you share your enquiry. We align on role requirements, hiring timeline, or payroll scope first, then confirm deliverables and responsibilities before starting.',
   },
   {
     q: 'What HR and recruitment services does RJHITANSH provide?',

@@ -6,53 +6,53 @@ import EmployerCta from '@/components/EmployerCta';
 export const metadata: Metadata = {
   title: 'How We Work',
   description:
-    'A clear four-step consulting path from initial conversation and scope agreement through practical options and review.',
+    'A structured four-step recruitment and payroll process — from role briefing and scope alignment through Pan-India sourcing, screening, and onboarding.',
   alternates: { canonical: '/how-we-work' },
 };
 
 const STEPS = [
   {
     num: '01',
-    title: 'Understand the need',
+    title: 'Understand the requirement',
     summary:
-      'We listen to the business context, the question to address, and the outcome being considered.',
+      'We capture the role brief, team structure, location, compensation band, and hiring urgency across India.',
     details: [
-      'Clarify organisational priorities, timeline, and decision makers.',
-      'Surface constraints, current practices, and immediate pressure points.',
-      'Ensure both sides share the same view of the core question.',
+      'Clarify must-have capabilities, experience level, and reporting lines.',
+      'Align on white-collar, blue-collar, permanent, or volume staffing needs.',
+      'Confirm target joining timelines and key interviewers.',
     ],
   },
   {
     num: '02',
     title: 'Agree the scope',
     summary:
-      'We define the work, responsibilities, timing, and information needed before proceeding.',
+      'We define deliverables, sourcing channels, confidentiality terms, and points of contact before launching.',
     details: [
-      'Document what is included and what belongs in a separate discussion.',
-      'Align on confidentiality expectations and points of contact.',
-      'Set realistic milestones suited to your team’s capacity.',
+      'Document responsibilities across screening, scheduling, and feedback loops.',
+      'Align on commercial terms and payroll scope where applicable.',
+      'Set realistic shortlist milestones suited to your hiring capacity.',
     ],
   },
   {
     num: '03',
-    title: 'Explore options',
+    title: 'Source & shortlist',
     summary:
-      'We review relevant information and present practical options or recommendations within the agreed scope.',
+      'We tap active and passive Pan-India talent networks, evaluate role fit, and deliver vetted shortlists.',
     details: [
-      'Evaluate trade-offs clearly rather than defaulting to templates.',
-      'Keep recommendations grounded in operational reality.',
-      'Communicate progress concisely throughout the review.',
+      'Screen profiles rigorously on skill relevance, stability, and readiness.',
+      'Avoid padded shortlists—every profile maps directly to the brief.',
+      'Share concise status updates throughout active sourcing.',
     ],
   },
   {
     num: '04',
-    title: 'Review next steps',
+    title: 'Coordinate & close',
     summary:
-      'We discuss decisions, owners, and follow-up needs; any further implementation support is separately agreed.',
+      'We manage interview scheduling, timely feedback, and onboarding coordination—with optional payroll support.',
     details: [
-      'Translate agreed choices into clear, sequenced actions.',
-      'Confirm internal ownership and practical review checkpoints.',
-      'Remain available for follow-up advisory conversations as priorities evolve.',
+      'Keep candidates and hiring teams aligned through every interview round.',
+      'Support offer communication and smooth joining follow-through.',
+      'Transition teams seamlessly into monthly payroll administration if requested.',
     ],
   },
 ] as const;
@@ -64,10 +64,10 @@ export default function HowWeWorkPage() {
         <div className="container">
           <Breadcrumbs current="How We Work" />
           <span className="eyebrow">Our Process</span>
-          <h1>A clear path from question to next step</h1>
+          <h1>A structured path from brief to onboarding</h1>
           <p>
-            A simple process helps keep expectations aligned. Exact activities and deliverables are
-            confirmed individually for every engagement.
+            Clear checkpoints keep hiring managers and candidates aligned across every Pan-India
+            recruitment and payroll mandate.
           </p>
         </div>
       </section>
@@ -92,8 +92,8 @@ export default function HowWeWorkPage() {
           </div>
 
           <div style={{ marginTop: 48, textAlign: 'center' }}>
-            <Link className="btn btn--primary" href="/contact-us">
-              Discuss a Business Need
+            <Link className="btn btn--primary" href="/for-employers">
+              Share a Hiring Brief
             </Link>
           </div>
         </div>

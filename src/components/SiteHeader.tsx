@@ -14,9 +14,46 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [adminAuthed, setAdminAuthed] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    const syncAuth = async () => {
+      try {
+        const res = await fetch('/api/admin/session', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { authenticated?: boolean };
+        if (active) setAdminAuthed(Boolean(data.authenticated));
+      } catch {
+        // Ignore transient network failures in header indicator
+      }
+    };
+    syncAuth();
+    window.addEventListener('rjh:auth-changed', syncAuth);
+    return () => {
+      active = false;
+      window.removeEventListener('rjh:auth-changed', syncAuth);
+    };
+  }, [pathname]);
+
+  async function handleHeaderLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      const res = await fetch('/api/admin/logout', { method: 'POST', cache: 'no-store' });
+      if (res.ok) {
+        setAdminAuthed(false);
+        window.dispatchEvent(new CustomEvent('rjh:auth-changed'));
+        window.location.replace('/');
+      }
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -75,13 +112,29 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
           <div className="utility-bar__links">
             <Link href="/for-employers">For Employers</Link>
             <Link href="/submit-resume">Submit Resume</Link>
-            <Link href="/admin" className="utility-bar__admin">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              Admin Login
-            </Link>
+            {adminAuthed ? (
+              <>
+                <Link href="/admin" prefetch={false} className="utility-bar__admin">
+                  Admin Dashboard
+                </Link>
+                <button
+                  type="button"
+                  className="utility-bar__logout"
+                  onClick={handleHeaderLogout}
+                  disabled={loggingOut}
+                >
+                  {loggingOut ? 'Logging out...' : 'Logout'}
+                </button>
+              </>
+            ) : (
+              <Link href="/admin" prefetch={false} className="utility-bar__admin">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                Admin Login
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -219,9 +272,26 @@ export default function SiteHeader({ companyName, cin }: SiteHeaderProps) {
             <Link className="btn btn--outline" style={{ width: '100%' }} href="/submit-resume">
               Submit Resume
             </Link>
-            <Link className="btn btn--outline" style={{ width: '100%' }} href="/admin">
-              Admin Login
-            </Link>
+            {adminAuthed ? (
+              <>
+                <Link className="btn btn--outline" style={{ width: '100%' }} href="/admin" prefetch={false}>
+                  Admin Dashboard
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn--outline"
+                  style={{ width: '100%' }}
+                  onClick={handleHeaderLogout}
+                  disabled={loggingOut}
+                >
+                  {loggingOut ? 'Logging out...' : 'Logout'}
+                </button>
+              </>
+            ) : (
+              <Link className="btn btn--outline" style={{ width: '100%' }} href="/admin" prefetch={false}>
+                Admin Login
+              </Link>
+            )}
           </div>
         </div>
       </div>

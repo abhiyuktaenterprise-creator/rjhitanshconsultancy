@@ -21,8 +21,8 @@ export default async function ContactUsPage() {
           <span className="eyebrow">Get in Touch</span>
           <h1>Start with a conversation</h1>
           <p>
-            Tell us a little about your business question or people-related need. Our team will
-            review your enquiry and follow up directly.
+            Share your hiring requirement, payroll scope, or career enquiry. Our team will review
+            your message and follow up directly.
           </p>
         </div>
       </section>

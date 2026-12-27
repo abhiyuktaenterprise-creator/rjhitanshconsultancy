@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import type {
   ApplicationRecord,
@@ -62,7 +63,7 @@ const EMPTY_JOB = {
   location: 'India',
   city: '',
   region: '',
-  category: 'Advisory',
+  category: 'Human Resources',
   employmentType: 'Full-Time' as JobPosting['employmentType'],
   experience: '',
   salaryRange: '',
@@ -84,9 +85,12 @@ export default function AdminDashboard({
   initialAuthed: boolean;
   envConfigured: boolean;
 }) {
+  const router = useRouter();
   const [authed, setAuthed] = useState(initialAuthed);
   const [password, setPassword] = useState('');
   const [loginErr, setLoginErr] = useState('');
+  const [logoutMsg, setLogoutMsg] = useState('');
+  const [loggingOut, setLoggingOut] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [tab, setTab] = useState<Tab>('jobs');
 
@@ -158,6 +162,7 @@ export default function AdminDashboard({
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoginErr('');
+    setLogoutMsg('');
     const res = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -170,11 +175,44 @@ export default function AdminDashboard({
     }
     setPassword('');
     setAuthed(true);
+    window.dispatchEvent(new CustomEvent('rjh:auth-changed'));
+    router.refresh();
   }
 
   async function handleLogout() {
-    await fetch('/api/admin/logout', { method: 'POST' });
-    setAuthed(false);
+    if (loggingOut) return;
+    setLoggingOut(true);
+    setNotice(null);
+    try {
+      const res = await fetch('/api/admin/logout', { method: 'POST', cache: 'no-store' });
+      if (!res.ok) {
+        setNotice({ ok: false, text: 'Could not log out. Please try again.' });
+        return;
+      }
+      setJobs([]);
+      setApplications([]);
+      setEnquiries([]);
+      setMessages([]);
+      setServices([]);
+      setIndustries([]);
+      setSettings(null);
+      setJobForm(EMPTY_JOB);
+      setEditingAppId(null);
+      setAppQuery('');
+      setAppStatusFilter('all');
+      setTab('jobs');
+      setPassword('');
+      setLoginErr('');
+      setLogoutMsg('You have been logged out successfully.');
+      setAuthed(false);
+      window.dispatchEvent(new CustomEvent('rjh:auth-changed'));
+      // Hard navigate to homepage so no cached admin dashboard state remains.
+      window.location.replace('/');
+    } catch {
+      setNotice({ ok: false, text: 'Network error while logging out. Please try again.' });
+    } finally {
+      setLoggingOut(false);
+    }
   }
 
   async function saveJob(e: React.FormEvent) {
@@ -312,6 +350,7 @@ export default function AdminDashboard({
               before signing in. See <code>.env.example</code>.
             </div>
           )}
+          {logoutMsg && <div className="rjh-alert rjh-alert--success">{logoutMsg}</div>}
           {loginErr && <div className="rjh-alert rjh-alert--error">{loginErr}</div>}
           <form onSubmit={handleLogin} className="form-grid">
             <div className="form-field">
@@ -516,8 +555,14 @@ export default function AdminDashboard({
             {label}
           </button>
         ))}
-        <button type="button" className="admin-tab" style={{ marginLeft: 'auto' }} onClick={handleLogout}>
-          Sign Out
+        <button
+          type="button"
+          className="admin-tab"
+          style={{ marginLeft: 'auto' }}
+          onClick={handleLogout}
+          disabled={loggingOut}
+        >
+          {loggingOut ? 'Logging out...' : 'Logout'}
         </button>
       </div>
 

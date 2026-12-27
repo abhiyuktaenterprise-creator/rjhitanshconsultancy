@@ -11,8 +11,8 @@ export default function ContactSection({ settings }: { settings: SiteSettings })
             <span className="eyebrow">Contact Us</span>
             <h2>Start with a conversation</h2>
             <p>
-              Tell us a little about your business question or people-related need. We use every
-              enquiry to understand your priorities and discuss how our scope can help.
+              Tell us about your hiring requirement, payroll need, or career enquiry. Our team will
+              review the details and follow up with clear next steps.
             </p>
           </div>
         </Reveal>
